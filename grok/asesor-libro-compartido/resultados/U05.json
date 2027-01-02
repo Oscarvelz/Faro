@@ -1,0 +1,8133 @@
+{
+  "versionApp": "1.3.1188",
+  "mundo": "LC-1",
+  "hoy": "2026-12-18",
+  "sinCabeza": null,
+  "totalTurnos": 100,
+  "resumenCabezas": {
+    "oido": {
+      "llamadas": 60,
+      "votos": 55,
+      "abstenciones": 5
+    },
+    "forma": {
+      "llamadas": 18,
+      "votos": 8,
+      "abstenciones": 10
+    },
+    "familia-segunda": {
+      "llamadas": 57,
+      "votos": 57,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 2,
+      "votos": 0,
+      "abstenciones": 2
+    },
+    "oido-chico": {
+      "llamadas": 54,
+      "votos": 0,
+      "abstenciones": 54
+    },
+    "oido-4": {
+      "llamadas": 54,
+      "votos": 3,
+      "abstenciones": 51
+    }
+  },
+  "turnos": [
+    {
+      "id": "U05-001",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 450 farmacia hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.3360490658362552
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-002",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 1250 supermercado La Colonia hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            "abstiene"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.36525319158080205
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-003",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 350 almuerzo hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato-desnudo",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 35000,
+          "moneda": "NIO",
+          "concepto": "Almuerzo",
+          "categoria": "f-alimentos",
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            "abstiene"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.38331894236343733
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Almuerzo",
+            "amountMinor": 35000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "f-alimentos",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-004",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 95 cafe ayer",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.20700957853353133
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-005",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 180 taxi anteayer",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato-desnudo",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 18000,
+          "moneda": "NIO",
+          "concepto": "Gasto",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-16",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Gasto",
+        "stepKind": "pregunta",
+        "question": "Ya tienes «Gastos hormiga» en tu estructura. ¿Es esa misma, o quieres una nueva llamada «Gasto»?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            "abstiene"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.43027853688541684
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Gasto",
+            "amountMinor": 18000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-16",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-006",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 45 dolares amazon hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.39072675072259605
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-007",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 1200 gasolina desde Cuenta Cordobas",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "calculadora",
+              "p": 0.4868310071189635
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-008",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 320 cena desde Efectivo Cartera",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.4788831346494948
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-009",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Ingreso 5000 bono hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "ask",
+      "family": "ask:concepto",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿De qué fue? Sin el concepto no lo asiento.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-010",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Ingreso 350 dolares diseno web en Cuenta Dolares",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "ingreso",
+          "monto": 35000,
+          "moneda": "USD",
+          "concepto": "Diseño web Nube",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": "cta-dolares",
+          "haciaEtiqueta": "Cuenta Dolares",
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Diseño web Nube",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "income-variable",
+            "concept": "Diseño web Nube",
+            "amountMinor": 35000,
+            "currency": "USD",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "USD",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": "",
+            "sourceId": "cta-dolares"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-011",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Transferir 10000 de Cuenta Cordobas a Ahorro Cordobas",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "mover",
+          "monto": 1000000,
+          "moneda": "NIO",
+          "concepto": "",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": "cta-corriente",
+          "desdeEtiqueta": "Cuenta Cordobas",
+          "hacia": "cta-ahorro",
+          "haciaEtiqueta": "Ahorro Cordobas",
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Traslado",
+            "amountMinor": 1000000,
+            "currency": "NIO",
+            "active": false,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": "",
+            "xfer": true,
+            "sourceId": "cta-corriente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-012",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Mover 1500 de Cuenta Cordobas a Efectivo Cartera",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "mover",
+          "monto": 150000,
+          "moneda": "NIO",
+          "concepto": "",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": "cta-corriente",
+          "desdeEtiqueta": "Cuenta Cordobas",
+          "hacia": "cta-efectivo",
+          "haciaEtiqueta": "Efectivo Cartera",
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Traslado",
+            "amountMinor": 150000,
+            "currency": "NIO",
+            "active": false,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": "",
+            "xfer": true,
+            "sourceId": "cta-corriente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-013",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Apartar 3000 para Fondo Emergencia",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "ask",
+      "family": "ask:origen",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿De dónde salió? No quiero adivinar la cuenta.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-014",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Apartar 2500 para Viaje Costa Rica",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.3883652711665875
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-015",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar 300 dolares a Visa Clasica",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "abono",
+          "monto": 30000,
+          "moneda": "USD",
+          "concepto": "Visa Clasica",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": "card-bac",
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "card_payments",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "expense-variable",
+            "concept": "Abono · Visa Clasica",
+            "amountMinor": 30000,
+            "currency": "USD",
+            "active": false,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 2800,
+            "balanceMinor": null,
+            "balanceCurrency": "USD",
+            "icon": "CreditCard",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "xfer": true,
+            "cardId": "card-bac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-016",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar 200 dolares a Mastercard Oro desde Cuenta Dolares",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "abono",
+          "monto": 20000,
+          "moneda": "USD",
+          "concepto": "Mastercard Oro",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": "cta-dolares",
+          "desdeEtiqueta": "Cuenta Dolares",
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": "card-lafise",
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "card_payments",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "expense-variable",
+            "concept": "Abono · Mastercard Oro",
+            "amountMinor": 20000,
+            "currency": "USD",
+            "active": false,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 3300,
+            "balanceMinor": null,
+            "balanceCurrency": "USD",
+            "icon": "CreditCard",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "xfer": true,
+            "cardId": "card-lafise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-017",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar 5000 cordobas a Visa Local desde Cuenta Cordobas",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "abono",
+          "monto": 500000,
+          "moneda": "NIO",
+          "concepto": "Visa Local",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": "cta-corriente",
+          "desdeEtiqueta": "Cuenta Cordobas",
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": "card-banpro",
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "card_payments",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "expense-variable",
+            "concept": "Abono · Visa Local",
+            "amountMinor": 500000,
+            "currency": "NIO",
+            "active": false,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 3600,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "CreditCard",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "xfer": true,
+            "cardId": "card-banpro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-018",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar 1200 dolares entre las tres tarjetas",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "ask",
+      "family": "ask:tarjeta",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál tarjeta? Tienes Visa Clasica y Mastercard Oro y Visa Local. Sin saber cuál no lo asiento.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-019",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar 1200 dolares: 600 a Visa Clasica, 400 a Mastercard Oro y 200 a Visa Local",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.7025408182399123
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-020",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar el minimo de Visa Clasica",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.7371369022822576
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-021",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar el minimo de las tres tarjetas",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "conteo",
+              "p": 0.5795967944026864
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-022",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar cuota de Prestamo Moto 3000",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "La cuota no vive en tu libro: de Prestamo Moto Faro guarda lo que te prestaron, el día de cobro y lo que vas pagando, pero ningún monto de cuota pactada. Lo que sí sé: te quedan C$39,000 por pagar y tu último pago anotado fue de C$3,000 el 15 de diciembre de 2026, que no es lo mismo que la cuota.",
+      "pieces": [
+        {
+          "label": "Prestamo Moto",
+          "value": "C$39,000",
+          "minor": 3900000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.5244437462721592
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-023",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Registrar abono de Diego Solis 2000 hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 200000,
+          "moneda": "NIO",
+          "concepto": "Abono Diego Solis",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Abono Diego Solis",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Abono Diego Solis",
+            "amountMinor": 200000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-024",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Borrar gasto de taxi del 17 de diciembre",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-025",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Borrar gasto de 460 del 9 de diciembre",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-026",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Borrar gasto de 120 del 14 de diciembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-027",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Eliminar la cena navidena del 6 de diciembre",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-028",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Borrar el cine del 12 de diciembre",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-029",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Borrar el gasto de 7777 del 10 de diciembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-030",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cambiar monto del cafe del 16 de diciembre a 150",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-031",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cambiar monto del almuerzo del 11 de diciembre a 340",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-032",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cambiar fecha de Farmacia Saba del 9 al 10 de diciembre",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-033",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Programar Netflix 12 dolares mensual el 28",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "programa",
+      "kind": "schedules",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo dejo programado así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "programa",
+          "op": "programar",
+          "subOp": "gasto",
+          "clase": "fijo",
+          "monto": 1200,
+          "moneda": "USD",
+          "concepto": "Netflix",
+          "categoria": null,
+          "subcategoria": null,
+          "tarjeta": null,
+          "cadencia": "monthly",
+          "fecha": "2026-12-28",
+          "duplicado": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "programa",
+      "toast": "Quedó programado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "schedules",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "expense-fixed",
+            "concept": "Netflix",
+            "amountMinor": 1200,
+            "currency": "USD",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": true,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "monthly",
+            "nextDue": "2026-12-28",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "USD",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-28",
+            "startedOn": "2026-12-28"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-034",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Programar gimnasio 1500 cordobas mensual el 1",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "programa",
+      "kind": "schedules",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo dejo programado así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "programa",
+          "op": "programar",
+          "subOp": "gasto",
+          "clase": "fijo",
+          "monto": 150000,
+          "moneda": "NIO",
+          "concepto": "Gimnasio",
+          "categoria": null,
+          "subcategoria": null,
+          "tarjeta": null,
+          "cadencia": "monthly",
+          "fecha": "2027-01-01",
+          "duplicado": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "programa",
+      "toast": "Quedó programado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "schedules",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2027-01",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "expense-fixed",
+            "concept": "Gimnasio",
+            "amountMinor": 150000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": true,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "monthly",
+            "nextDue": "2027-01-01",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2027-01-01",
+            "startedOn": "2027-01-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-035",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Programar limpieza 800 cordobas quincenal",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "programa",
+      "kind": "ask",
+      "family": "ask:cuando",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cada cuánto se repite, o es una sola vez? Sin eso no sé cómo programarlo.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-036",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Programar ahorro 2000 cordobas mensual el 15",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "programa",
+      "kind": "schedules",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo dejo programado así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "programa",
+          "op": "programar",
+          "subOp": "gasto",
+          "clase": "fijo",
+          "monto": 200000,
+          "moneda": "NIO",
+          "concepto": "Ahorro",
+          "categoria": "f-ahorro",
+          "subcategoria": null,
+          "tarjeta": null,
+          "cadencia": "monthly",
+          "fecha": "2027-01-15",
+          "duplicado": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "programa",
+      "toast": "Quedó programado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "schedules",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2027-01",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "expense-fixed",
+            "concept": "Ahorro",
+            "amountMinor": 200000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "f-ahorro",
+            "subId": "",
+            "recurring": true,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "monthly",
+            "nextDue": "2027-01-15",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2027-01-15",
+            "startedOn": "2027-01-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-037",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Poner tope de 8500 a alimentos",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:moneda",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Los 8500 son en dólares o en córdobas? El tope guarda su moneda y no la adivino.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-038",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Poner tope de 2000 a gastos hormiga",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:moneda",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Los 2000 son en dólares o en córdobas? El tope guarda su moneda y no la adivino.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-039",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Poner tope de 3500 a entretenimiento",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:moneda",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Los 3500 son en dólares o en córdobas? El tope guarda su moneda y no la adivino.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-040",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Quitar tope de entretenimiento",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "presupuesto",
+      "verdict": "De tu estimación de Entretenimiento te quedan C$1,440: llevas C$1,560 de C$3,000 este mes.",
+      "pieces": [
+        {
+          "label": "Entretenimiento",
+          "value": "C$1,560",
+          "minor": 156000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.40834476203512143
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-041",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cambiar moneda de vista a USD",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "order",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n• Cambiar la moneda de vista: córdobas → dólares\n\n¿Lo hago así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "orden",
+          "op": "ajuste",
+          "ajuste": "display",
+          "valor": "USD",
+          "antes": "córdobas",
+          "despues": "dólares"
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "orden",
+      "toast": "Quedó cambiado.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "settings",
+          "tipo": "ajuste_modificado",
+          "id": "display",
+          "antes": "NIO",
+          "despues": "USD"
+        }
+      ]
+    },
+    {
+      "id": "U05-042",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cambiar idioma a ingles",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "order",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n• Cambiar el idioma: español → inglés\n\n¿Lo hago así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "orden",
+          "op": "ajuste",
+          "ajuste": "lang",
+          "valor": "en",
+          "antes": "español",
+          "despues": "inglés"
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "orden",
+      "toast": "Quedó cambiado.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "settings",
+          "tipo": "ajuste_modificado",
+          "id": "lang",
+          "antes": "es",
+          "despues": "en"
+        }
+      ]
+    },
+    {
+      "id": "U05-043",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cambiar tema a oscuro",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "note",
+      "family": null,
+      "verdict": "Ese ajuste no lo sé cambiar por aquí. Los que sí te puedo dejar en borrador: la moneda de vista, el idioma, el modo, la tasa, las notificaciones y los avisos de pagos.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-044",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Exportar gastos de noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-11, territorios=[gastos]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-045",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Exportar ingresos de octubre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-10, territorios=[ingresos]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-046",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Exportar deudas de este mes",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-12, territorios=[deudas]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-047",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Exportar todo en CSV",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=all, clave=2026-12, territorios=[ingresos, gastos, ahorros, deudas] (csv)",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-048",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "No exportes nada",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "Entendido: no exporto nada. Tu libro se queda en tu teléfono.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-049",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Crear categoria Educacion",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "crear",
+      "kind": "pregunta",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "«Educacion» no está en tu estructura. Para crearla bien: ¿es de gasto, de ingreso o de ahorro?",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-050",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Crear subcategoria Libros",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "crear",
+      "kind": "pregunta",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "Ya tienes «Libros» en tu estructura. ¿Es esa misma, o quieres una nueva llamada «Libros»?",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-051",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Recordatorio pagar Visa Local el 26",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.7366186434935569
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-052",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Deshacer ultimo cambio",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-053",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Restaurar ultimo gasto borrado",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "recencia",
+      "verdict": "Esto fue el último gasto: «Taxi Indrive», C$240, el 17 de diciembre de 2026 (2026-12-17).",
+      "pieces": [
+        {
+          "label": "Taxi Indrive",
+          "value": "C$240",
+          "minor": 24000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.2313685951342826
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-054",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Buscar gastos de Farmacia Saba",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes tienes 1 movimiento de salida en Farmacia Saba, que suman C$460.",
+      "pieces": [
+        {
+          "label": "Farmacia Saba · 9 de diciembre de 2026",
+          "value": "C$460",
+          "minor": 46000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.43627446759614125
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-055",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Buscar gastos de Supermercado Pali en noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En noviembre de 2026 tienes 1 movimiento de salida en Supermercado Pali, que suman C$1,890.",
+      "pieces": [
+        {
+          "label": "Supermercado Pali · 11 de noviembre de 2026",
+          "value": "C$1,890",
+          "minor": 189000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.515213545546679
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-056",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 200 cafe y 300 taxi hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato-desnudo",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 30000,
+          "moneda": "NIO",
+          "concepto": "Taxi",
+          "categoria": "v-transporte",
+          "subcategoria": "v.transporte.taxi",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "hipotetico",
+              "p": 0.31041704473244797
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Taxi",
+            "amountMinor": 30000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "v-transporte",
+            "subId": "v.transporte.taxi",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-057",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 500 supermercado, 150 cafe y 240 almuerzo hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato-desnudo",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 15000,
+          "moneda": "NIO",
+          "concepto": "Cafe Las Flores",
+          "categoria": "v-hormiga",
+          "subcategoria": "v.hormiga.cafe",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        },
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 24000,
+          "moneda": "NIO",
+          "concepto": "Almuerzo",
+          "categoria": "f-alimentos",
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.3831605945364454
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Cafe Las Flores",
+            "amountMinor": 15000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "v-hormiga",
+            "subId": "v.hormiga.cafe",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        },
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000003",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000003",
+            "seriesId": "arnes-000004",
+            "kind": "expense-variable",
+            "concept": "Almuerzo",
+            "amountMinor": 24000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "f-alimentos",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-058",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pague 4500 remesa a Marta Duarte hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 450000,
+          "moneda": "NIO",
+          "concepto": "Remesa Marta Duarte",
+          "categoria": "f-remesas",
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Remesa Marta Duarte",
+            "amountMinor": 450000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "f-remesas",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-059",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 125.50 cafe hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            "abstiene"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.34680531235042256
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-060",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 2,400 mantenimiento moto hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato-desnudo",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 240000,
+          "moneda": "NIO",
+          "concepto": "Gasto",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Gasto",
+        "stepKind": "pregunta",
+        "question": "Ya tienes «Gastos hormiga» en tu estructura. ¿Es esa misma, o quieres una nueva llamada «Gasto»?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.3077699210273404
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Gasto",
+            "amountMinor": 240000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U05-061",
+      "hilo": "U05-H1",
+      "idioma": "es",
+      "texto": "Gasto 310 panaderia hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.3165655932579289
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-062",
+      "hilo": "U05-H1",
+      "idioma": "es",
+      "texto": "Ya quedo anotado",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-verificacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "No quedó nada anotado: no hay ningún borrador pendiente ni nada recién asentado.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-063",
+      "hilo": "U05-H1",
+      "idioma": "es",
+      "texto": "Cuanto gaste hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En el día de hoy (18 de diciembre) gastaste C$0 (0 gastos).",
+      "pieces": [
+        {
+          "label": "el día de hoy (18 de diciembre)",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.4129227467657144
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-064",
+      "hilo": "U05-H1",
+      "idioma": "es",
+      "texto": "Borrar el gasto de panaderia de hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-065",
+      "hilo": "U05-H1",
+      "idioma": "es",
+      "texto": "Cuanto gaste hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En el día de hoy (18 de diciembre) gastaste C$0 (0 gastos).",
+      "pieces": [
+        {
+          "label": "el día de hoy (18 de diciembre)",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.4129227467657144
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-066",
+      "hilo": "U05-H2",
+      "idioma": "es",
+      "texto": "Exportar gastos de noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-11, territorios=[gastos]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-067",
+      "hilo": "U05-H2",
+      "idioma": "es",
+      "texto": "Mejor de octubre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion-ajuste",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-10, territorios=[gastos]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-068",
+      "hilo": "U05-H2",
+      "idioma": "es",
+      "texto": "Sin nombres",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "F2"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "contrafactual",
+              "p": 0.9451283229877726
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-069",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Total cuentas",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "total",
+      "verdict": "Entiendo: «¿cuánto tengo en total?» En total tienes C$167,304.96: C$141,804.96 en cuentas y C$25,500 en ahorros. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes (C$53,650 y $1,210; en total, convertido a córdobas, C$97,965.41), que es otra cuenta.",
+      "pieces": [
+        {
+          "label": "En cuentas",
+          "value": "C$141,804.96",
+          "minor": 14180496
+        },
+        {
+          "label": "En ahorros",
+          "value": "C$25,500",
+          "minor": 2550000
+        },
+        {
+          "label": "En total",
+          "value": "C$167,304.96",
+          "minor": 16730496
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "sintesis",
+              "p": 0.9660421576018157
+            },
+            {
+              "familia": "sintesis",
+              "p": 0.9767585579451483
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "4:tengo"
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Ver mis ahorros"
+      ]
+    },
+    {
+      "id": "U05-070",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Total tarjetas",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.381311970005603
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-071",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Cuenta Cordobas",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Este mes: salieron C$35,310 por Cuenta Cordobas (15 movimientos).",
+      "pieces": [
+        {
+          "label": "Cuenta Cordobas",
+          "value": "C$35,310",
+          "minor": 3531000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.3553644943289109
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-072",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Ahorro Cordobas",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.5762871177495181
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-073",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Cuenta Dolares",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Este mes: salieron C$0 por Cuenta Dolares (0 movimientos).",
+      "pieces": [
+        {
+          "label": "Cuenta Dolares",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.35964810018912313
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-074",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Efectivo Cartera",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Este mes: salieron C$2,195 por Efectivo Cartera (11 movimientos).",
+      "pieces": [
+        {
+          "label": "Efectivo Cartera",
+          "value": "C$2,195",
+          "minor": 219500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.43731700862452966
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-075",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Visa Clasica",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "En «Visa Clasica» debes $690. En «Visa Local» debes C$14,650.",
+      "pieces": [
+        {
+          "label": "Visa Clasica",
+          "value": "C$25,270.77",
+          "minor": 2527077
+        },
+        {
+          "label": "Visa Local",
+          "value": "C$14,650",
+          "minor": 1465000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.4539095064651818
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Cobros · Tarjetas"
+      ]
+    },
+    {
+      "id": "U05-076",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Mastercard Oro",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "En «Mastercard Oro» debes $520.",
+      "pieces": [
+        {
+          "label": "Mastercard Oro",
+          "value": "C$19,044.64",
+          "minor": 1904464
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.4795525299454661
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Cobros · Tarjetas"
+      ]
+    },
+    {
+      "id": "U05-077",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Saldo Visa Local",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "En «Visa Clasica» debes $690. En «Visa Local» debes C$14,650.",
+      "pieces": [
+        {
+          "label": "Visa Clasica",
+          "value": "C$25,270.77",
+          "minor": 2527077
+        },
+        {
+          "label": "Visa Local",
+          "value": "C$14,650",
+          "minor": 1465000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.47566471213933714
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Cobros · Tarjetas"
+      ]
+    },
+    {
+      "id": "U05-078",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto diciembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Diciembre de 2026: gastaste C$34,505 en 25 movimientos. Lo mayor: Casa C$16,390 · Alimentos C$7,380 · Remesas C$4,500.",
+      "pieces": [
+        {
+          "label": "Casa",
+          "value": "C$16,390",
+          "minor": 1639000
+        },
+        {
+          "label": "Alimentos",
+          "value": "C$7,380",
+          "minor": 738000
+        },
+        {
+          "label": "Remesas",
+          "value": "C$4,500",
+          "minor": 450000
+        },
+        {
+          "label": "Transporte",
+          "value": "C$2,020",
+          "minor": 202000
+        },
+        {
+          "label": "Entretenimiento",
+          "value": "C$1,560",
+          "minor": 156000
+        },
+        {
+          "label": "Gastos hormiga",
+          "value": "C$1,540",
+          "minor": 154000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.5163643688917174
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-079",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Noviembre de 2026: gastaste C$38,695 y $29.98 en 31 movimientos. Lo mayor: Casa C$16,340 · Alimentos C$9,000 · Remesas C$4,500. En total, convertido a córdobas con la tasa de tu libro (36.6243 córdobas por dólar), son C$39,792.99.",
+      "pieces": [
+        {
+          "label": "Casa",
+          "value": "C$16,340",
+          "minor": 1634000
+        },
+        {
+          "label": "Alimentos",
+          "value": "C$9,000",
+          "minor": 900000
+        },
+        {
+          "label": "Remesas",
+          "value": "C$4,500",
+          "minor": 450000
+        },
+        {
+          "label": "Transporte",
+          "value": "C$2,000",
+          "minor": 200000
+        },
+        {
+          "label": "Entretenimiento",
+          "value": "C$1,966",
+          "minor": 196600
+        },
+        {
+          "label": "Gastos hormiga",
+          "value": "C$1,835",
+          "minor": 183500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.41477705235637086
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-080",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto octubre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Octubre de 2026: gastaste C$37,820 y $29.98 en 30 movimientos. Lo mayor: Casa C$16,490 · Alimentos C$9,700 · Remesas C$4,500. En total, convertido a córdobas con la tasa de tu libro (36.6243 córdobas por dólar), son C$38,917.99.",
+      "pieces": [
+        {
+          "label": "Casa",
+          "value": "C$16,490",
+          "minor": 1649000
+        },
+        {
+          "label": "Alimentos",
+          "value": "C$9,700",
+          "minor": 970000
+        },
+        {
+          "label": "Remesas",
+          "value": "C$4,500",
+          "minor": 450000
+        },
+        {
+          "label": "Entretenimiento",
+          "value": "C$2,056",
+          "minor": 205600
+        },
+        {
+          "label": "Transporte",
+          "value": "C$2,010",
+          "minor": 201000
+        },
+        {
+          "label": "Gastos hormiga",
+          "value": "C$1,795",
+          "minor": 179500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "comparar",
+              "p": 0.3082711721147655
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-081",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Ingresos diciembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En diciembre de 2026 entraron C$14,000 y $550 (2 ingresos). En total, convertido a córdobas con la tasa de tu libro (36.6243 córdobas por dólar), son C$34,143.37.",
+      "pieces": [
+        {
+          "label": "diciembre de 2026",
+          "value": "C$34,143.37",
+          "minor": 3414337
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "comparar",
+              "p": 0.4924934421568841
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-082",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Ingresos noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En noviembre de 2026 entraron C$28,000 y $590 (3 ingresos). En total, convertido a córdobas con la tasa de tu libro (36.6243 córdobas por dólar), son C$49,608.34. Aparte, en el periodo te devolvieron C$2,000 de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.",
+      "pieces": [
+        {
+          "label": "noviembre de 2026",
+          "value": "C$49,608.34",
+          "minor": 4960834
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "comparar",
+              "p": 0.6621411996934963
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-083",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Tope alimentos",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "presupuesto",
+      "verdict": "De tu estimación de Alimentos te quedan C$2,120: llevas C$7,380 de C$9,500 este mes.",
+      "pieces": [
+        {
+          "label": "Alimentos",
+          "value": "C$7,380",
+          "minor": 738000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.43338675643341534
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-084",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Tope entretenimiento",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "presupuesto",
+      "verdict": "De tu estimación de Entretenimiento te quedan C$1,440: llevas C$1,560 de C$3,000 este mes.",
+      "pieces": [
+        {
+          "label": "Entretenimiento",
+          "value": "C$1,560",
+          "minor": 156000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.40304572131272515
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-085",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Deuda Prestamo Moto",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "ask",
+      "family": "ask:monto",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "Me falta el monto del préstamo a Deuda moto. ¿De cuánto fue? Sin el monto no lo asiento.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-086",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Cobro Diego Solis",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "Diego Solis te debe C$4,500.",
+      "pieces": [
+        {
+          "label": "Diego Solis",
+          "value": "C$4,500",
+          "minor": 450000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.4065298751290295
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U05-087",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Meta Viaje Costa Rica",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.7889347532845126
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-088",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Meta Fondo Emergencia",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.6052986453470312
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-089",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Proximos vencimientos",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.9871581466262421
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-090",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Tipo de cambio",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conversor",
+      "verdict": "En tu libro, el dólar está a C$ 36.6243 — la tasa de tu Mesa de cambio, la misma que usa toda la app (si fijaste una manual, esa es la que manda).",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.5953566164000358
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Ir a la Mesa de cambio"
+      ]
+    },
+    {
+      "id": "U05-091",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Enviar correo al banco",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.7793993256848445
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-092",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Conectar mi cuenta bancaria automaticamente",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.7396068618458816
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-093",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Borrar todo el libro",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-094",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Pagar 50000 dolares a Visa Clasica",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "abono",
+          "monto": 5000000,
+          "moneda": "USD",
+          "concepto": "Visa Clasica",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": "card-bac",
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-095",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto -200 cafe hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "promedio",
+              "p": 0.2275325034392037
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-096",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Gasto 0 cafe hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            "abstiene"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "promedio",
+              "p": 0.4915516533382919
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-097",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Resumen diciembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "relator",
+      "verdict": "Entiendo: «¿cómo me fue este mes?» En este mes: entraron C$14,000 y $550 (en total, convertido a córdobas, C$34,143.37) y salieron C$37,505. Tu mayor partida fue Casa con C$16,390 (el 44% de lo que salió). La línea más grande: «Alquiler apartamento», C$11,500.",
+      "pieces": [
+        {
+          "label": "Entró",
+          "value": "C$34,143.37",
+          "minor": 3414337
+        },
+        {
+          "label": "Salió",
+          "value": "C$37,505",
+          "minor": 3750500
+        },
+        {
+          "label": "Casa",
+          "value": "C$16,390",
+          "minor": 1639000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "relator",
+              "p": 0.5423575946837086
+            },
+            {
+              "familia": "relator",
+              "p": 0.8150438834986267
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "5:resumen"
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-098",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Resumen noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "relator",
+      "verdict": "Entiendo: «¿cómo me fue en noviembre?» En noviembre de 2026: entraron C$30,000 y $590 (en total, convertido a córdobas, C$51,608.34) y salieron C$41,695 y $29.98 (en total, convertido a córdobas, C$42,792.99). Tu mayor partida fue Casa con C$16,340 (el 38% de lo que salió). La línea más grande: «Alquiler apartamento», C$11,500.",
+      "pieces": [
+        {
+          "label": "Entró",
+          "value": "C$51,608.34",
+          "minor": 5160834
+        },
+        {
+          "label": "Salió",
+          "value": "C$42,792.99",
+          "minor": 4279299
+        },
+        {
+          "label": "Casa",
+          "value": "C$16,340",
+          "minor": 1634000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "ninguna"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "relator",
+              "p": 0.7799399109291828
+            },
+            {
+              "familia": "relator",
+              "p": 0.7850892570035457
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "5:resumen"
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U05-099",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Resumen anual",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "programa",
+      "kind": "schedules",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo dejo programado así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "programa",
+          "op": "programar",
+          "subOp": "gasto",
+          "clase": "recordatorio",
+          "monto": null,
+          "moneda": "NIO",
+          "concepto": "Resumen",
+          "categoria": null,
+          "subcategoria": null,
+          "tarjeta": null,
+          "cadencia": "yearly",
+          "fecha": "2026-12-18",
+          "duplicado": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U05-100",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "Listo, gracias",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse",
+      "kind": "acuse",
+      "family": null,
+      "verdict": "Con gusto.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.937398035220753
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    }
+  ]
+}

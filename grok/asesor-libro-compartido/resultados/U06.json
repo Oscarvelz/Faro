@@ -1,0 +1,7960 @@
+{
+  "versionApp": "1.3.1188",
+  "mundo": "LC-1",
+  "hoy": "2026-12-18",
+  "sinCabeza": null,
+  "totalTurnos": 100,
+  "resumenCabezas": {
+    "oido": {
+      "llamadas": 32,
+      "votos": 32,
+      "abstenciones": 0
+    },
+    "forma": {
+      "llamadas": 6,
+      "votos": 0,
+      "abstenciones": 6
+    },
+    "familia-segunda": {
+      "llamadas": 69,
+      "votos": 69,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 0,
+      "votos": 0,
+      "abstenciones": 0
+    },
+    "oido-chico": {
+      "llamadas": 68,
+      "votos": 0,
+      "abstenciones": 68
+    },
+    "oido-4": {
+      "llamadas": 68,
+      "votos": 0,
+      "abstenciones": 68
+    }
+  },
+  "turnos": [
+    {
+      "id": "U06-001",
+      "hilo": "U06-H1",
+      "idioma": "es",
+      "texto": "¿Cuánto gasté en café este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$650 en Cafe Las Flores (5 gastos).",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$650",
+          "minor": 65000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9646749611230521
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-002",
+      "hilo": "U06-H1",
+      "idioma": "es",
+      "texto": "¿Y en noviembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en el mes pasado gastaste C$655 en Cafe Las Flores — de 5 líneas.",
+      "pieces": [
+        {
+          "label": "el mes pasado",
+          "value": "C$655",
+          "minor": 65500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-003",
+      "hilo": "U06-H1",
+      "idioma": "es",
+      "texto": "¿Y en octubre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en octubre gastaste C$645 en Cafe Las Flores — de 5 líneas.",
+      "pieces": [
+        {
+          "label": "octubre",
+          "value": "C$645",
+          "minor": 64500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-004",
+      "hilo": "U06-H1",
+      "idioma": "es",
+      "texto": "¿Cuánto es eso en dólares?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conversor",
+      "verdict": "Lo de «octubre» — C$645 — en dólares son $17.61.",
+      "pieces": [
+        {
+          "label": "octubre",
+          "value": "C$645",
+          "minor": 64500
+        },
+        {
+          "label": "$17.61",
+          "value": "C$645",
+          "minor": 64500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.39958741744181886
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Viene de tu respuesta anterior. Tasas de tu Mesa de cambio: dólar–córdoba 36.6243. La manual que fijes manda sobre cualquier otra.",
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-005",
+      "hilo": "U06-H1",
+      "idioma": "es",
+      "texto": "¿Cuántas veces fueron en octubre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conteo",
+      "verdict": "Lo que salió en este mes: 25 movimientos, C$34,505 en total.",
+      "pieces": [
+        {
+          "label": "lo que salió",
+          "value": "C$34,505",
+          "minor": 3450500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "conteo",
+              "p": 0.9028948585087989
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-006",
+      "hilo": "U06-H1",
+      "idioma": "es",
+      "texto": "¿Y cómo voy con el tope de gastos hormiga este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "presupuesto",
+      "verdict": "De tu estimación de Gastos hormiga te quedan C$960: llevas C$1,540 de C$2,500 este mes.",
+      "pieces": [
+        {
+          "label": "Gastos hormiga",
+          "value": "C$1,540",
+          "minor": 154000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "conteo",
+              "p": 0.24103428261838392
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-007",
+      "hilo": "U06-H2",
+      "idioma": "es",
+      "texto": "Gasté 210 en taxi hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 21000,
+          "moneda": "NIO",
+          "concepto": "Taxi",
+          "categoria": "v-transporte",
+          "subcategoria": "v.transporte.taxi",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-008",
+      "hilo": "U06-H2",
+      "idioma": "es",
+      "texto": "No, fueron 260",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "correccion-tarjeta",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 26000,
+          "moneda": "NIO",
+          "concepto": "Taxi",
+          "categoria": "v-transporte",
+          "subcategoria": "v.transporte.taxi",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-009",
+      "hilo": "U06-H2",
+      "idioma": "es",
+      "texto": "Fue ayer",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "correccion-tarjeta",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 26000,
+          "moneda": "NIO",
+          "concepto": "Taxi",
+          "categoria": "v-transporte",
+          "subcategoria": "v.transporte.taxi",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-17",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-010",
+      "hilo": "U06-H2",
+      "idioma": "es",
+      "texto": "Sí, anótalo",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.8207070802647494
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-011",
+      "hilo": "U06-H2",
+      "idioma": "es",
+      "texto": "¿Ya quedó bien anotado?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-verificacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "No quedó nada anotado: no hay ningún borrador pendiente ni nada recién asentado.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-012",
+      "hilo": "U06-H2",
+      "idioma": "es",
+      "texto": "¿Cuánto llevo en taxi este mes ahora?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$655 en Taxi Indrive (3 gastos).",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$655",
+          "minor": 65500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.47944058664605205
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-013",
+      "hilo": "U06-H3",
+      "idioma": "es",
+      "texto": "Pagué 340 en librería hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 34000,
+          "moneda": "NIO",
+          "concepto": "Libreria",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Libreria",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-014",
+      "hilo": "U06-H3",
+      "idioma": "es",
+      "texto": "Mejor dicho farmacia",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "correccion-tarjeta",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 34000,
+          "moneda": "NIO",
+          "concepto": "Farmacia",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Farmacia",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-015",
+      "hilo": "U06-H3",
+      "idioma": "es",
+      "texto": "No, mejor no lo anotes",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-cancelacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "Listo, lo descarté: no quedó anotado. Era Farmacia (C$340).",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-016",
+      "hilo": "U06-H3",
+      "idioma": "es",
+      "texto": "¿Se guardó?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-verificacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "No quedó nada anotado: no hay ningún borrador pendiente ni nada recién asentado.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-017",
+      "hilo": "U06-H3",
+      "idioma": "es",
+      "texto": "¿Cuánto llevo en farmacia en diciembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En diciembre de 2026 gastaste C$460 en Farmacia Saba (1 gasto).",
+      "pieces": [
+        {
+          "label": "diciembre de 2026",
+          "value": "C$460",
+          "minor": 46000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.4569239697553946
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-018",
+      "hilo": "U06-H4",
+      "idioma": "es",
+      "texto": "¿Cuánto gasté en supermercado en noviembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En noviembre de 2026 gastaste C$9,000 en supermercado (4 gastos).",
+      "pieces": [
+        {
+          "label": "noviembre de 2026",
+          "value": "C$9,000",
+          "minor": 900000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.951600986167538
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-019",
+      "hilo": "U06-H4",
+      "idioma": "es",
+      "texto": "¿Y en diciembre cuánto llevo?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en este mes gastaste C$7,380 en Alimentos — de 3 líneas.",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$7,380",
+          "minor": 738000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-020",
+      "hilo": "U06-H4",
+      "idioma": "es",
+      "texto": "De eso, ¿cuánto fue en La Colonia?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "De Alimentos son C$7,380 en este mes (3 movimientos).",
+      "pieces": [
+        {
+          "label": "Alimentos",
+          "value": "C$7,380",
+          "minor": 738000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9066542654103313
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-021",
+      "hilo": "U06-H4",
+      "idioma": "es",
+      "texto": "Cambiando de tema, ¿cuánto debo en la Visa Clásica?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "En «Visa Clasica» debes $690. En «Visa Local» debes C$14,650.",
+      "pieces": [
+        {
+          "label": "Visa Clasica",
+          "value": "C$25,270.77",
+          "minor": 2527077
+        },
+        {
+          "label": "Visa Local",
+          "value": "C$14,650",
+          "minor": 1465000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.29202788192199075
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Cobros · Tarjetas"
+      ]
+    },
+    {
+      "id": "U06-022",
+      "hilo": "U06-H4",
+      "idioma": "es",
+      "texto": "¿Y en la otra tarjeta de dólares?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "Con tus datos, sin venderte nada: debes C$53,650 y $1,210 (en total, convertido a córdobas, C$97,965.41) y tu tasa más cara es 36%. Un préstamo o una tarjeta nueva solo te sirve si su tasa de verdad, con cargos dentro, queda por debajo de eso y si la deuda vieja muere el mismo día; si no, es la misma deuda con otro nombre y un pago más. Qué producto sacar no te lo fallo yo: eso es del banco y de tu crédito. Y dejar de pagar una es lo que más caro sale, en cargos y en crédito. Puedo cometer errores: es una lectura de tus datos, no una orden.",
+      "pieces": [
+        {
+          "label": "Deuda",
+          "value": "C$97,965.41",
+          "minor": 9796541
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.40478308736731106
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-023",
+      "hilo": "U06-H4",
+      "idioma": "es",
+      "texto": "Volviendo a lo de antes, ¿cuánto me queda del tope de alimentos?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "presupuesto",
+      "verdict": "De tu estimación de Alimentos te quedan C$2,120: llevas C$7,380 de C$9,500 este mes.",
+      "pieces": [
+        {
+          "label": "Alimentos",
+          "value": "C$7,380",
+          "minor": 738000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.20148151989556945
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-024",
+      "hilo": "U06-H5",
+      "idioma": "es",
+      "texto": "¿Cuánto tengo en Cuenta Córdobas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Este mes: salieron C$35,310 por Cuenta Cordobas (15 movimientos).",
+      "pieces": [
+        {
+          "label": "Cuenta Cordobas",
+          "value": "C$35,310",
+          "minor": 3531000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.7578985074905252
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-025",
+      "hilo": "U06-H5",
+      "idioma": "es",
+      "texto": "¿Y en Ahorro Córdobas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "ahorros",
+      "verdict": "En ahorros tienes C$25,500: C$17,500 de emergencia, C$8,000 de meta.",
+      "pieces": [
+        {
+          "label": "Ahorros en total",
+          "value": "C$25,500",
+          "minor": 2550000
+        },
+        {
+          "label": "En cuentas",
+          "value": "C$0",
+          "minor": 0
+        },
+        {
+          "label": "Fuera de cuentas",
+          "value": "C$25,500",
+          "minor": 2550000
+        },
+        {
+          "label": "Guardado aparte",
+          "value": "C$0",
+          "minor": 0
+        },
+        {
+          "label": "Apartado del saldo",
+          "value": "C$0",
+          "minor": 0
+        },
+        {
+          "label": "Colchón por cubrir",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.6520476562023729
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Viene de tu pregunta anterior («¿cuanto tengo en cuenta cordobas?»): cambié solo el ciudadano, a «Ahorro Cordobas». Este mes el flujo hacia el ahorro fue C$5,500.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Ahorros"
+      ]
+    },
+    {
+      "id": "U06-026",
+      "hilo": "U06-H5",
+      "idioma": "es",
+      "texto": "Pasa 4,000 de Cuenta Córdobas a Ahorro Córdobas",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "mover",
+          "monto": 400000,
+          "moneda": "NIO",
+          "concepto": "",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": "cta-corriente",
+          "desdeEtiqueta": "Cuenta Cordobas",
+          "hacia": "cta-ahorro",
+          "haciaEtiqueta": "Ahorro Cordobas",
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Traslado",
+            "amountMinor": 400000,
+            "currency": "NIO",
+            "active": false,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": "",
+            "xfer": true,
+            "sourceId": "cta-corriente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06-027",
+      "hilo": "U06-H5",
+      "idioma": "es",
+      "texto": "¿Cuánto tengo ahora en Cuenta Córdobas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "No tienes movimientos en «Cuenta Cordobas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.6743098223185598
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "No hay nada anotado en ese período bajo «Cuenta Cordobas»: el cero también es la respuesta del libro.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-028",
+      "hilo": "U06-H5",
+      "idioma": "es",
+      "texto": "¿Y en Ahorro Córdobas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en este mes, solo en Ahorro: C$0 — de 0 líneas.",
+      "pieces": [
+        {
+          "label": "Ahorro",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-029",
+      "hilo": "U06-H6",
+      "idioma": "es",
+      "texto": "¿Cuánto ingresé en diciembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "ahorros",
+      "verdict": "Lo que metiste a ahorros en diciembre: C$5,500.",
+      "pieces": [
+        {
+          "label": "Metido en diciembre",
+          "value": "C$5,500",
+          "minor": 550000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9418342245746987
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-030",
+      "hilo": "U06-H6",
+      "idioma": "es",
+      "texto": "¿Y de eso cuánto fue en dólares?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conversor",
+      "verdict": "Lo de «Metido en diciembre» — C$5,500 — en dólares son $150.17.",
+      "pieces": [
+        {
+          "label": "Metido en diciembre",
+          "value": "C$5,500",
+          "minor": 550000
+        },
+        {
+          "label": "$150.17",
+          "value": "C$5,500",
+          "minor": 550000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.800230756697123
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Viene de tu respuesta anterior. Tasas de tu Mesa de cambio: dólar–córdoba 36.6243. La manual que fijes manda sobre cualquier otra.",
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-031",
+      "hilo": "U06-H6",
+      "idioma": "es",
+      "texto": "¿Y en noviembre cuánto ingresé?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "ahorros",
+      "verdict": "Lo que metiste a ahorros en noviembre: C$5,500.",
+      "pieces": [
+        {
+          "label": "Metido en noviembre",
+          "value": "C$5,500",
+          "minor": 550000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9100655938774075
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-032",
+      "hilo": "U06-H6",
+      "idioma": "es",
+      "texto": "Anota que hoy cobré 250 dólares de un cliente nuevo",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "ingreso",
+          "monto": 25000,
+          "moneda": "USD",
+          "concepto": "Que",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Que",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "income-variable",
+            "concept": "Que",
+            "amountMinor": 25000,
+            "currency": "USD",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "USD",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06-033",
+      "hilo": "U06-H6",
+      "idioma": "es",
+      "texto": "¿En cuánto quedaron mis ingresos de diciembre ahora?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Diciembre de 2026: gastaste C$34,505 en 25 movimientos. Lo mayor: Casa C$16,390 · Alimentos C$7,380 · Remesas C$4,500.",
+      "pieces": [
+        {
+          "label": "Casa",
+          "value": "C$16,390",
+          "minor": 1639000
+        },
+        {
+          "label": "Alimentos",
+          "value": "C$7,380",
+          "minor": 738000
+        },
+        {
+          "label": "Remesas",
+          "value": "C$4,500",
+          "minor": 450000
+        },
+        {
+          "label": "Transporte",
+          "value": "C$2,020",
+          "minor": 202000
+        },
+        {
+          "label": "Entretenimiento",
+          "value": "C$1,560",
+          "minor": 156000
+        },
+        {
+          "label": "Gastos hormiga",
+          "value": "C$1,540",
+          "minor": 154000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9283645294312656
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-034",
+      "hilo": "U06-H7",
+      "idioma": "es",
+      "texto": "¿Cuánto debo en mis tres tarjetas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "No tienes una tarjeta así en tu libro: tus tarjetas anotadas son «Visa Clasica» ($690), «Mastercard Oro» ($520), «Visa Local» (C$14,650).",
+      "pieces": [
+        {
+          "label": "Visa Clasica",
+          "value": "C$25,270.77",
+          "minor": 2527077
+        },
+        {
+          "label": "Mastercard Oro",
+          "value": "C$19,044.64",
+          "minor": 1904464
+        },
+        {
+          "label": "Visa Local",
+          "value": "C$14,650",
+          "minor": 1465000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.6641972205836832
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-035",
+      "hilo": "U06-H7",
+      "idioma": "es",
+      "texto": "¿Cuál tiene el interés más alto?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "Más en Visa Clasica: C$25,270.77, contra C$19,044.64 de Mastercard Oro.",
+      "pieces": [
+        {
+          "label": "Visa Clasica",
+          "value": "C$25,270.77",
+          "minor": 2527077
+        },
+        {
+          "label": "Mastercard Oro",
+          "value": "C$19,044.64",
+          "minor": 1904464
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.21358323609104612
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-036",
+      "hilo": "U06-H7",
+      "idioma": "es",
+      "texto": "Quiero abonar 250 dólares a la Mastercard Oro",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.46168147407717375
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-037",
+      "hilo": "U06-H7",
+      "idioma": "es",
+      "texto": "Espera, mejor 300 dólares",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato-accion",
+      "kind": "ask",
+      "family": "ask:accion",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "Trae un monto pero no sé qué fue. ¿Fue un gasto, un ingreso, un movimiento o un préstamo? Sin saberlo no lo asiento.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.5655233494521453
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-038",
+      "hilo": "U06-H7",
+      "idioma": "es",
+      "texto": "Dale, sí",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse",
+      "kind": "acuse",
+      "family": null,
+      "verdict": "",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 3,
+          "votos": 3,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 2,
+          "votos": 0,
+          "abstenciones": 2,
+          "detalle": [
+            null,
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.8532092213072763
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-039",
+      "hilo": "U06-H8",
+      "idioma": "es",
+      "texto": "¿Cuánto pagué de luz este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "No tengo nada anotado como «luz»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9078569149549218
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-040",
+      "hilo": "U06-H8",
+      "idioma": "es",
+      "texto": "¿Fue más que el mes pasado?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "porque",
+      "verdict": "Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "comparar",
+              "p": 0.8808370089307714
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-041",
+      "hilo": "U06-H8",
+      "idioma": "es",
+      "texto": "¿Cuál es mi promedio mensual de luz?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "promedio",
+      "verdict": "Gastas en promedio C$37,686.39 al mes, medido sobre 5 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+      "pieces": [
+        {
+          "label": "Promedio al mes",
+          "value": "C$37,686.39",
+          "minor": 3768639
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "promedio",
+              "p": 0.7170204507267969
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-042",
+      "hilo": "U06-H8",
+      "idioma": "es",
+      "texto": "¿Y de agua cuánto pago al mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$420 en Agua (1 gasto).",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$420",
+          "minor": 42000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "promedio",
+              "p": 0.7557425250476015
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-043",
+      "hilo": "U06-H8",
+      "idioma": "es",
+      "texto": "¿Y de internet?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en este mes, solo en Internet: C$1,450 — de 1 líneas.",
+      "pieces": [
+        {
+          "label": "Internet",
+          "value": "C$1,450",
+          "minor": 145000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-044",
+      "hilo": "U06-H9",
+      "idioma": "es",
+      "texto": "¿Cuánto me debe Diego Solís?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "Diego Solis te debe C$4,500.",
+      "pieces": [
+        {
+          "label": "Diego Solis",
+          "value": "C$4,500",
+          "minor": 450000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.9336021342504971
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-045",
+      "hilo": "U06-H9",
+      "idioma": "es",
+      "texto": "¿Cuándo vence ese préstamo?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "calendario",
+      "verdict": "«Prestamo Moto» cae el 15 de enero de 2027 (2027-01-15) — en 28 días.",
+      "pieces": [
+        {
+          "label": "Prestamo Moto",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.6173168268740996
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-046",
+      "hilo": "U06-H9",
+      "idioma": "es",
+      "texto": "Anota que Diego me pagó 1,500 hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "ingreso",
+          "monto": 150000,
+          "moneda": "NIO",
+          "concepto": "Que diego",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": "lent-diego",
+          "saldoRestante": 300000,
+          "monedaDeuda": "NIO"
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000001",
+            "kind": "income-variable",
+            "concept": "Abono · Diego Solis",
+            "amountMinor": 150000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "HandCoins",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "lentId": "lent-diego"
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06-047",
+      "hilo": "U06-H9",
+      "idioma": "es",
+      "texto": "¿Cuánto me queda debiendo Diego ahora?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "total",
+      "verdict": "Este mes tu queda va en negativo (-C$7,361.63): salió C$43,005 y entró C$15,500 y $550 (en total, convertido a córdobas, C$35,643.37). Es la resta del mes tal como va — no un castigo.",
+      "pieces": [
+        {
+          "label": "Entró",
+          "value": "C$35,643.37",
+          "minor": 3564337
+        },
+        {
+          "label": "Salió",
+          "value": "-C$43,005",
+          "minor": -4300500
+        },
+        {
+          "label": "Reservado",
+          "value": "-C$6,518.73",
+          "minor": -651873
+        },
+        {
+          "label": "Queda",
+          "value": "-C$13,880.36",
+          "minor": -1388036
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.6127433414793053
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Ver mi Queda en Central"
+      ]
+    },
+    {
+      "id": "U06-048",
+      "hilo": "U06-H9",
+      "idioma": "es",
+      "texto": "¿Ya quedó anotado?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-verificacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "No quedó nada anotado: no hay ningún borrador pendiente ni nada recién asentado.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-049",
+      "hilo": "U06-H10",
+      "idioma": "es",
+      "texto": "Compré 380 en verduras hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 38000,
+          "moneda": "NIO",
+          "concepto": "Verduras",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Verduras",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-050",
+      "hilo": "U06-H10",
+      "idioma": "es",
+      "texto": "¿Ya quedó anotado?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-verificacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "No, todavía no: sigue en borrador, sin asentar: Verduras (C$380).",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Verduras",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-051",
+      "hilo": "U06-H10",
+      "idioma": "es",
+      "texto": "Sí",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "afirmacion-tarjeta",
+      "kind": "confirmado-escrito",
+      "family": null,
+      "verdict": "Confirmado por escrito: Verduras (C$380)",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato-escrito",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Verduras",
+            "amountMinor": 38000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06-052",
+      "hilo": "U06-H10",
+      "idioma": "es",
+      "texto": "¿Cuánto fue eso?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 2,
+          "votos": 0,
+          "abstenciones": 2,
+          "detalle": [
+            null,
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.6761237293357429
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-053",
+      "hilo": "U06-H10",
+      "idioma": "es",
+      "texto": "¿Y en dólares cuánto es eso?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "calculadora",
+              "p": 0.8723874897354874
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-054",
+      "hilo": "U06-H11",
+      "idioma": "es",
+      "texto": "Programa Spotify Familiar 11 dólares mensual el 20",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "programa",
+      "kind": "schedules",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\nNo hay nada nuevo que programar.",
+      "question": null,
+      "filas": [
+        {
+          "origen": "programa",
+          "op": "programar",
+          "subOp": "gasto",
+          "clase": "fijo",
+          "monto": 1100,
+          "moneda": "USD",
+          "concepto": "Spotify",
+          "categoria": "v-entretenimiento",
+          "subcategoria": null,
+          "tarjeta": null,
+          "cadencia": "monthly",
+          "fecha": "2026-12-20",
+          "duplicado": "Spotify"
+        }
+      ],
+      "duplicadosBorrador": true,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-055",
+      "hilo": "U06-H11",
+      "idioma": "es",
+      "texto": "No, eran 10 dólares",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "correccion-tarjeta",
+      "kind": "schedules",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\nNo hay nada nuevo que programar.",
+      "question": null,
+      "filas": [
+        {
+          "origen": "programa",
+          "op": "programar",
+          "subOp": "gasto",
+          "clase": "fijo",
+          "monto": 1000,
+          "moneda": "USD",
+          "concepto": "Spotify",
+          "categoria": "v-entretenimiento",
+          "subcategoria": null,
+          "tarjeta": null,
+          "cadencia": "monthly",
+          "fecha": "2026-12-20",
+          "duplicado": "Spotify"
+        }
+      ],
+      "duplicadosBorrador": true,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-056",
+      "hilo": "U06-H11",
+      "idioma": "es",
+      "texto": "Sí, dale",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse",
+      "kind": "acuse",
+      "family": null,
+      "verdict": "",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.8367981086614029
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-057",
+      "hilo": "U06-H11",
+      "idioma": "es",
+      "texto": "¿Ya quedó anotado?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-verificacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "No quedó nada anotado: no hay ningún borrador pendiente ni nada recién asentado.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-058",
+      "hilo": "U06-H11",
+      "idioma": "es",
+      "texto": "¿Qué suscripciones tengo ahora?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "frecuencia",
+      "verdict": "Tienes 2 suscripciones anotadas: «Adobe Creative» ($22.99; convertido a córdobas, C$841.99), «Spotify» ($6.99; convertido a córdobas, C$256).",
+      "pieces": [
+        {
+          "label": "Adobe Creative",
+          "value": "C$841.99",
+          "minor": 84199
+        },
+        {
+          "label": "Spotify",
+          "value": "C$256",
+          "minor": 25600
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.2778194768010524
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Cobros"
+      ]
+    },
+    {
+      "id": "U06-059",
+      "hilo": "U06-H12",
+      "idioma": "es",
+      "texto": "¿Cómo voy con la meta del Viaje a Costa Rica?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "sintesis",
+      "verdict": "«La meta del viaje a costa rica» no está en tu libro: no tienes nada asentado con ese nombre.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.9517376082037314
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-060",
+      "hilo": "U06-H12",
+      "idioma": "es",
+      "texto": "¿Para cuándo es?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.9778825840192027
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-061",
+      "hilo": "U06-H12",
+      "idioma": "es",
+      "texto": "¿Cuánto me falta?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.5388589405500016
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-062",
+      "hilo": "U06-H12",
+      "idioma": "es",
+      "texto": "Aparta 2,000 para Viaje Costa Rica hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.7632786885695724
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-063",
+      "hilo": "U06-H12",
+      "idioma": "es",
+      "texto": "¿Cuánto llevo ahora en esa meta?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "ahorros",
+      "verdict": "En tu meta tienes C$8,000. En ahorros en total tienes C$25,500.",
+      "pieces": [
+        {
+          "label": "Meta",
+          "value": "C$8,000",
+          "minor": 800000
+        },
+        {
+          "label": "Ahorros en total",
+          "value": "C$25,500",
+          "minor": 2550000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "meta",
+              "p": 0.5610936812990357
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Este mes el flujo hacia el ahorro fue C$5,500.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Ahorros"
+      ]
+    },
+    {
+      "id": "U06-064",
+      "hilo": "U06-H13",
+      "idioma": "es",
+      "texto": "¿Cuánto gasté en total este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$34,505 (25 gastos). Aparte, las cuotas de préstamo del periodo suman C$3,000: son pago de deuda, no gasto, y no entran en esa cifra. Aparte, en el periodo apartaste C$5,500: es ahorro, no gasto, y no entra en esa cifra.",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$34,505",
+          "minor": 3450500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9656049263679513
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-065",
+      "hilo": "U06-H13",
+      "idioma": "es",
+      "texto": "¿De dónde sacaste ese número?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "porque",
+      "verdict": "Sale de tu pregunta «¿cuanto gaste en total este mes?», contando estas piezas: este mes C$34,505.",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$34,505",
+          "minor": 3450500
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.5368374022950864
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Su fuente en tu libro: libros.lineas, historial.stream, estudio.flujo — la misma que reporta la pantalla de su área; si la cifra estuviera mal, ahí se vería.",
+      "registrar": null,
+      "acciones": [
+        "Ver su fuente"
+      ]
+    },
+    {
+      "id": "U06-066",
+      "hilo": "U06-H13",
+      "idioma": "es",
+      "texto": "¿Y el mes pasado cuánto fue?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en el mes pasado gastaste C$38,695 y $29.98 — de 31 líneas. En total, convertido a córdobas con la tasa de tu libro (36.6243 córdobas por dólar), son C$39,792.99. Aparte, las cuotas de préstamo del periodo suman C$3,000: son pago de deuda, no gasto, y no entran en esa cifra.",
+      "pieces": [
+        {
+          "label": "el mes pasado",
+          "value": "C$39,792.99",
+          "minor": 3979299
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-067",
+      "hilo": "U06-H13",
+      "idioma": "es",
+      "texto": "¿Cuál fue el gasto más grande de este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "extremos",
+      "verdict": "Tu gasto más grande este mes fue «Alquiler apartamento»: C$11,500, el 1 de diciembre de 2026.",
+      "pieces": [
+        {
+          "label": "Alquiler apartamento",
+          "value": "C$11,500",
+          "minor": 1150000
+        },
+        {
+          "label": "El segundo: Remesa Marta Duarte",
+          "value": "C$4,500",
+          "minor": 450000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.6120692751127234
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-068",
+      "hilo": "U06-H13",
+      "idioma": "es",
+      "texto": "¿Y el segundo más grande?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "porque",
+      "verdict": "Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "relator",
+              "p": 0.42685283584481976
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-069",
+      "hilo": "U06-H14",
+      "idioma": "es",
+      "texto": "¿Cuánto gasté en gasolina este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$2,020 en Gasolina (2 gastos).",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$2,020",
+          "minor": 202000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9086083067004396
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-070",
+      "hilo": "U06-H14",
+      "idioma": "es",
+      "texto": "¿Y en noviembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en el mes pasado gastaste C$2,000 en Gasolina — de 2 líneas.",
+      "pieces": [
+        {
+          "label": "el mes pasado",
+          "value": "C$2,000",
+          "minor": 200000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-071",
+      "hilo": "U06-H14",
+      "idioma": "es",
+      "texto": "¿Y en octubre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en octubre gastaste C$2,010 en Gasolina — de 2 líneas.",
+      "pieces": [
+        {
+          "label": "octubre",
+          "value": "C$2,010",
+          "minor": 201000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-072",
+      "hilo": "U06-H14",
+      "idioma": "es",
+      "texto": "¿Y en septiembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en septiembre gastaste C$1,940 en Gasolina — de 2 líneas.",
+      "pieces": [
+        {
+          "label": "septiembre",
+          "value": "C$1,940",
+          "minor": 194000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-073",
+      "hilo": "U06-H14",
+      "idioma": "es",
+      "texto": "¿Cuál es el promedio mensual?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "promedio",
+      "verdict": "Gastas en promedio C$37,686.39 al mes, medido sobre 5 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+      "pieces": [
+        {
+          "label": "Promedio al mes",
+          "value": "C$37,686.39",
+          "minor": 3768639
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "promedio",
+              "p": 0.527902717930677
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-074",
+      "hilo": "U06-H15",
+      "idioma": "es",
+      "texto": "¿Cuánto gasté en almuerzos en diciembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En diciembre de 2026 gastaste C$890 en Almuerzo oficina (3 gastos).",
+      "pieces": [
+        {
+          "label": "diciembre de 2026",
+          "value": "C$890",
+          "minor": 89000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9854660317494905
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-075",
+      "hilo": "U06-H15",
+      "idioma": "es",
+      "texto": "Anota 320 en almuerzo hoy",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 32000,
+          "moneda": "NIO",
+          "concepto": "Almuerzo",
+          "categoria": "f-alimentos",
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-076",
+      "hilo": "U06-H15",
+      "idioma": "es",
+      "texto": "Perdón, fueron 290",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "correccion-tarjeta",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 29000,
+          "moneda": "NIO",
+          "concepto": "Almuerzo",
+          "categoria": "f-alimentos",
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-077",
+      "hilo": "U06-H15",
+      "idioma": "es",
+      "texto": "Cancela eso",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse-cancelacion",
+      "kind": "answer",
+      "family": "meta",
+      "verdict": "Listo, lo descarté: no quedó anotado. Era Almuerzo (C$290).",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-078",
+      "hilo": "U06-H15",
+      "idioma": "es",
+      "texto": "¿Cuánto llevo en almuerzos entonces?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$890 en Almuerzo oficina (3 gastos).",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$890",
+          "minor": 89000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.5947029994554338
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-079",
+      "hilo": "U06-H16",
+      "idioma": "es",
+      "texto": "¿Cuánto llevo en entretenimiento este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$1,560 en Entretenimiento (2 gastos).",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": "C$1,560",
+          "minor": 156000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.6300360171041579
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-080",
+      "hilo": "U06-H16",
+      "idioma": "es",
+      "texto": "¿Y cuánto es el tope?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "porque",
+      "verdict": "Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.41664554041799756
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-081",
+      "hilo": "U06-H16",
+      "idioma": "es",
+      "texto": "Gasté 850 en cine hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 85000,
+          "moneda": "NIO",
+          "concepto": "Cien",
+          "categoria": null,
+          "subcategoria": null,
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-12-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": {
+        "concepto": "Cien",
+        "stepKind": "pregunta",
+        "question": "¿La creo como categoría nueva, aparte, o bajo una que ya tienes?",
+        "echo": null,
+        "text": null
+      },
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-12",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Cien",
+            "amountMinor": 85000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "",
+            "subId": "",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-12-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06-082",
+      "hilo": "U06-H16",
+      "idioma": "es",
+      "texto": "¿Cuánto me queda ahora del tope de entretenimiento?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "presupuesto",
+      "verdict": "De tu estimación de Entretenimiento te quedan C$1,440: llevas C$1,560 de C$3,000 este mes.",
+      "pieces": [
+        {
+          "label": "Entretenimiento",
+          "value": "C$1,560",
+          "minor": 156000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.24049919421749272
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-083",
+      "hilo": "U06-H16",
+      "idioma": "es",
+      "texto": "Gracias, todo claro",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.36809425659454226
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-084",
+      "hilo": "U06-H17",
+      "idioma": "es",
+      "texto": "¿Cuánto mandé de remesa a Marta Duarte este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "remesas",
+      "verdict": "No hay envíos a Marta Duarte anotados: en tu libro no hay ni una remesa con su nombre.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.36420843942419223
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Es la misma Marta Duarte de tu registro de personas, donde van C$22,500 en gastos con su nombre.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Remesas"
+      ]
+    },
+    {
+      "id": "U06-085",
+      "hilo": "U06-H17",
+      "idioma": "es",
+      "texto": "¿Y cuánto le he mandado en total?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "remesas",
+      "verdict": "No hay envíos a Marta Duarte anotados: en tu libro no hay ni una remesa con su nombre.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.4066427948897257
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Es la misma Marta Duarte de tu registro de personas, donde van C$22,500 en gastos con su nombre.",
+      "registrar": null,
+      "acciones": [
+        "Verlo en Remesas"
+      ]
+    },
+    {
+      "id": "U06-086",
+      "hilo": "U06-H17",
+      "idioma": "es",
+      "texto": "¿Qué día suele salir esa remesa?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "calendario",
+      "verdict": "Ese movimiento cae el día 5 del mes: la última vez fue el 5 de diciembre de 2026 (2026-12-05).",
+      "pieces": [
+        {
+          "label": "Ese movimiento",
+          "value": "C$4,500",
+          "minor": 450000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "sintesis",
+              "p": 0.25060411705603125
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "El libro trae 5 de estos movimientos; el día es el de la línea más reciente.",
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-087",
+      "hilo": "U06-H17",
+      "idioma": "es",
+      "texto": "También quiero saber cuánto pagué de cuota de la moto este mes",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "Del préstamo de Prestamo Moto has pagado C$15,000 de los C$54,000: te quedan C$39,000.",
+      "pieces": [
+        {
+          "label": "Pagado",
+          "value": "C$15,000",
+          "minor": 1500000
+        },
+        {
+          "label": "Queda",
+          "value": "C$39,000",
+          "minor": 3900000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.34725327971905623
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-088",
+      "hilo": "U06-H17",
+      "idioma": "es",
+      "texto": "¿Y cuántas cuotas llevo pagadas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "porque",
+      "verdict": "Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "conteo",
+              "p": 0.6317813703800333
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-089",
+      "hilo": "U06-H18",
+      "idioma": "es",
+      "texto": "¿Cuántos cafés tengo anotados el 14 de diciembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En diciembre de 2026 gastaste C$650 en Cafe Las Flores (5 gastos).",
+      "pieces": [
+        {
+          "label": "diciembre de 2026",
+          "value": "C$650",
+          "minor": 65000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "conteo",
+              "p": 0.47951175324360784
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-090",
+      "hilo": "U06-H18",
+      "idioma": "es",
+      "texto": "Borra uno de los cafés del 14 de diciembre",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "orden",
+      "kind": "ask",
+      "family": "ask:objetivo",
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "nada-abierto",
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-4": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-091",
+      "hilo": "U06-H18",
+      "idioma": "es",
+      "texto": "¿Cuántos cafés me quedaron en diciembre?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En diciembre de 2026 gastaste C$650 en Cafe Las Flores (5 gastos).",
+      "pieces": [
+        {
+          "label": "diciembre de 2026",
+          "value": "C$650",
+          "minor": 65000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "conteo",
+              "p": 0.4847673939535509
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Verlo en Estudio · Flujo"
+      ]
+    },
+    {
+      "id": "U06-092",
+      "hilo": "U06-H18",
+      "idioma": "es",
+      "texto": "Ok, perfecto",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse",
+      "kind": "acuse",
+      "family": null,
+      "verdict": "",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.4669946593552886
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-093",
+      "hilo": "U06-H18",
+      "idioma": "es",
+      "texto": "Hasta mañana",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "social",
+      "verdict": "Hasta luego. Aquí sigo cuando vuelvas.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.23005170963159044
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-094",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "¿Cuál es la tasa de cambio que usa mi libro?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conversor",
+      "verdict": "En tu libro, el dólar está a C$ 36.6243 — la tasa de tu Mesa de cambio, la misma que usa toda la app (si fijaste una manual, esa es la que manda).",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.4786641162346452
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": [
+        "Ir a la Mesa de cambio"
+      ]
+    },
+    {
+      "id": "U06-095",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "¿Cuánto son 200 dólares en córdobas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conversor",
+      "verdict": "$200 son C$7,324.86 con la tasa de tu Mesa de cambio.",
+      "pieces": [
+        {
+          "label": "$200",
+          "value": "C$7,324.86",
+          "minor": 732486
+        },
+        {
+          "label": "C$7,324.86",
+          "value": "C$7,324.86",
+          "minor": 732486
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "calculadora",
+              "p": 0.4095422224342315
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Tasas de tu Mesa de cambio: dólar–córdoba 36.6243. La manual que fijes manda sobre cualquier otra.",
+      "registrar": null,
+      "acciones": [
+        "Ir a la Mesa de cambio"
+      ]
+    },
+    {
+      "id": "U06-096",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "¿Y 500 dólares?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "conversor",
+      "verdict": "$500 son C$18,312.15 con la tasa de tu Mesa de cambio.",
+      "pieces": [
+        {
+          "label": "$500",
+          "value": "C$18,312.15",
+          "minor": 1831215
+        },
+        {
+          "label": "C$18,312.15",
+          "value": "C$18,312.15",
+          "minor": 1831215
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "calculadora",
+              "p": 0.7603873409281409
+            },
+            {
+              "familia": "calculadora",
+              "p": 0.4217543391936091
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": "Tasas de tu Mesa de cambio: dólar–córdoba 36.6243. La manual que fijes manda sobre cualquier otra.",
+      "registrar": null,
+      "acciones": [
+        "Ir a la Mesa de cambio"
+      ]
+    },
+    {
+      "id": "U06-097",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "¿Cuánto tengo en la Cuenta Dólares?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Este mes: salieron C$0 por Cuenta Dolares (0 movimientos).",
+      "pieces": [
+        {
+          "label": "Cuenta Dolares",
+          "value": "C$0",
+          "minor": 0
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ahorros",
+              "p": 0.435748480246532
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-098",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "¿Cuánto es eso en córdobas?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "calculadora",
+              "p": 0.4034192923747542
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "U06-099",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "¿Y en efectivo cuántos dólares tengo en la cartera?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "total",
+      "verdict": "La Queda no vive en una bolsa: es lo del mes sin dueño, -C$15,380.36, esté donde esté el dinero. Tu libro no separa el efectivo de la cuenta línea por línea, y no te invento la separación.",
+      "pieces": [
+        {
+          "label": "Queda",
+          "value": "-C$15,380.36",
+          "minor": -1538036
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "calculadora",
+              "p": 0.5796316577564975
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    },
+    {
+      "id": "U06-100",
+      "hilo": "U06-H19",
+      "idioma": "es",
+      "texto": "Súper, gracias",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Alimentos · este mes: salieron C$7,380 en 3 movimientos.",
+      "pieces": [
+        {
+          "label": "Alimentos",
+          "value": "C$7,380",
+          "minor": 738000
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.5111446597860442
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "oido-chico": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "oido-4": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": [],
+      "nota": null,
+      "registrar": null,
+      "acciones": []
+    }
+  ]
+}

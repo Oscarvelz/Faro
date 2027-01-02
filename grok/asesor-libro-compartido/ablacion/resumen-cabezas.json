@@ -1,0 +1,285 @@
+{
+  "oido": {
+    "llamadas": 701,
+    "votos": 690,
+    "abstenciones": 11,
+    "cambiosReales": 5,
+    "ejemplos": [
+      {
+        "id": "U02-052",
+        "texto": "Quisiera registrar un gasto de hoy en Supermercado La Colonia por 1,450 córdobas pagado desde Cuenta Córdobas.",
+        "con": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Anotas en la Hoja de Captura, con el + o el −: escribes el monto y el concepto en tus palabras, también pegando una list"
+        }
+      },
+      {
+        "id": "U02-053",
+        "texto": "Ayer tuve que comprar unas medicinas en Farmacia Saba y pagué 385 córdobas, ¿me haces el favor de anotarlo?",
+        "con": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Sí: «Farmacia Saba» está pagado — C$460, el 2026-12-09."
+        }
+      },
+      {
+        "id": "U05-019",
+        "texto": "Pagar 1200 dolares: 600 a Visa Clasica, 400 a Mastercard Oro y 200 a Visa Local",
+        "con": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Pagando C$52,442.81 al mes (tu ritmo de C$8,493.65 más los C$43,949.16 extra) sobre los C$53,650 y $1,210 (en total, con"
+        }
+      },
+      {
+        "id": "U05-056",
+        "texto": "Gasto 200 cafe y 300 taxi hoy",
+        "con": {
+          "via": "relato-desnudo",
+          "kind": "drafts",
+          "verdict": ""
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$8,861.63; lo programado del mes te deja en -C$10,860.3"
+        }
+      },
+      {
+        "id": "U05-057",
+        "texto": "Gasto 500 supermercado, 150 cafe y 240 almuerzo hoy",
+        "con": {
+          "via": "relato-desnudo",
+          "kind": "drafts",
+          "verdict": ""
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$8,861.63; lo programado del mes te deja en -C$10,860.3"
+        }
+      }
+    ]
+  },
+  "forma": {
+    "llamadas": 139,
+    "votos": 51,
+    "abstenciones": 88,
+    "cambiosReales": 0,
+    "ejemplos": []
+  },
+  "familia-segunda": {
+    "llamadas": 761,
+    "votos": 761,
+    "abstenciones": 0,
+    "cambiosReales": 0,
+    "ejemplos": []
+  },
+  "ciudadano": {
+    "llamadas": 9,
+    "votos": 0,
+    "abstenciones": 9,
+    "cambiosReales": 0,
+    "ejemplos": []
+  },
+  "oido-chico": {
+    "llamadas": 754,
+    "votos": 3,
+    "abstenciones": 751,
+    "cambiosReales": 2,
+    "ejemplos": [
+      {
+        "id": "U07-049",
+        "texto": "¿Ya se cobró Spotify este mes de diciembre?",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia."
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U07-050",
+        "texto": "¿Ya se cobró Adobe Creative en diciembre?",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia."
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "En diciembre de 2026 gastaste C$0 en Adobe Creative (0 gastos)."
+        }
+      }
+    ]
+  },
+  "oido-4": {
+    "llamadas": 752,
+    "votos": 10,
+    "abstenciones": 742,
+    "cambiosReales": 10,
+    "ejemplos": [
+      {
+        "id": "U01-001",
+        "texto": "saldo cuentas",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿cuánto tengo en total?» En total tienes C$167,304.96: C$141,804.96 en cuentas y C$25,500 en ahorros. Es el d"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U01-013",
+        "texto": "q pago viene",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿cuál es mi próximo pago?» En los próximos 31 días: lo primero que viene es «Mastercard Oro», el 22 de diciem"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U04-003",
+        "texto": "What is my total balance across all accounts?",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "I take it you mean: \"how much do I have in total?\" In total you have C$167,304.96: C$141,804.96 in accounts and C$25,500"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U04-077",
+        "texto": "How many times did I buy coffee in December?",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "I take it you mean: \"how many expenses did I have this month?\" This month you have 26 recorded expenses."
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U05-069",
+        "texto": "Total cuentas",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿cuánto tengo en total?» En total tienes C$167,304.96: C$141,804.96 en cuentas y C$25,500 en ahorros. Es el d"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U05-097",
+        "texto": "Resumen diciembre",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿cómo me fue este mes?» En este mes: entraron C$14,000 y $550 (en total, convertido a córdobas, C$34,143.37) "
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U05-098",
+        "texto": "Resumen noviembre",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿cómo me fue en noviembre?» En noviembre de 2026: entraron C$30,000 y $590 (en total, convertido a córdobas, "
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U07-065",
+        "texto": "¿Cuál fue el mes en que más gasté en farmacia?",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿en qué mes gasté más?» Tu mes más fuerte es noviembre 2026: C$41,695 y $179.98 (en total, convertido a córdo"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U07-066",
+        "texto": "¿Cuál fue el mes en que menos gasté en café?",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿en qué mes gasté menos?» Tu mes más suave es diciembre 2026: C$37,505 y $179.98 (en total, convertido a córd"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      },
+      {
+        "id": "U08-017",
+        "texto": "que pagos me toca hacer en lo que queda del mes",
+        "con": {
+          "via": "cascada",
+          "kind": "answer",
+          "verdict": "Entiendo: «¿qué me falta por pagar este mes?» En lo que queda del mes: lo primero que viene es «Mastercard Oro», el 22 d"
+        },
+        "sin": {
+          "via": "cascada",
+          "kind": "unknown",
+          "verdict": ""
+        }
+      }
+    ]
+  }
+}
