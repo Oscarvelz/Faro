@@ -338,7 +338,7 @@ export function MonthTower({ reading, income, left, queda, openPart, onPart, mor
   /** 1.3.1066: el desglose de la Queda (queda.ts), para que la cifra
    * nombre contra qué falta y su fila total abra la cuenta. Sin
    * sesión no hay desglose y la fila queda como estaba: sin puerta. */
-  queda?: { base: number; duesRest: number; reserve: number } | null;
+  queda?: { base: number; duesRest: number; reserve: number; sumaCuotas: number } | null;
   openPart: string | null; onPart: (id: "base" | "unique" | "transfer" | "total") => void;
   more: boolean; onMore: () => void; children?: React.ReactNode;
 }) {
@@ -425,7 +425,7 @@ export function MonthTower({ reading, income, left, queda, openPart, onPart, mor
               nada que no se pueda mostrar. */}
           {short && queda ? <span className="a2-badge">{[
             queda.reserve > 0 ? L(lang, `Tus presupuestos apartan ${fmt(queda.reserve)}`, `Your budgets set aside ${fmt(queda.reserve)}`) : null,
-            queda.duesRest > 0 ? L(lang, `Pagos que faltan: ${fmt(queda.duesRest)}`, `Payments still due: ${fmt(queda.duesRest)}`) : null,
+            queda.duesRest + queda.sumaCuotas > 0 ? L(lang, `Pagos que faltan: ${fmt(queda.duesRest + queda.sumaCuotas)}`, `Payments still due: ${fmt(queda.duesRest + queda.sumaCuotas)}`) : null,
           ].filter(Boolean).join(" · ") || L(lang, `Entraron ${fmt(income)}`, `${fmt(income)} came in`)}</span> : null}
         </div>
       </div>
@@ -455,8 +455,8 @@ export function MonthTower({ reading, income, left, queda, openPart, onPart, mor
             <span className="a2-sum-name">{short ? L(lang, "Te faltan", "Short") : L(lang, "Te quedan", "Left")}</span>
             <strong className="num">{fmt(Math.abs(left))}</strong>
             {openPart === "total" ? <p className="a2-sum-rule">{L(lang,
-              `La cuenta: entró menos salió, quedan ${fmt(queda.base)}${queda.duesRest > 0 ? `; de ahí salen los pagos que faltan, ${fmt(queda.duesRest)}` : ""}${queda.reserve > 0 ? `; y lo apartado en tus presupuestos, ${fmt(queda.reserve)}` : ""}.`,
-              `The account: what came in less what went out leaves ${fmt(queda.base)}${queda.duesRest > 0 ? `; from there come the payments still due, ${fmt(queda.duesRest)}` : ""}${queda.reserve > 0 ? `; and what your budgets set aside, ${fmt(queda.reserve)}` : ""}.`)}</p> : null}
+              `La cuenta: entró menos salió, sin restar lo que guardaste, quedan ${fmt(queda.base)}${queda.duesRest + queda.sumaCuotas > 0 ? `; de ahí salen los pagos que faltan, ${fmt(queda.duesRest + queda.sumaCuotas)}` : ""}${queda.reserve > 0 ? `; y lo apartado en tus presupuestos, ${fmt(queda.reserve)}` : ""}.`,
+              `The account: what came in less what went out, without subtracting what you saved, leaves ${fmt(queda.base)}${queda.duesRest + queda.sumaCuotas > 0 ? `; from there come the payments still due, ${fmt(queda.duesRest + queda.sumaCuotas)}` : ""}${queda.reserve > 0 ? `; and what your budgets set aside, ${fmt(queda.reserve)}` : ""}.`)}</p> : null}
           </button>
         ) : (
           <div className={`a2-sum-row is-total${short ? " is-short" : ""}`} role="listitem">

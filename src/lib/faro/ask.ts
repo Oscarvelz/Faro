@@ -539,7 +539,7 @@ function leftAnswer(
         : reading.income === 0 && reading.outTotal === 0
           ? L(lang, "Este mes no tiene nada anotado: no entró ni salió nada, así que no hay una queda que cerrar — ese cero es el vacío del mes, no una medida.", "This month has nothing recorded: nothing came in or went out, so there's no left to close — that zero is the month's void, not a measurement.")
           : L(lang, `Te quedan ${money(qf.queda)} para cerrar el mes${reservado ? `, ya con ${money(reservado)} reservados para los pagos que faltan y tus presupuestos; la resta del mes va en ${money(reading.left)}` : ""}.`, `You have ${money(qf.queda)} left to close the month${reservado ? `, with ${money(reservado)} already reserved for the payments ahead and your budgets; the month's subtraction stands at ${money(reading.left)}` : ""}.`),
-      // La cuenta que se sirve en el Asesor es loQueQueda (ask2.ts, leyes 12 y 43); esta es la de la Queda de Central.
+      // El Asesor dice esta misma cuenta por loQueQueda (ask2.ts); esta forma solo la ve quien llame a este módulo directo.
       pieces: [
         { label: L(lang, "Entró", "Came in"), minor: reading.income },
         { label: L(lang, "Salió", "Went out"), minor: -reading.outTotal },

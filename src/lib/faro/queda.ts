@@ -11,6 +11,12 @@
  *         − lo que queda sin gastar de los presupuestos, que es para
  *           sus categorías
  *
+ * LEYES 9, 12 Y 43 (Oscar, 2026-12-24 y 2027-01-02, «que central no haga
+ * errores»): lo movido al ahorro propio no sale de lo que queda, porque
+ * sigue siendo tuyo; lo sacado de ese ahorro no es ingreso; la cuota de
+ * préstamo del mes sin pagar se resta; y un pago ya anotado en el mes no
+ * se resta otra vez como pago que falta. El Asesor lee ESTA cuenta.
+ *
  * Con la regla contra el doble descuento: un pago programado que cae
  * dentro de una categoría con presupuesto se cuenta UNA vez — sale de
  * la reserva de esa categoría, no se resta dos veces.
@@ -26,8 +32,11 @@
  */
 import { budgetFigures } from "./budgets";
 import { duesWindow, type DueEntry } from "./dues";
-import { summarize } from "./engine";
+import { esSacado, inView, monthLines, roleOf, summarize } from "./engine";
 import { convertMinor } from "./money";
+import { sumarAsentado, type Asentado } from "./moneda-asentada";
+import { cuotasSinPagar, type CuotaDelMes } from "./prestamo-estado";
+import { loanCategory } from "./loans";
 import { envelopeFigure, envelopesOf } from "./sobre";
 
 /** El resumen del motor: engine lo declara sin exportarlo, así que aquí
@@ -37,8 +46,18 @@ import { todayIso } from "./loans";
 import type { Lang, LedgerState } from "./types";
 
 export type QuedaFigure = {
-  /** La base de siempre: entró − salió anotado (el opportunity del motor). */
+  /** Lo que va del mes: entró − salió, sin lo apartado a lo propio (ley 43). */
   base: number;
+  entro: number;
+  /** Lo que salió de verdad: sin lo apartado a lo propio. */
+  salio: number;
+  /** Lo movido al ahorro propio y lo sacado de él este mes: no cuentan, y se dicen. */
+  apartado: number;
+  sacado: number;
+  propio: { apartado: Asentado; sacado: Asentado };
+  /** Las cuotas de préstamo del mes sin pagar (ley 12). */
+  cuotas: CuotaDelMes[];
+  sumaCuotas: number;
   /** Pagos programados que faltan hasta fin de mes, con monto conocido. */
   duesRest: number;
   /** Lo que queda sin gastar de los presupuestos, ya sin la parte que los pagos de arriba ocupan. */
@@ -60,18 +79,37 @@ function endOfMonthIso(key: string): string {
 
 export function quedaFigure(state: LedgerState, key: string, lang: Lang, today: string = todayIso()): QuedaFigure {
   const summary = summarize(state, key, lang);
-  const base = summary.opportunity;
+  const { display, rateE4 } = state.settings;
+  const vivas = monthLines(state, key).filter((l) => l.active && !l.rest && !l.archived);
+  let apartado = 0, sacado = 0;
+  const propio = { apartado: {} as Asentado, sacado: {} as Asentado };
+  for (const l of vivas) {
+    if (l.xfer || roleOf(state.structure, l.categoryId) !== "savings") continue;
+    const saca = esSacado(state.structure, l);
+    if (l.kind.startsWith("income") && !saca) continue; // un interés archivado bajo ahorros sí entró
+    // Una salida a lo propio en negativo también es sacar: se dice en positivo.
+    if (saca || l.amountMinor < 0) { sacado += Math.abs(inView(l, display, rateE4)); sumarAsentado(propio.sacado, l.currency, Math.abs(l.amountMinor)); }
+    else { apartado += inView(l, display, rateE4); sumarAsentado(propio.apartado, l.currency, l.amountMinor); }
+  }
+  const salio = summary.spend, entro = summary.income, base = entro - salio;
   const currentKey = today.slice(0, 7);
+  const cuotas = key <= currentKey ? cuotasSinPagar(state, key, today) : [];
+  const sumaCuotas = cuotas.reduce((acc, q) => acc + q.cuota, 0);
+  const partes = { base, entro, salio, apartado, sacado, propio, cuotas, sumaCuotas, summary };
   if (key !== currentKey) {
-    return { base, duesRest: 0, reserve: 0, queda: base, dues: [], budgets: [], summary };
+    return { ...partes, duesRest: 0, reserve: 0, queda: base - sumaCuotas, dues: [], budgets: [] };
   }
   const end = endOfMonthIso(key);
   const daysLeft = Math.max(0, Math.round((Date.parse(`${end}T12:00:00`) - Date.parse(`${today}T12:00:00`)) / 86400000));
-  // Pagos que faltan: de hoy a fin de mes, salidas con monto conocido.
-  // Los préstamos sin cuota modelada (amt null) no inventan cifra y no
-  // entran; lo que entra (lent) no es un pago.
+  // Pagos que faltan: salidas con monto conocido que el mes aún no trae
+  // anotadas. La serie que ya vive en el mes está dentro de «salió»:
+  // restarla aquí la contaba dos veces (ley 12). La cuota de este mes que
+  // ya venció sin pagarse también falta. Los préstamos van por su cuota
+  // (cuotasSinPagar); lo que entra (lent) no es un pago.
+  const yaAnotadas = new Set(vivas.map((l) => l.seriesId || l.id));
   const dues = duesWindow(state, daysLeft, today).filter(
-    (d) => d.amt !== null && d.on >= today && d.on <= end && (d.kind === "cuota" || d.kind === "card"),
+    (d) => d.amt !== null && d.on <= end && (d.kind === "card" ? d.on >= today
+      : d.kind === "cuota" && d.on >= `${key}-01` && !d.line?.archived && !yaAnotadas.has(d.line?.seriesId || d.id)),
   );
   const duesRest = dues.reduce((acc, d) => acc + (d.amt ?? 0), 0);
   // Reserva de presupuestos: lo que queda sin gastar por categoría.
@@ -80,7 +118,6 @@ export function quedaFigure(state: LedgerState, key: string, lang: Lang, today: 
   // base y los pagos de esta cuenta viven en la moneda de exhibición —
   // sumarlas crudas mezclaba monedas. Cada resto se convierte a la moneda
   // de exhibición con la tasa del libro, como hace la ventana de pagos.
-  const { display, rateE4 } = state.settings;
   const figures = budgetFigures(state, key, today);
   const leftByCat = new Map<string, number>();
   for (const f of figures) {
@@ -113,7 +150,11 @@ export function quedaFigure(state: LedgerState, key: string, lang: Lang, today: 
     if (!catId || !leftByCat.has(catId)) continue;
     leftByCat.set(catId, Math.max(0, (leftByCat.get(catId) ?? 0) - (d.amt ?? 0)));
   }
+  for (const q of cuotas) {
+    const catId = loanCategory(state, q.loan.book).cat?.id;
+    if (catId && leftByCat.has(catId)) leftByCat.set(catId, Math.max(0, (leftByCat.get(catId) ?? 0) - q.cuota));
+  }
   const budgets = [...leftByCat.entries()].filter(([, left]) => left > 0).map(([catId, left]) => ({ catId, left }));
   const reserve = budgets.reduce((acc, b) => acc + b.left, 0);
-  return { base, duesRest, reserve, queda: base - duesRest - reserve, dues, budgets, summary };
+  return { ...partes, duesRest, reserve, queda: base - duesRest - reserve - sumaCuotas, dues, budgets };
 }

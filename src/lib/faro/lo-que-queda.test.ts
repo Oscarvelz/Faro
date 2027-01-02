@@ -29,13 +29,13 @@ const di = (l: LedgerState, q: string, lang: Lang = "es"): string => {
   return r.kind === "answer" ? r.verdict : r.kind;
 };
 
-test("ley 43: lo movido al ahorro propio no sale, y se dice; la Queda de Central no cambia", () => {
+test("ley 43: lo movido al ahorro propio no sale, y se dice; Central marca la misma cifra", () => {
   const l = libro([SUELDO, RENTA, APARTA]);
   const v = di(l, "¿cuánto me queda este mes?");
   assert.match(v, /^Te quedan \$600 para terminar el mes\./);
   assert.match(v, /No resté lo que moviste a tu ahorro \(\$150\)/);
-  assert.match(v, /Central cuenta distinto y marca \$450/);
-  assert.equal(quedaFigure(l, KEY, "es", HOY).queda, 45000);
+  assert.doesNotMatch(v, /Central/);
+  assert.equal(quedaFigure(l, KEY, "es", HOY).queda, 60000);
 });
 test("ley 9: lo sacado de un bolsillo propio no entra", () => {
   assert.match(di(libro([SUELDO, RENTA, SACA]), "¿cuánto me queda este mes?"), /^Te quedan \$600 .*No conté como entrada lo que sacaste de tu ahorro \(\$50\)/);
@@ -62,15 +62,6 @@ test("todas las puertas dan la misma cifra", () => {
 test("el mes cerrado lleva la misma cuenta, se pregunte como se pregunte", () => {
   const l = libro([SUELDO], [SUELDO, RENTA, APARTA].map((x) => ({ ...x, monthKey: "2026-11", bookedOn: "2026-11-05" })));
   for (const q of ["¿cuánto me quedó el mes pasado?", "¿cuánto me sobró en noviembre?", "cuánto me quedaba en noviembre"]) assert.match(di(l, q), /te sobraron \$600/, q);
-});
-test("«¿de dónde sale?» no cita a Central cuando Central marca otra cifra", () => {
-  const fuente = (ls: Line[]) => {
-    const l = libro(ls);
-    const r = answerBankQuestion(l, KEY, "es", makeNamer(l.structure, "es"), "¿cuánto me queda este mes?", { ledger: l, lang: "es", today: HOY, display: "USD", makeId: () => "q", now: `${HOY}T12:00:00.000Z` }, HOY);
-    return r.kind === "answer" ? r.source : [];
-  };
-  assert.deepEqual(fuente([SUELDO, RENTA, APARTA]), ["libros.lineas"]);
-  assert.deepEqual(fuente([SUELDO, RENTA]), ["central.queda", "libros.lineas"]);
 });
 test("en negativo dice lo que falta; el mes vacío no es un cero", () => {
   assert.match(di(libro([RENTA]), "¿cuánto me queda este mes?"), /te faltan \$400/);

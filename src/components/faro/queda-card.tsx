@@ -4,7 +4,7 @@ import { Wallet } from "lucide-react";
 import { useFaro } from "./provider";
 import { Hint } from "./hint";
 import { quedaFigure } from "@/lib/faro/queda";
-import { formatMoney } from "@/lib/faro/money";
+import { formatMoney, roundHalfAway } from "@/lib/faro/money";
 import { PiecePlate } from "./fit-pick";
 import { categoryColor } from "@/lib/faro/colors";
 import { namedIconFor } from "@/lib/faro/faces";
@@ -64,7 +64,7 @@ export function QuedaDetail() {
   const cur2 = key === todayIso().slice(0, 7);
   const last = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
   const days = Math.max(1, last - Number(todayIso().slice(8, 10)) + 1);
-  const per = Math.round(q.queda / days);
+  const per = roundHalfAway(q.queda / days); // el mismo redondeo de today.ts: la tarjeta y el widget dicen la misma cifra
   return (
     <section className="card qd-card" data-anchor="queda-detail">
       <div className="qd-head" data-anchor="desk-hoy">
@@ -84,6 +84,19 @@ export function QuedaDetail() {
           <span className="qd-name">{L(lang, "Lo que va del mes", "The month so far")} <span className="qd-sub">{L(lang, "(entró − salió)", "(in − out)")}</span></span>
           <span className="qd-amt num">{fmt(q.base)}</span>
         </div>
+        {/* Ley 43: lo movido al ahorro propio no se resta, y se dice. */}
+        {q.apartado ? (
+          <div className="qd-row qd-detail">
+            <span className="qd-name">{L(lang, "Apartaste a tu ahorro: sigue siendo tuyo, no se resta", "Moved to your savings: still yours, not subtracted")}</span>
+            <span className="qd-amt num">{fmt(q.apartado)}</span>
+          </div>
+        ) : null}
+        {q.sacado ? (
+          <div className="qd-row qd-detail">
+            <span className="qd-name">{L(lang, "Sacaste de tu ahorro: ya era tuyo, no cuenta como entrada", "Taken from your savings: already yours, not counted as income")}</span>
+            <span className="qd-amt num">{fmt(q.sacado)}</span>
+          </div>
+        ) : null}
         {true ? (
           <div className="qd-row">
             {/* 1.3.889 (fallo de Oscar): esta fila se llama Vencimientos
@@ -98,6 +111,13 @@ export function QuedaDetail() {
           <div className="qd-row qd-detail" key={d.id}>
             <span className="qd-name">{d.name} <span className="qd-when">· {humanDay(d.on, lang)}</span></span>
             <span className="qd-amt num">{fmt(d.amt ?? 0)}</span>
+          </div>
+        ))}
+        {/* Ley 12: la cuota de préstamo del mes, sin pagar, también falta. */}
+        {q.cuotas.map((k) => (
+          <div className="qd-row" key={k.loan.id}>
+            <span className="qd-name">{L(lang, `Cuota de ${k.lender}`, `${k.lender} payment`)} <span className="qd-sub">{L(lang, "(sin pagar este mes)", "(not paid this month)")}</span></span>
+            <span className="qd-amt num">− {fmt(k.cuota)}</span>
           </div>
         ))}
         {q.reserve ? (

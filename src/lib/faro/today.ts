@@ -60,7 +60,7 @@ export function todaySpend(state: LedgerState, today: string = todayIso()): Toda
   const q = quedaFigure(state, key, state.settings.lang, today);
   const lastDay = new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)), 0).getDate();
   const daysLeft = Math.max(1, lastDay - Number(today.slice(8, 10)) + 1);
-  return { freeMinor: q.queda, dueMinor: q.duesRest + q.reserve, dueCount: q.dues.length, daysLeft,
+  return { freeMinor: q.queda, dueMinor: q.duesRest + q.reserve + q.sumaCuotas, dueCount: q.dues.length + q.cuotas.length, daysLeft,
     perDayMinor: roundHalfAway(q.queda / daysLeft) };
 }
 

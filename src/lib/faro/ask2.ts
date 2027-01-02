@@ -97,18 +97,19 @@ import { interestPaidTotal, loanInterestPaid, loanPays, loansOf, loanState } fro
 import { duesWindow, nextDueDayOn } from "./dues.ts";
 import { readProjection, freeAt, dayName } from "./projection.ts";
 import { intervalOf, stepDate } from "./cadence.ts";
-import { inView, isSpendLine, monthLines, summarize } from "./engine.ts";
+import { esSacado, inView, isSpendLine, monthLines, summarize } from "./engine.ts";
 import { budgetFigures, type BudgetFigure } from "./budgets.ts";
 import { cushionOf, hostAccounts, libreOf } from "./funds.ts";
 import { periodRange } from "./historial.ts";
 import { foldQ, parseQuestion } from "./lexicon.ts";
-import { convertMinor, formatGuest, formatMoney, formatRate, fromGuestMinor, guestDef, toGuestMinor } from "./money.ts";
+import { convertMinor, formatGuest, formatMoney, formatRate, fromGuestMinor, guestDef, toGuestMinor, roundHalfAway } from "./money.ts";
 import { askRecordOf, dateLabelOfDay } from "./askrecord.ts";
 import { QUESTION_BANK } from "./questionbank.ts";
 import { remitByPerson, remitHistory, recipientName, remitPeopleOf, dateOf, linkedPersonOf } from "./remit-people.ts";
 import { isRemitLine } from "./remesas.ts";
 import { savingsStock } from "./savings.ts";
 import { quedaFigure, type QuedaFigure } from "./queda.ts";
+import { estadoPrestamo, type CuotaDelMes, type EstadoPrestamo } from "./prestamo-estado.ts";
 import { parsePhrase, type ParseCtx } from "./textparse.ts";
 import type { Category, Currency, Lang, LedgerState, Line, Loan, PassiveRecord } from "./types.ts";
 import { passiveRecordsOf } from "./exit.ts";
@@ -21374,17 +21375,17 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
     && !(!/hoy|today/.test(folded) && /(al mes|este mes|al ano|esta semana|por semana|this month|this week|manana|tomorrow|semana que viene|proxima semana|semana siguiente|next week|mes que viene|mes siguiente|next month|pasado manana|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded))) {
     const reading = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
     const leftDays = Math.max(1, daysIn - day + 1);
-    const q870 = quedaFigure(c.state, c.key, c.lang, c.today); const per = q870.queda > 0 ? Math.floor(q870.queda / leftDays) : 0; // 1.3.870: una sola Queda, fallo de Oscar 2026-12-11
+    const q870 = quedaFigure(c.state, c.key, c.lang, c.today); const per = q870.queda > 0 ? roundHalfAway(q870.queda / leftDays) : 0; /* el mismo redondeo de Central (today.ts) */ // 1.3.870: una sola Queda, fallo de Oscar 2026-12-11
     return {
       kind: "answer", family: "promedio",
       // OLA 26 (U1, en la misma expresión): con la queda en negativo,
       // «hasta $0» sin causa era la cifra muda — el cero se traduce:
       // el mes ya salió por encima de lo que entró, y por eso no hay
       // margen hoy.
-      verdict: reading.left < 0
-        ? L(c.lang, `Hoy no hay margen: este mes ya salió ${c.money(-reading.left)} más de lo que entró, así que tu ritmo seguro de hoy es $0 — no es un castigo, es la resta del mes tal como va.`, `Today there's no room: this month ${c.money(-reading.left)} more has gone out than came in, so your safe pace today is $0 — it's not a punishment, it's the month's subtraction as it stands.`)
-        : L(c.lang, `Hoy puedes gastar hasta ${c.money(per)} sin pasarte: es tu Queda del mes (${c.money(Math.max(0, q870.queda))}, con lo reservado ya fuera y la resta en ${c.money(reading.left)}) repartida entre los ${leftDays} días que quedan, hoy incluido.`, `Today you can spend up to ${c.money(per)} without going over: it's what's left of your month (${c.money(Math.max(0, reading.left))}) spread over the ${leftDays} days remaining, today included.`),
-      pieces: [{ label: L(c.lang, "Queda del mes", "Left this month"), minor: Math.max(0, reading.left) }, { label: L(c.lang, "Por día, desde hoy", "Per day, from today"), minor: per }],
+      verdict: q870.queda <= 0
+        ? L(c.lang, `Hoy no hay margen: ${q870.base < 0 ? `este mes ya salió ${c.money(-q870.base)} más de lo que entró` : `lo que falta pagar y lo reservado pasan de lo que va del mes por ${c.money(-q870.queda)}`}, así que tu ritmo seguro de hoy es $0 — no es un castigo, es la resta del mes tal como va.`, `Today there's no room: ${q870.base < 0 ? `this month ${c.money(-q870.base)} more has gone out than came in` : `what's still due and what's reserved run ${c.money(-q870.queda)} past the month so far`}, so your safe pace today is $0 — it's not a punishment, it's the month's subtraction as it stands.`)
+        : L(c.lang, `Hoy puedes gastar hasta ${c.money(per)} sin pasarte: es tu Queda del mes (${c.money(q870.queda)}, con lo reservado ya fuera y la resta en ${c.money(q870.base)}) repartida entre los ${leftDays} días que quedan, hoy incluido.`, `Today you can spend up to ${c.money(per)} without going over: it's what's left of your month (${c.money(q870.queda)}) spread over the ${leftDays} days remaining, today included.`),
+      pieces: [{ label: L(c.lang, "Queda del mes", "Left this month"), minor: Math.max(0, q870.queda) }, { label: L(c.lang, "Por día, desde hoy", "Per day, from today"), minor: per }],
       note: L(c.lang, "El supuesto, dicho: lo que queda se reparte parejo; un día de gasto fuerte pide días más ligeros después.", "The assumption, stated: what's left is spread evenly; a heavy day asks for lighter days after."),
       graph: [{
         id: "ritmo", label: L(c.lang, "Tu ritmo seguro de hoy", "Your safe pace today"), minor: per, tense: "proyectado", flow: "flujo", currency: c.display, unit: L(c.lang, "al día", "a day"),
@@ -37217,47 +37218,8 @@ function lecHijaRastro(c: Ctx, folded: string, convo?: ConvoFrame | null): BankR
  * en el libro; el que no se resuelve sirve la falta que nombra
  * los préstamos guardados, y el parentesco del prestamista no
  * lo dice el libro. */
-type EstadoPrestamo = { cur: Currency; lender: string; recibido: number; pagado: number; npagos: number; cuota: number; quedan: number; faltan: number; pagadoAnio: number; /** Los meses que traen un pago suyo. */ meses: string[] };
-function estadoPrestamo(c: Ctx, loan: Loan): EstadoPrestamo {
-  const pagos: { f: string; v: number }[] = [];
-  const meses: string[] = [];
-  /* CORTE LECTURA (los pagos que no bajan el saldo, la especie
-   * del libro 4): el pago dictado que no trae su loanId — la
-   * línea llana con el concepto en «Cuota de X» o «Pago a X» —
-   * no bajaba el saldo servido, porque la atadura era solo por
-   * loanId. La línea sin atadura se ata por su forma entera:
-   * el concepto ABRE con el nombre del pago (cuota, pago,
-   * abono) y nombra al prestamista. El verbo suelto («pagué la
-   * cena de Alvin») no abre así y no se ata. */
-  const lenderF = foldQ(loan.lender);
-  const esPagoSinAtadura = (l: Line): boolean => {
-    if (l.loanId || !l.active || l.rest) return false;
-    if (!isOut(l)) return false;
-    const cf = foldQ(l.concept);
-    if (!/^(cuota|pago|abono|payment|installment)\b/.test(cf)) return false;
-    return lenderF.length >= 3 && cf.includes(lenderF);
-  };
-  for (const [k, m] of Object.entries(c.state.months)) {
-    for (const l of m.lines) {
-      if ((l.loanId !== loan.id && !esPagoSinAtadura(l)) || !l.active || l.rest) continue;
-      /* LEY 39: el préstamo se cuenta en SU moneda; antes se restaba
-       * el pago convertido del monto sin convertir. */
-      const v = inView(l, loan.currency, c.state.settings.rateE4);
-      if (!v) continue;
-      pagos.push({ f: l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${k}-01`, v: Math.abs(v) });
-      meses.push(k);
-    }
-  }
-  pagos.sort((a, b) => (a.f < b.f ? -1 : 1));
-  const pagado = pagos.reduce((a, p) => a + p.v, 0);
-  const anio = c.today.slice(0, 4);
-  const pagadoAnio = pagos.filter((p) => p.f.startsWith(anio)).reduce((a, p) => a + p.v, 0);
-  const cuota = pagos.length ? pagos[pagos.length - 1].v : 0;
-  const quedan = Math.max(0, loan.amountMinor - pagado);
-  return { cur: loan.currency, lender: loan.lender, recibido: loan.amountMinor, pagado, npagos: pagos.length, cuota, quedan, faltan: cuota > 0 ? Math.ceil(quedan / cuota) : 0, pagadoAnio, meses };
-}
 function prestamosDelLibro(c: Ctx): { loan: Loan; e: EstadoPrestamo }[] {
-  return loansOf(c.state).map((loan) => ({ loan, e: estadoPrestamo(c, loan) }));
+  return loansOf(c.state).map((loan) => ({ loan, e: estadoPrestamo(c.state, loan, c.today) }));
 }
 /* El referente: "banco" si algún prestamista lo nombra, "carro"
  * si los pagos de un préstamo lo nombran; el personal o
@@ -37616,64 +37578,26 @@ function servirSueldoDosPeriodos(c: Ctx): BankResult | null {
       `The previous payment was ${c.money(previo)} and the last one ${c.money(ultimo)}: the difference is ${c.money(Math.abs(ultimo - previo))} per payment.`);
   return { kind: "answer", family: "historia", verdict, pieces: [], note: null, source: ["central.gastare"], lines: 0 };
 }
-/* LO QUE ME QUEDA (cura del 2 de enero de 2027; leyes 9, 12,
- * 18, 41 y 43). UNA cuenta para todas las puertas de «¿cuánto
- * me queda este mes?». Había cuatro y daban cifras distintas
- * del mismo mes: una la resta cruda, otra la Queda de Central,
- * otra con la cuota vencida, y ninguna oía la ley 43.
- *
- *   lo que queda = lo que entró
- *     − lo que salió, SIN lo movido al ahorro propio (ley 43:
- *       sigue siendo tuyo) y sin contar como entrada lo sacado
- *       de un bolsillo propio (ley 9: es un movimiento);
- *     − los pagos con fecha que faltan y el resto de los
- *       presupuestos, como los reserva la Queda de Central;
- *     − la cuota de préstamo del mes que no está pagada (ley 12).
- *
- * La Queda de Central no cambia: cuando su cifra es otra, la
- * respuesta la nombra y dice por qué. HUECOS H7 y H11, abiertos:
- * el mínimo de la tarjeta se resta (como siempre, y nombrado) y
- * el abono a la tarjeta no. */
-type CuotaDelMes = { lender: string; cuota: number; asentado: Asentado; dia: number };
-function cuotasSinPagar(c: Ctx, key: string): CuotaDelMes[] {
-  const out: CuotaDelMes[] = [];
-  for (const { loan, e } of prestamosDelLibro(c)) {
-    if (e.quedan <= 0 || e.cuota <= 0) continue;
-    const dia = loan.dueDay ?? 0;
-    if (!dia || e.meses.includes(key) || loan.takenOn.slice(0, 7) >= key) continue;
-    /* La cuota y el saldo viven en la moneda del préstamo (ley 39). */
-    const suya = Math.min(e.cuota, e.quedan);
-    out.push({ lender: loan.lender, cuota: convertMinor(suya, loan.currency, c.display, c.rateE4), asentado: { [loan.currency]: suya }, dia });
-  }
-  return out;
-}
+/* LO QUE ME QUEDA (2 de enero de 2027; leyes 9, 12, 18, 41 y 43). La
+ * cuenta es la de Central (queda.ts) y no hay otra: había cuatro y daban
+ * cifras distintas del mismo mes. Aquí solo se leen sus partes para
+ * decirlas, cada una en su moneda. */
 type LoQueQueda = {
   queda: number; entro: number; salio: number; entran: Line[]; salen: Line[];
-  /** Lo movido a lo propio menos lo sacado de lo propio: no cuenta, y se dice. */
   apartado: number; apartadoTxt: string; sacado: number; sacadoTxt: string;
   faltan: QuedaFigure["dues"]; sumaFaltan: number; presupuestos: number; cuotas: CuotaDelMes[]; sumaCuotas: number;
-  /** La Queda de Central, para decir la diferencia. */
-  central: number;
 };
 function loQueQueda(c: Ctx, key: string): LoQueQueda {
-  const qf = quedaFigure(c.state, key, c.lang, c.today);
-  const ls = monthLines(c.state, key).filter((l) => l.active && !l.rest && !l.xfer);
+  const q = quedaFigure(c.state, key, c.lang, c.today);
+  const ls = monthLines(c.state, key).filter((l) => l.active && !l.rest && !l.archived && !l.xfer && l.amountMinor !== 0);
   const propio = (l: Line) => roleOf(c.state, l.categoryId) === "savings";
-  const suma = (xs: readonly Line[]) => xs.reduce((a, l) => a + view(c, l), 0);
-  /* El mismo juicio de savings.ts: lo que sale de un bolsillo se
-   * asienta como entrada con el concepto «Traslado». Otra entrada
-   * archivada bajo ahorros (un interés) sí entró. */
-  const saca = (l: Line) => !isOut(l) && propio(l) && /^(traslado|transfer)$/.test(l.concept.trim().toLowerCase());
-  const entran = ls.filter((l) => !isOut(l) && !saca(l)), salen = ls.filter((l) => isOut(l) && !propio(l));
-  /* Una salida a lo propio en negativo también es sacar: se dice en positivo. */
-  const aparta = ls.filter((l) => isOut(l) && propio(l) && l.amountMinor > 0);
-  const sacan = [...ls.filter(saca), ...ls.filter((l) => isOut(l) && propio(l) && l.amountMinor < 0).map((l) => ({ ...l, amountMinor: -l.amountMinor }))];
-  const entro = suma(entran), salio = suma(salen), apartado = suma(aparta), sacado = suma(sacan);
-  const cuotas = cuotasSinPagar(c, key), sumaCuotas = cuotas.reduce((a, q) => a + q.cuota, 0);
+  const saca = (l: Line) => esSacado(c.state.structure, l);
   return {
-    queda: entro - salio - qf.duesRest - qf.reserve - sumaCuotas,
-    entro, salio, entran, salen, apartado, apartadoTxt: partesAsentadas(asentadoDeLineas(aparta), apartado, c), sacado, sacadoTxt: partesAsentadas(asentadoDeLineas(sacan), sacado, c),
-    faltan: qf.dues, sumaFaltan: qf.duesRest, presupuestos: qf.reserve, cuotas, sumaCuotas, central: qf.queda,
+    queda: q.queda, entro: q.entro, salio: q.salio,
+    entran: ls.filter((l) => !isOut(l) && !saca(l)), salen: ls.filter((l) => isOut(l) && !propio(l)),
+    apartado: q.apartado, apartadoTxt: partesAsentadas(q.propio.apartado, q.apartado, c),
+    sacado: q.sacado, sacadoTxt: partesAsentadas(q.propio.sacado, q.sacado, c),
+    faltan: q.dues, sumaFaltan: q.duesRest, presupuestos: q.reserve, cuotas: q.cuotas, sumaCuotas: q.sumaCuotas,
   };
 }
 /** Lo que entró o salió: cada parte en su moneda y, si hubo dos, la suma convertida con su nombre (ley 41). */
@@ -37687,9 +37611,7 @@ function frasePropio(c: Ctx, q: LoQueQueda): string {
 }
 function respuestaLoQueQueda(c: Ctx): BankResult {
   const q = loQueQueda(c, c.key);
-  /* «¿De dónde sale?» afirma que la pantalla de su fuente reporta
-   * la misma cifra: Central solo se cita cuando marca la misma. */
-  const source = q.central === q.queda ? ["central.queda", "libros.lineas"] : ["libros.lineas"];
+  const source = ["central.queda", "libros.lineas"];
   const actions = reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central");
   if (!q.entran.length && !q.salen.length && !q.apartado && !q.sacado && !q.sumaFaltan && !q.presupuestos && !q.sumaCuotas) {
     return {
@@ -37707,7 +37629,6 @@ function respuestaLoQueQueda(c: Ctx): BankResult {
     ...(q.presupuestos ? [L(c.lang, `${c.money(q.presupuestos)} que tus presupuestos tienen reservados`, `${c.money(q.presupuestos)} your budgets hold in reserve`)] : []),
     ...q.cuotas.map((k) => L(c.lang, `la cuota de ${k.lender} de este mes, aún sin pagar (${cifraAsentada(k.asentado, k.cuota, c)})`, `this month's ${k.lender} payment, not paid yet (${cifraAsentada(k.asentado, k.cuota, c)})`)),
   ];
-  const central = q.central !== q.queda ? L(c.lang, ` Central cuenta distinto y marca ${c.money(q.central)}.`, ` Your Center counts differently and reads ${c.money(q.central)}.`) : "";
   const abre = q.queda < 0
     ? L(c.lang, `Este mes tu queda va en negativo: te faltan ${c.money(-q.queda)} para cerrarlo.`, `This month your left runs negative: you're ${c.money(-q.queda)} short to close it.`)
     : L(c.lang, `Te quedan ${c.money(q.queda)} para terminar el mes.`, `You have ${c.money(q.queda)} left to finish the month.`);
@@ -37721,7 +37642,7 @@ function respuestaLoQueQueda(c: Ctx): BankResult {
   ];
   return {
     kind: "answer", family: "total",
-    verdict: `${abre} ${L(c.lang, `Entraron ${entro} y salieron ${salio}${restas.length ? `: la resta del mes va en ${c.money(q.entro - q.salio)}, y ya le quité ${junta(restas)}` : ""}.`, `${entro} came in and ${salio} went out${restas.length ? `: the month's subtraction stands at ${c.money(q.entro - q.salio)}, and I already took off ${junta(restas)}` : ""}.`)}${frasePropio(c, q)}${central}`,
+    verdict: `${abre} ${L(c.lang, `Entraron ${entro} y salieron ${salio}${restas.length ? `: la resta del mes va en ${c.money(q.entro - q.salio)}, y ya le quité ${junta(restas)}` : ""}.`, `${entro} came in and ${salio} went out${restas.length ? `: the month's subtraction stands at ${c.money(q.entro - q.salio)}, and I already took off ${junta(restas)}` : ""}.`)}${frasePropio(c, q)}`,
     pieces,
     /* La resta misma, de las mismas piezas: suman el total exacto. */
     ...(q.queda !== 0 ? { figure: { kind: "barras" as const, points: pieces.slice(0, -1), band: { floor: 0, total: q.queda }, note: null } } : {}),

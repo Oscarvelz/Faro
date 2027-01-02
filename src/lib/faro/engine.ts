@@ -56,6 +56,12 @@ export function isSpendLine(structure: Structure, l: Line): boolean {
   return (l.kind === "expense-fixed" || l.kind === "expense-variable" || l.kind === "purchase" || l.kind === "subscription") && !l.xfer && roleOf(structure, l.categoryId) !== "savings";
 }
 
+/** Lo sacado de un bolsillo propio se asienta como entrada con el concepto «Traslado» bajo
+ * ahorros (relato-settle.ts; savings.ts lo lee igual). Es un movimiento, no un ingreso (ley 9). */
+export function esSacado(structure: Structure, l: Line): boolean {
+  return l.kind.startsWith("income") && roleOf(structure, l.categoryId) === "savings" && /^(traslado|transfer)$/.test(l.concept.trim().toLowerCase());
+}
+
 export function inView(line: Line, display: Currency, rateE4: number): number {
   // La puerta anti-fuga (descanso.ts): una línea que descansa no cuenta, en ninguna lectura.
   /* EL $3 FANTASMA (orden del comandante, 2026-12-24): la
@@ -87,9 +93,11 @@ function asentadoDe(lines: readonly Line[], pasa: (l: Line) => boolean): Asentad
 
 export function summarize(state: LedgerState, key: string, lang: Lang): Summary {
   const { settings, structure } = state;
-  const lines = monthLines(state, key);
+  // Una transferencia no entra ni sale en ninguna lectura (T01, isSpendLine), y lo sacado del ahorro propio no es ingreso (ley 9).
+  const lines = monthLines(state, key).filter((l) => !l.xfer);
   const { display, rateE4 } = settings;
-  const income = sum(lines, display, rateE4, (l) => l.kind === "income-fixed" || l.kind === "income-variable");
+  const esIngreso = (l: Line) => (l.kind === "income-fixed" || l.kind === "income-variable") && !esSacado(structure, l);
+  const income = sum(lines, display, rateE4, esIngreso);
   const fixed = sum(lines, display, rateE4, (l) => l.kind === "expense-fixed");
   const variable = sum(lines, display, rateE4, (l) => l.kind === "expense-variable");
   const purchases = sum(lines, display, rateE4, (l) => l.kind === "purchase");
@@ -161,7 +169,7 @@ export function summarize(state: LedgerState, key: string, lang: Lang): Summary 
   /* LA MONEDA ASENTADA (leyes 39 y 41 de la casa): los totales que se dicen
    * como movimientos del libro viajan también sin convertir, por moneda. */
   const asentado = {
-    income: asentadoDe(lines, (l) => l.kind === "income-fixed" || l.kind === "income-variable"),
+    income: asentadoDe(lines, esIngreso),
     spend: asentadoDe(lines, (l) => isSpendLine(structure, l)),
     expense: asentadoDe(lines, (l) => l.kind === "expense-fixed" || l.kind === "expense-variable" || l.kind === "purchase" || l.kind === "subscription"),
     savingsFlow: asentadoDe(lines, (l) => roleOf(structure, l.categoryId) === "savings" && !l.kind.startsWith("income")),
