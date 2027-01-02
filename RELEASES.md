@@ -14402,3 +14402,63 @@ escribe con ese filtro.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1182 · 2027-01-01
+
+EL APARTADO DE AHORROS
+(publicada por la línea de
+Presentaciones/Estructura con
+el protocolo, sobre la
+1.3.1181 de Canon; la entrada
+de este libro la escribe
+Canon al integrar, como en
+la 1133).
+
+El paquete del apartado que
+esperaba en espera declarada
+desde el 2026-12-31, con el
+diseño aprobado por Oscar
+desde su referencia: la fila
+del apartado con escudo,
+cifra y pastilla de
+porciento; la barra
+llenándose en la proporción
+exacta de lo apartado contra
+el total; al tocar la cifra,
+la barra o el porciento de
+cada ficha, la tarjeta de la
+cuenta completa en una
+línea, con «redondeado» si
+aplica; la tarjeta de la meta
+con la multiplicación exacta
+y su puerta «Cambiar mi
+porcentaje» al campo de
+Ajustes; el % dentro de la
+caja en los campos de
+porciento de Ajustes; la
+cabecera sin la línea del
+borde y las flechitas de
+deshacer y rehacer centradas
+sobre la línea entre la
+brújula y la lupa; y la regla
+K unificada en
+formatMoneyShort, cifras
+enteras hasta 100.000. La
+cerca 385 quedó re-fijada en
+la misma publicación con su
+ENMIENDA 1.3.1182. Su puerta:
+tipos en cero, construcción
+con build.sh y corrida de
+4.889 pruebas con los 6
+fallos del conjunto parado;
+banco en Claro y Tron desde
+el dist real. Integración de
+Canon: los 12 archivos de su
+commit de source adoptados
+tal cual, y el dist
+reconstruido en esta caja es
+byte a byte el publicado
+(JS 7a41794a, CSS 613d88c6).
+Con esta versión la espera
+declarada del apartado queda
+cerrada en las dos cuentas.
