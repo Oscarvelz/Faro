@@ -14841,3 +14841,80 @@ espera declarada.
   drain de esta misma pieza
   dejó en verde), tipos en
   cero.
+
+## 1.3.1189 · 2027-01-02
+
+LA MONEDA CALCULADA
+(Duet, rama
+duet/asesor-moneda-v1; la
+pieza separada que la 1188
+dejó en espera nombrada,
+entregada por el relevo con
+sus dos medidas hechas).
+
+Toda cifra calculada que
+cruza monedas dice que está
+convertida: a la salida, la
+respuesta se calcula otra vez
+con la tasa movida; la cifra
+que cambia cruzó monedas, y
+si la frase no lo dice ya, la
+respuesta añade una vez
+«Calculado con todo
+convertido a…». Es la ley de
+Oscar del 2 de enero. En los
+libros 1 a 3 las calladas
+pasan de 240 a 0 y en las 67
+frases selladas por 4 vistas,
+de 159 a 0, sin avisos de más
+y sin ningún bien a peor.
+Viajan con ella las cinco
+puertas de la ley 41 que la
+asentada no traía (una cosa
+entre dos meses, la
+diferencia, el «cuántas
+veces», el «¿es el doble?»,
+el segundo o tercer gasto y
+lo que costó el mes en
+«¿cuánto debería ganar?»).
+Las dos medidas que la
+espera pedía, del informe de
+la mano leído por el relevo:
+el tiempo con dos monedas es
+1.77 veces en su máquina
+(cinco corridas, con guion) y
+1.68 en el teléfono de Oscar
+(88 a 147 ms, una corrida,
+sin las cabezas; la frase más
+lenta con el aviso, 202 ms);
+con una moneda, 1.00. Y la
+medida de votos cazó un
+defecto real: la segunda
+vuelta contaba votos de más
+de las cabezas (OÍDO +77 %,
+FAMILIA +74 %) sin cambiar
+ninguna respuesta; viene
+arreglado en la entrega («un
+voto por pregunta», aprobado
+por Oscar el 2 de enero):
+0 votos de más en las cuatro
+cabezas, 0 salidas distintas
+de 10.639, pruebas propias 36
+de 36. La extracción se hizo
+como la mano la comprobó
+contra la 1188: el rango
+857ca86 a efe063e sobre src,
+porque la rama entera choca
+con la asentada ya integrada.
+Declarado sin verificar por
+la mano: el teléfono con el
+arreglo puesto o con las
+cabezas cargadas, una segunda
+corrida en el teléfono, la
+app en pantalla y la mente
+descargable.
+
+- Corrida entera de Canon:
+  8.169 pruebas, 6 fallos (el
+  conjunto parado), tipos en
+  cero.
