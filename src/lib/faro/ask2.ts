@@ -37676,9 +37676,9 @@ function loQueQueda(c: Ctx, key: string): LoQueQueda {
     faltan: qf.dues, sumaFaltan: qf.duesRest, presupuestos: qf.reserve, cuotas, sumaCuotas, central: qf.queda,
   };
 }
-/** Lo que entró o salió, cada parte en su moneda (ley 41). Que la cifra calculada va convertida lo dice la salida (moneda-calculada.ts). */
+/** Lo que entró o salió: cada parte en su moneda y, si hubo dos, la suma convertida con su nombre (ley 41). */
 function partesDe(c: Ctx, ls: readonly Line[], vistaMinor: number): string {
-  return partesAsentadas(asentadoDeLineas(ls), vistaMinor, c);
+  return cifraAsentada(asentadoDeLineas(ls), vistaMinor, c);
 }
 /** Lo movido entre lo propio no cuenta, y se dice (ley 43). */
 function frasePropio(c: Ctx, q: LoQueQueda): string {
@@ -43695,7 +43695,7 @@ function answerBankQuestionCasa(
   {
     const qd = canonQueda(raw, lang, today, () => palabrasDelLibro(state, names));
     if (qd) {
-      const rq = answerBankQuestionHilo(state, key, lang, names, qd, parseCtx, today, pin, mode, learned, convo, askFrame, self, hilo);
+      const rq = answerBankQuestionCasa(state, key, lang, names, qd, parseCtx, today, pin, mode, learned, convo, askFrame, self, hilo);
       if (rq.kind !== "unknown") {
         if (rq.kind !== "answer") return rq;
         /* El hilo recuerda la canónica: «¿y de noviembre?» y «¿y el mes
