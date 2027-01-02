@@ -1,0 +1,614 @@
+libros fuera (clases que la app no conoce): 9 ['casa-aprendizaje', 'casa-aprendizaje-formas', 'casa-frecuencia', 'casa-frecuencia-formas', 'casa-precio-tiempo', 'casa-regla', 'casa-regla-formas', 'casa-relator', 'casa-relator-formas']
+Tengo                           1 mal de 308
+Gastaré                         0 mal de 308
+Queda                         171 mal de 308
+Lo que va del mes             136 mal de 308
+Usado                           1 mal de 308
+Pagos                           0 mal de 308
+Meta de ahorro                  1 mal de 308
+Pagos, % del semáforo           1 mal de 308
+Puedes gastar hoy              79 mal de 110
+Vencimientos                   43 mal de 110
+Widget: Queda                  79 mal de 110
+Widget: Tengo                   1 mal de 110
+Widget: Gastaré                 0 mal de 110
+Widget: hoy                    79 mal de 110
+Widget: gasto                   0 mal de 110
+Ahorros, total                  0 mal de 308
+causas de la Queda mal (una fila puede traer varias):
+   lo apartado restado (ley 43) 135
+   un pago ya anotado, restado otra vez (ley 12) 43
+   cuota de préstamo sin pagar, callada (ley 12) 4
+   lo sacado contado como entrada (ley 9) 1
+casa-agenda-formas | 2026-10 | Queda | 133652 | 138651
+casa-agenda-formas | 2026-10 | Puedes gastar hoy | 13365 | 13865
+casa-agenda-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-agenda-formas | 2026-10 | Widget: Queda | 133652 | 138651
+casa-agenda-formas | 2026-10 | Widget: hoy | 13365 | 13865
+casa-agenda | 2026-10 | Queda | 133652 | 138651
+casa-agenda | 2026-10 | Puedes gastar hoy | 13365 | 13865
+casa-agenda | 2026-10 | Vencimientos | 7499 | 2500
+casa-agenda | 2026-10 | Widget: Queda | 133652 | 138651
+casa-agenda | 2026-10 | Widget: hoy | 13365 | 13865
+casa-ahorros-formas | 2026-08 | Queda | 53000 | 68000
+casa-ahorros-formas | 2026-08 | Lo que va del mes | 53000 | 68000
+casa-ahorros-formas | 2026-09 | Queda | 49000 | 68000
+casa-ahorros-formas | 2026-09 | Lo que va del mes | 49000 | 68000
+casa-ahorros-formas | 2026-10 | Queda | 45000 | 68000
+casa-ahorros-formas | 2026-10 | Lo que va del mes | 45000 | 68000
+casa-ahorros-formas | 2026-10 | Puedes gastar hoy | 4500 | 6800
+casa-ahorros-formas | 2026-10 | Widget: Queda | 45000 | 68000
+casa-ahorros-formas | 2026-10 | Widget: hoy | 4500 | 6800
+casa-ahorros | 2026-08 | Queda | 53000 | 68000
+casa-ahorros | 2026-08 | Lo que va del mes | 53000 | 68000
+casa-ahorros | 2026-09 | Queda | 49000 | 68000
+casa-ahorros | 2026-09 | Lo que va del mes | 49000 | 68000
+casa-ahorros | 2026-10 | Queda | 45000 | 68000
+casa-ahorros | 2026-10 | Lo que va del mes | 45000 | 68000
+casa-ahorros | 2026-10 | Puedes gastar hoy | 4500 | 6800
+casa-ahorros | 2026-10 | Widget: Queda | 45000 | 68000
+casa-ahorros | 2026-10 | Widget: hoy | 4500 | 6800
+casa-campo-formas | 2026-10 | Queda | 21502 | 26501
+casa-campo-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-campo-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-campo-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-campo-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-canon-a | 2026-09 | Queda | 53000 | 68000
+casa-canon-a | 2026-09 | Lo que va del mes | 53000 | 68000
+casa-canon-a | 2026-10 | Queda | 42501 | 57501
+casa-canon-a | 2026-10 | Lo que va del mes | 45001 | 60001
+casa-canon-a | 2026-10 | Puedes gastar hoy | 4250 | 5750
+casa-canon-a | 2026-10 | Widget: Queda | 42501 | 57501
+casa-canon-a | 2026-10 | Widget: hoy | 4250 | 5750
+casa-canon-a2 | 2026-10 | Queda | -325000 | -75000
+casa-canon-a2 | 2026-10 | Lo que va del mes | -325000 | -75000
+casa-canon-a2 | 2026-10 | Puedes gastar hoy | -32500 | -7500
+casa-canon-a2 | 2026-10 | Widget: Queda | -325000 | -75000
+casa-canon-a2 | 2026-10 | Widget: hoy | -32500 | -7500
+casa-canon-c | 2026-09 | Queda | 53000 | 68000
+casa-canon-c | 2026-09 | Lo que va del mes | 53000 | 68000
+casa-canon-c | 2026-10 | Queda | 42501 | 57501
+casa-canon-c | 2026-10 | Lo que va del mes | 45001 | 60001
+casa-canon-c | 2026-10 | Puedes gastar hoy | 4250 | 5750
+casa-canon-c | 2026-10 | Widget: Queda | 42501 | 57501
+casa-canon-c | 2026-10 | Widget: hoy | 4250 | 5750
+casa-canon-d | 2026-09 | Queda | 53000 | 68000
+casa-canon-d | 2026-09 | Lo que va del mes | 53000 | 68000
+casa-canon-d | 2026-10 | Queda | 42501 | 57501
+casa-canon-d | 2026-10 | Lo que va del mes | 45001 | 60001
+casa-canon-d | 2026-10 | Puedes gastar hoy | 4250 | 5750
+casa-canon-d | 2026-10 | Widget: Queda | 42501 | 57501
+casa-canon-d | 2026-10 | Widget: hoy | 4250 | 5750
+casa-canon-e | 2026-09 | Queda | 53000 | 68000
+casa-canon-e | 2026-09 | Lo que va del mes | 53000 | 68000
+casa-canon-e | 2026-10 | Queda | 42501 | 57501
+casa-canon-e | 2026-10 | Lo que va del mes | 45001 | 60001
+casa-canon-e | 2026-10 | Puedes gastar hoy | 4250 | 5750
+casa-canon-e | 2026-10 | Widget: Queda | 42501 | 57501
+casa-canon-e | 2026-10 | Widget: hoy | 4250 | 5750
+casa-compuesta-formas | 2026-10 | Queda | 21502 | 26501
+casa-compuesta-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-compuesta-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-compuesta-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-compuesta-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-compuesta | 2026-10 | Queda | 21502 | 26501
+casa-compuesta | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-compuesta | 2026-10 | Vencimientos | 7499 | 2500
+casa-compuesta | 2026-10 | Widget: Queda | 21502 | 26501
+casa-compuesta | 2026-10 | Widget: hoy | 2150 | 2650
+casa-confirmacion-formas | 2026-08 | Queda | 85000 | 105000
+casa-confirmacion-formas | 2026-08 | Lo que va del mes | 85000 | 105000
+casa-confirmacion-formas | 2026-09 | Queda | 62000 | 82000
+casa-confirmacion-formas | 2026-09 | Lo que va del mes | 62000 | 82000
+casa-confirmacion-formas | 2026-10 | Queda | 36000 | 56000
+casa-confirmacion-formas | 2026-10 | Lo que va del mes | 36000 | 56000
+casa-confirmacion-formas | 2026-10 | Puedes gastar hoy | 3600 | 5600
+casa-confirmacion-formas | 2026-10 | Widget: Queda | 36000 | 56000
+casa-confirmacion-formas | 2026-10 | Widget: hoy | 3600 | 5600
+casa-confirmacion | 2026-08 | Queda | 85000 | 105000
+casa-confirmacion | 2026-08 | Lo que va del mes | 85000 | 105000
+casa-confirmacion | 2026-09 | Queda | 62000 | 82000
+casa-confirmacion | 2026-09 | Lo que va del mes | 62000 | 82000
+casa-confirmacion | 2026-10 | Queda | 36000 | 56000
+casa-confirmacion | 2026-10 | Lo que va del mes | 36000 | 56000
+casa-confirmacion | 2026-10 | Puedes gastar hoy | 3600 | 5600
+casa-confirmacion | 2026-10 | Widget: Queda | 36000 | 56000
+casa-confirmacion | 2026-10 | Widget: hoy | 3600 | 5600
+casa-conteo-formas | 2026-10 | Queda | 65003 | 70002
+casa-conteo-formas | 2026-10 | Puedes gastar hoy | 6500 | 7000
+casa-conteo-formas | 2026-10 | Vencimientos | 6499 | 1500
+casa-conteo-formas | 2026-10 | Widget: Queda | 65003 | 70002
+casa-conteo-formas | 2026-10 | Widget: hoy | 6500 | 7000
+casa-conteo | 2026-10 | Queda | 65003 | 70002
+casa-conteo | 2026-10 | Puedes gastar hoy | 6500 | 7000
+casa-conteo | 2026-10 | Vencimientos | 6499 | 1500
+casa-conteo | 2026-10 | Widget: Queda | 65003 | 70002
+casa-conteo | 2026-10 | Widget: hoy | 6500 | 7000
+casa-contrafactual-formas | 2026-08 | Queda | 141000 | 161000
+casa-contrafactual-formas | 2026-08 | Lo que va del mes | 141000 | 161000
+casa-contrafactual-formas | 2026-09 | Queda | 144000 | 164000
+casa-contrafactual-formas | 2026-09 | Lo que va del mes | 144000 | 164000
+casa-contrafactual-formas | 2026-10 | Queda | 50000 | 70000
+casa-contrafactual-formas | 2026-10 | Lo que va del mes | 50000 | 70000
+casa-contrafactual-formas | 2026-10 | Puedes gastar hoy | 5000 | 7000
+casa-contrafactual-formas | 2026-10 | Widget: Queda | 50000 | 70000
+casa-contrafactual-formas | 2026-10 | Widget: hoy | 5000 | 7000
+casa-contrafactual | 2026-08 | Queda | 141000 | 161000
+casa-contrafactual | 2026-08 | Lo que va del mes | 141000 | 161000
+casa-contrafactual | 2026-09 | Queda | 144000 | 164000
+casa-contrafactual | 2026-09 | Lo que va del mes | 144000 | 164000
+casa-contrafactual | 2026-10 | Queda | 50000 | 70000
+casa-contrafactual | 2026-10 | Lo que va del mes | 50000 | 70000
+casa-contrafactual | 2026-10 | Puedes gastar hoy | 5000 | 7000
+casa-contrafactual | 2026-10 | Widget: Queda | 50000 | 70000
+casa-contrafactual | 2026-10 | Widget: hoy | 5000 | 7000
+casa-cuenta-origen-formas | 2026-09 | Queda | 140000 | 150000
+casa-cuenta-origen-formas | 2026-09 | Lo que va del mes | 140000 | 150000
+casa-cuenta-origen-formas | 2026-10 | Queda | 60002 | 75001
+casa-cuenta-origen-formas | 2026-10 | Lo que va del mes | 65001 | 75001
+casa-cuenta-origen-formas | 2026-10 | Puedes gastar hoy | 6000 | 7500
+casa-cuenta-origen-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-cuenta-origen-formas | 2026-10 | Widget: Queda | 60002 | 75001
+casa-cuenta-origen-formas | 2026-10 | Widget: hoy | 6000 | 7500
+casa-cuenta-origen | 2026-09 | Queda | 140000 | 150000
+casa-cuenta-origen | 2026-09 | Lo que va del mes | 140000 | 150000
+casa-cuenta-origen | 2026-10 | Queda | 60002 | 75001
+casa-cuenta-origen | 2026-10 | Lo que va del mes | 65001 | 75001
+casa-cuenta-origen | 2026-10 | Puedes gastar hoy | 6000 | 7500
+casa-cuenta-origen | 2026-10 | Vencimientos | 4999 | 0
+casa-cuenta-origen | 2026-10 | Widget: Queda | 60002 | 75001
+casa-cuenta-origen | 2026-10 | Widget: hoy | 6000 | 7500
+casa-extremos-formas | 2026-09 | Queda | 23302 | 113302
+casa-extremos-formas | 2026-09 | Lo que va del mes | 23302 | 113302
+casa-extremos-formas | 2026-10 | Queda | 35403 | 40402
+casa-extremos-formas | 2026-10 | Puedes gastar hoy | 3540 | 4040
+casa-extremos-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-extremos-formas | 2026-10 | Widget: Queda | 35403 | 40402
+casa-extremos-formas | 2026-10 | Widget: hoy | 3540 | 4040
+casa-extremos | 2026-09 | Queda | 23302 | 113302
+casa-extremos | 2026-09 | Lo que va del mes | 23302 | 113302
+casa-extremos | 2026-10 | Queda | 35403 | 40402
+casa-extremos | 2026-10 | Puedes gastar hoy | 3540 | 4040
+casa-extremos | 2026-10 | Vencimientos | 4999 | 0
+casa-extremos | 2026-10 | Widget: Queda | 35403 | 40402
+casa-extremos | 2026-10 | Widget: hoy | 3540 | 4040
+casa-factibilidad-formas | 2026-08 | Queda | 115000 | 125000
+casa-factibilidad-formas | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-factibilidad-formas | 2026-09 | Queda | 45000 | 55000
+casa-factibilidad-formas | 2026-09 | Lo que va del mes | 45000 | 55000
+casa-factibilidad-formas | 2026-10 | Queda | -11998 | -6999
+casa-factibilidad-formas | 2026-10 | Puedes gastar hoy | -1200 | -700
+casa-factibilidad-formas | 2026-10 | Vencimientos | 74999 | 70000
+casa-factibilidad-formas | 2026-10 | Widget: Queda | -11998 | -6999
+casa-factibilidad-formas | 2026-10 | Widget: hoy | -1200 | -700
+casa-factibilidad | 2026-08 | Queda | 115000 | 125000
+casa-factibilidad | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-factibilidad | 2026-09 | Queda | 45000 | 55000
+casa-factibilidad | 2026-09 | Lo que va del mes | 45000 | 55000
+casa-factibilidad | 2026-10 | Queda | -11998 | -6999
+casa-factibilidad | 2026-10 | Puedes gastar hoy | -1200 | -700
+casa-factibilidad | 2026-10 | Vencimientos | 74999 | 70000
+casa-factibilidad | 2026-10 | Widget: Queda | -11998 | -6999
+casa-factibilidad | 2026-10 | Widget: hoy | -1200 | -700
+casa-falta-formas | 2026-10 | Queda | 21502 | 26501
+casa-falta-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-falta-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-falta-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-falta-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-falta | 2026-10 | Queda | 21502 | 26501
+casa-falta | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-falta | 2026-10 | Vencimientos | 7499 | 2500
+casa-falta | 2026-10 | Widget: Queda | 21502 | 26501
+casa-falta | 2026-10 | Widget: hoy | 2150 | 2650
+casa-figurada-formas | 2026-10 | Queda | 21502 | 26501
+casa-figurada-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-figurada-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-figurada-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-figurada-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-figurada | 2026-10 | Queda | 21502 | 26501
+casa-figurada | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-figurada | 2026-10 | Vencimientos | 7499 | 2500
+casa-figurada | 2026-10 | Widget: Queda | 21502 | 26501
+casa-figurada | 2026-10 | Widget: hoy | 2150 | 2650
+casa-free-formas | 2026-09 | Queda | 115000 | 125000
+casa-free-formas | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-free-formas | 2026-10 | Queda | 48002 | 63001
+casa-free-formas | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-free-formas | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-free-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-free-formas | 2026-10 | Widget: Queda | 48002 | 63001
+casa-free-formas | 2026-10 | Widget: hoy | 4800 | 6300
+casa-free | 2026-09 | Queda | 115000 | 125000
+casa-free | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-free | 2026-10 | Queda | 48002 | 63001
+casa-free | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-free | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-free | 2026-10 | Vencimientos | 4999 | 0
+casa-free | 2026-10 | Widget: Queda | 48002 | 63001
+casa-free | 2026-10 | Widget: hoy | 4800 | 6300
+casa-frontera-formas | 2026-08 | Queda | -10000 | 0
+casa-frontera-formas | 2026-08 | Lo que va del mes | -10000 | 0
+casa-frontera-formas | 2026-09 | Queda | -10000 | 0
+casa-frontera-formas | 2026-09 | Lo que va del mes | -10000 | 0
+casa-frontera-formas | 2026-10 | Queda | 233000 | 243000
+casa-frontera-formas | 2026-10 | Lo que va del mes | 233000 | 243000
+casa-frontera-formas | 2026-10 | Puedes gastar hoy | 23300 | 24300
+casa-frontera-formas | 2026-10 | Widget: Queda | 233000 | 243000
+casa-frontera-formas | 2026-10 | Widget: hoy | 23300 | 24300
+casa-frontera | 2026-08 | Queda | -10000 | 0
+casa-frontera | 2026-08 | Lo que va del mes | -10000 | 0
+casa-frontera | 2026-09 | Queda | -10000 | 0
+casa-frontera | 2026-09 | Lo que va del mes | -10000 | 0
+casa-frontera | 2026-10 | Queda | 233000 | 243000
+casa-frontera | 2026-10 | Lo que va del mes | 233000 | 243000
+casa-frontera | 2026-10 | Puedes gastar hoy | 23300 | 24300
+casa-frontera | 2026-10 | Widget: Queda | 233000 | 243000
+casa-frontera | 2026-10 | Widget: hoy | 23300 | 24300
+casa-futuro-formas | 2026-08 | Queda | -20000 | -10000
+casa-futuro-formas | 2026-08 | Lo que va del mes | -20000 | -10000
+casa-futuro-formas | 2026-09 | Queda | -20000 | -10000
+casa-futuro-formas | 2026-09 | Lo que va del mes | -20000 | -10000
+casa-futuro-formas | 2026-10 | Queda | 88000 | 98000
+casa-futuro-formas | 2026-10 | Lo que va del mes | 88000 | 98000
+casa-futuro-formas | 2026-10 | Puedes gastar hoy | 8800 | 9800
+casa-futuro-formas | 2026-10 | Widget: Queda | 88000 | 98000
+casa-futuro-formas | 2026-10 | Widget: hoy | 8800 | 9800
+casa-futuro | 2026-08 | Queda | -20000 | -10000
+casa-futuro | 2026-08 | Lo que va del mes | -20000 | -10000
+casa-futuro | 2026-09 | Queda | -20000 | -10000
+casa-futuro | 2026-09 | Lo que va del mes | -20000 | -10000
+casa-futuro | 2026-10 | Queda | 88000 | 98000
+casa-futuro | 2026-10 | Lo que va del mes | 88000 | 98000
+casa-futuro | 2026-10 | Puedes gastar hoy | 8800 | 9800
+casa-futuro | 2026-10 | Widget: Queda | 88000 | 98000
+casa-futuro | 2026-10 | Widget: hoy | 8800 | 9800
+casa-gustos-formas | 2026-10 | Queda | 51502 | 56501
+casa-gustos-formas | 2026-10 | Puedes gastar hoy | 5150 | 5650
+casa-gustos-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-gustos-formas | 2026-10 | Widget: Queda | 51502 | 56501
+casa-gustos-formas | 2026-10 | Widget: hoy | 5150 | 5650
+casa-gustos | 2026-10 | Queda | 51502 | 56501
+casa-gustos | 2026-10 | Puedes gastar hoy | 5150 | 5650
+casa-gustos | 2026-10 | Vencimientos | 4999 | 0
+casa-gustos | 2026-10 | Widget: Queda | 51502 | 56501
+casa-gustos | 2026-10 | Widget: hoy | 5150 | 5650
+casa-hipotetico-formas | 2026-10 | Queda | 70002 | 75001
+casa-hipotetico-formas | 2026-10 | Puedes gastar hoy | 7000 | 7500
+casa-hipotetico-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-hipotetico-formas | 2026-10 | Widget: Queda | 70002 | 75001
+casa-hipotetico-formas | 2026-10 | Widget: hoy | 7000 | 7500
+casa-hipotetico | 2026-10 | Queda | 70002 | 75001
+casa-hipotetico | 2026-10 | Puedes gastar hoy | 7000 | 7500
+casa-hipotetico | 2026-10 | Vencimientos | 4999 | 0
+casa-hipotetico | 2026-10 | Widget: Queda | 70002 | 75001
+casa-hipotetico | 2026-10 | Widget: hoy | 7000 | 7500
+casa-how-formas | 2026-08 | Queda | 115000 | 125000
+casa-how-formas | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-how-formas | 2026-09 | Queda | 115000 | 125000
+casa-how-formas | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-how-formas | 2026-10 | Queda | 48002 | 63001
+casa-how-formas | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-how-formas | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-how-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-how-formas | 2026-10 | Widget: Queda | 48002 | 63001
+casa-how-formas | 2026-10 | Widget: hoy | 4800 | 6300
+casa-how | 2026-08 | Queda | 115000 | 125000
+casa-how | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-how | 2026-09 | Queda | 115000 | 125000
+casa-how | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-how | 2026-10 | Queda | 48002 | 63001
+casa-how | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-how | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-how | 2026-10 | Vencimientos | 4999 | 0
+casa-how | 2026-10 | Widget: Queda | 48002 | 63001
+casa-how | 2026-10 | Widget: hoy | 4800 | 6300
+casa-ingreso-formas | 2026-10 | Queda | 21502 | 26501
+casa-ingreso-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-ingreso-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-ingreso-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-ingreso-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-ingreso | 2026-10 | Queda | 21502 | 26501
+casa-ingreso | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-ingreso | 2026-10 | Vencimientos | 7499 | 2500
+casa-ingreso | 2026-10 | Widget: Queda | 21502 | 26501
+casa-ingreso | 2026-10 | Widget: hoy | 2150 | 2650
+casa-lectura-formas | 2026-10 | Queda | 21502 | 26501
+casa-lectura-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-lectura-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-lectura-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-lectura-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-left-formas | 2026-08 | Queda | 115000 | 125000
+casa-left-formas | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-left-formas | 2026-09 | Queda | 115000 | 125000
+casa-left-formas | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-left-formas | 2026-10 | Queda | 48002 | 63001
+casa-left-formas | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-left-formas | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-left-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-left-formas | 2026-10 | Widget: Queda | 48002 | 63001
+casa-left-formas | 2026-10 | Widget: hoy | 4800 | 6300
+casa-left | 2026-08 | Queda | 115000 | 125000
+casa-left | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-left | 2026-09 | Queda | 115000 | 125000
+casa-left | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-left | 2026-10 | Queda | 48002 | 63001
+casa-left | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-left | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-left | 2026-10 | Vencimientos | 4999 | 0
+casa-left | 2026-10 | Widget: Queda | 48002 | 63001
+casa-left | 2026-10 | Widget: hoy | 4800 | 6300
+casa-meta-formas | 2026-08 | Queda | 55000 | 70000
+casa-meta-formas | 2026-08 | Lo que va del mes | 55000 | 70000
+casa-meta-formas | 2026-09 | Queda | 55000 | 70000
+casa-meta-formas | 2026-09 | Lo que va del mes | 55000 | 70000
+casa-meta-formas | 2026-10 | Queda | 52000 | 70000
+casa-meta-formas | 2026-10 | Lo que va del mes | 52000 | 70000
+casa-meta-formas | 2026-10 | Puedes gastar hoy | 5200 | 7000
+casa-meta-formas | 2026-10 | Widget: Queda | 52000 | 70000
+casa-meta-formas | 2026-10 | Widget: hoy | 5200 | 7000
+casa-meta | 2026-08 | Queda | 55000 | 70000
+casa-meta | 2026-08 | Lo que va del mes | 55000 | 70000
+casa-meta | 2026-09 | Queda | 55000 | 70000
+casa-meta | 2026-09 | Lo que va del mes | 55000 | 70000
+casa-meta | 2026-10 | Queda | 52000 | 70000
+casa-meta | 2026-10 | Lo que va del mes | 52000 | 70000
+casa-meta | 2026-10 | Puedes gastar hoy | 5200 | 7000
+casa-meta | 2026-10 | Widget: Queda | 52000 | 70000
+casa-meta | 2026-10 | Widget: hoy | 5200 | 7000
+casa-porque-formas | 2026-10 | Queda | 21502 | 26501
+casa-porque-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-porque-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-porque-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-porque-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-porque | 2026-10 | Queda | 21502 | 26501
+casa-porque | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-porque | 2026-10 | Vencimientos | 7499 | 2500
+casa-porque | 2026-10 | Widget: Queda | 21502 | 26501
+casa-porque | 2026-10 | Widget: hoy | 2150 | 2650
+casa-presupuesto-formas | 2026-10 | Queda | 16500 | 21499
+casa-presupuesto-formas | 2026-10 | Puedes gastar hoy | 1650 | 2150
+casa-presupuesto-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-presupuesto-formas | 2026-10 | Widget: Queda | 16500 | 21499
+casa-presupuesto-formas | 2026-10 | Widget: hoy | 1650 | 2150
+casa-presupuesto | 2026-10 | Queda | 16500 | 21499
+casa-presupuesto | 2026-10 | Puedes gastar hoy | 1650 | 2150
+casa-presupuesto | 2026-10 | Vencimientos | 7499 | 2500
+casa-presupuesto | 2026-10 | Widget: Queda | 16500 | 21499
+casa-presupuesto | 2026-10 | Widget: hoy | 1650 | 2150
+casa-proyeccion-formas | 2026-08 | Queda | 140000 | 150000
+casa-proyeccion-formas | 2026-08 | Lo que va del mes | 140000 | 150000
+casa-proyeccion-formas | 2026-09 | Queda | 140000 | 150000
+casa-proyeccion-formas | 2026-09 | Lo que va del mes | 140000 | 150000
+casa-proyeccion-formas | 2026-10 | Queda | 70000 | 80000
+casa-proyeccion-formas | 2026-10 | Lo que va del mes | 70000 | 80000
+casa-proyeccion-formas | 2026-10 | Puedes gastar hoy | 7000 | 8000
+casa-proyeccion-formas | 2026-10 | Widget: Queda | 70000 | 80000
+casa-proyeccion-formas | 2026-10 | Widget: hoy | 7000 | 8000
+casa-proyeccion | 2026-08 | Queda | 140000 | 150000
+casa-proyeccion | 2026-08 | Lo que va del mes | 140000 | 150000
+casa-proyeccion | 2026-09 | Queda | 140000 | 150000
+casa-proyeccion | 2026-09 | Lo que va del mes | 140000 | 150000
+casa-proyeccion | 2026-10 | Queda | 70000 | 80000
+casa-proyeccion | 2026-10 | Lo que va del mes | 70000 | 80000
+casa-proyeccion | 2026-10 | Puedes gastar hoy | 7000 | 8000
+casa-proyeccion | 2026-10 | Widget: Queda | 70000 | 80000
+casa-proyeccion | 2026-10 | Widget: hoy | 7000 | 8000
+casa-puente-formas | 2026-10 | Queda | 29502 | 34501
+casa-puente-formas | 2026-10 | Puedes gastar hoy | 2950 | 3450
+casa-puente-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-puente-formas | 2026-10 | Widget: Queda | 29502 | 34501
+casa-puente-formas | 2026-10 | Widget: hoy | 2950 | 3450
+casa-puente | 2026-10 | Queda | 29502 | 34501
+casa-puente | 2026-10 | Puedes gastar hoy | 2950 | 3450
+casa-puente | 2026-10 | Vencimientos | 7499 | 2500
+casa-puente | 2026-10 | Widget: Queda | 29502 | 34501
+casa-puente | 2026-10 | Widget: hoy | 2950 | 3450
+casa-recencia-formas | 2026-08 | Queda | 133174 | 143174
+casa-recencia-formas | 2026-08 | Lo que va del mes | 133174 | 143174
+casa-recencia-formas | 2026-09 | Queda | 91174 | 101174
+casa-recencia-formas | 2026-09 | Lo que va del mes | 91174 | 101174
+casa-recencia-formas | 2026-10 | Queda | 24574 | 34574
+casa-recencia-formas | 2026-10 | Lo que va del mes | 24574 | 34574
+casa-recencia-formas | 2026-10 | Puedes gastar hoy | 2457 | 3457
+casa-recencia-formas | 2026-10 | Widget: Queda | 24574 | 34574
+casa-recencia-formas | 2026-10 | Widget: hoy | 2457 | 3457
+casa-recencia | 2026-08 | Queda | 133174 | 143174
+casa-recencia | 2026-08 | Lo que va del mes | 133174 | 143174
+casa-recencia | 2026-09 | Queda | 91174 | 101174
+casa-recencia | 2026-09 | Lo que va del mes | 91174 | 101174
+casa-recencia | 2026-10 | Queda | 24574 | 34574
+casa-recencia | 2026-10 | Lo que va del mes | 24574 | 34574
+casa-recencia | 2026-10 | Puedes gastar hoy | 2457 | 3457
+casa-recencia | 2026-10 | Widget: Queda | 24574 | 34574
+casa-recencia | 2026-10 | Widget: hoy | 2457 | 3457
+casa-respaldo-formas | 2026-08 | Queda | 65000 | 80000
+casa-respaldo-formas | 2026-08 | Lo que va del mes | 65000 | 80000
+casa-respaldo-formas | 2026-09 | Queda | 60000 | 80000
+casa-respaldo-formas | 2026-09 | Lo que va del mes | 60000 | 80000
+casa-respaldo-formas | 2026-10 | Queda | 59000 | 80000
+casa-respaldo-formas | 2026-10 | Lo que va del mes | 59000 | 80000
+casa-respaldo-formas | 2026-10 | Puedes gastar hoy | 5900 | 8000
+casa-respaldo-formas | 2026-10 | Widget: Queda | 59000 | 80000
+casa-respaldo-formas | 2026-10 | Widget: hoy | 5900 | 8000
+casa-respaldo | 2026-08 | Queda | 65000 | 80000
+casa-respaldo | 2026-08 | Lo que va del mes | 65000 | 80000
+casa-respaldo | 2026-09 | Queda | 60000 | 80000
+casa-respaldo | 2026-09 | Lo que va del mes | 60000 | 80000
+casa-respaldo | 2026-10 | Queda | 59000 | 80000
+casa-respaldo | 2026-10 | Lo que va del mes | 59000 | 80000
+casa-respaldo | 2026-10 | Puedes gastar hoy | 5900 | 8000
+casa-respaldo | 2026-10 | Widget: Queda | 59000 | 80000
+casa-respaldo | 2026-10 | Widget: hoy | 5900 | 8000
+casa-seguimiento | 2026-10 | Queda | 21502 | 26501
+casa-seguimiento | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-seguimiento | 2026-10 | Vencimientos | 7499 | 2500
+casa-seguimiento | 2026-10 | Widget: Queda | 21502 | 26501
+casa-seguimiento | 2026-10 | Widget: hoy | 2150 | 2650
+casa-seguro-formas | 2026-08 | Queda | -10000 | 0
+casa-seguro-formas | 2026-08 | Lo que va del mes | -10000 | 0
+casa-seguro-formas | 2026-09 | Queda | 135500 | 145500
+casa-seguro-formas | 2026-09 | Lo que va del mes | 135500 | 145500
+casa-seguro-formas | 2026-10 | Queda | 65500 | 75500
+casa-seguro-formas | 2026-10 | Lo que va del mes | 65500 | 75500
+casa-seguro-formas | 2026-10 | Puedes gastar hoy | 6550 | 7550
+casa-seguro-formas | 2026-10 | Widget: Queda | 65500 | 75500
+casa-seguro-formas | 2026-10 | Widget: hoy | 6550 | 7550
+casa-seguro | 2026-08 | Queda | -10000 | 0
+casa-seguro | 2026-08 | Lo que va del mes | -10000 | 0
+casa-seguro | 2026-09 | Queda | 135500 | 145500
+casa-seguro | 2026-09 | Lo que va del mes | 135500 | 145500
+casa-seguro | 2026-10 | Queda | 65500 | 75500
+casa-seguro | 2026-10 | Lo que va del mes | 65500 | 75500
+casa-seguro | 2026-10 | Puedes gastar hoy | 6550 | 7550
+casa-seguro | 2026-10 | Widget: Queda | 65500 | 75500
+casa-seguro | 2026-10 | Widget: hoy | 6550 | 7550
+casa-sintesis-formas | 2026-09 | Queda | 40000 | 60000
+casa-sintesis-formas | 2026-09 | Lo que va del mes | 40000 | 60000
+casa-sintesis-formas | 2026-10 | Queda | 59000 | 79000
+casa-sintesis-formas | 2026-10 | Lo que va del mes | 59000 | 79000
+casa-sintesis-formas | 2026-10 | Puedes gastar hoy | 5900 | 7900
+casa-sintesis-formas | 2026-10 | Widget: Queda | 59000 | 79000
+casa-sintesis-formas | 2026-10 | Widget: hoy | 5900 | 7900
+casa-sintesis | 2026-09 | Queda | 40000 | 60000
+casa-sintesis | 2026-09 | Lo que va del mes | 40000 | 60000
+casa-sintesis | 2026-10 | Queda | 59000 | 79000
+casa-sintesis | 2026-10 | Lo que va del mes | 59000 | 79000
+casa-sintesis | 2026-10 | Puedes gastar hoy | 5900 | 7900
+casa-sintesis | 2026-10 | Widget: Queda | 59000 | 79000
+casa-sintesis | 2026-10 | Widget: hoy | 5900 | 7900
+casa-spend-formas | 2026-08 | Queda | 115000 | 125000
+casa-spend-formas | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-spend-formas | 2026-09 | Queda | 115000 | 125000
+casa-spend-formas | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-spend-formas | 2026-10 | Queda | 48002 | 63001
+casa-spend-formas | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-spend-formas | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-spend-formas | 2026-10 | Vencimientos | 4999 | 0
+casa-spend-formas | 2026-10 | Widget: Queda | 48002 | 63001
+casa-spend-formas | 2026-10 | Widget: hoy | 4800 | 6300
+casa-spend | 2026-08 | Queda | 115000 | 125000
+casa-spend | 2026-08 | Lo que va del mes | 115000 | 125000
+casa-spend | 2026-09 | Queda | 115000 | 125000
+casa-spend | 2026-09 | Lo que va del mes | 115000 | 125000
+casa-spend | 2026-10 | Queda | 48002 | 63001
+casa-spend | 2026-10 | Lo que va del mes | 53001 | 63001
+casa-spend | 2026-10 | Puedes gastar hoy | 4800 | 6300
+casa-spend | 2026-10 | Vencimientos | 4999 | 0
+casa-spend | 2026-10 | Widget: Queda | 48002 | 63001
+casa-spend | 2026-10 | Widget: hoy | 4800 | 6300
+casa-tasa-formas | 2026-08 | Queda | 205000 | 220000
+casa-tasa-formas | 2026-08 | Lo que va del mes | 205000 | 220000
+casa-tasa-formas | 2026-09 | Queda | 190000 | 220000
+casa-tasa-formas | 2026-09 | Lo que va del mes | 190000 | 220000
+casa-tasa-formas | 2026-10 | Queda | 175000 | 220000
+casa-tasa-formas | 2026-10 | Lo que va del mes | 175000 | 220000
+casa-tasa-formas | 2026-10 | Puedes gastar hoy | 17500 | 22000
+casa-tasa-formas | 2026-10 | Widget: Queda | 175000 | 220000
+casa-tasa-formas | 2026-10 | Widget: hoy | 17500 | 22000
+casa-tasa | 2026-08 | Queda | 205000 | 220000
+casa-tasa | 2026-08 | Lo que va del mes | 205000 | 220000
+casa-tasa | 2026-09 | Queda | 190000 | 220000
+casa-tasa | 2026-09 | Lo que va del mes | 190000 | 220000
+casa-tasa | 2026-10 | Queda | 175000 | 220000
+casa-tasa | 2026-10 | Lo que va del mes | 175000 | 220000
+casa-tasa | 2026-10 | Puedes gastar hoy | 17500 | 22000
+casa-tasa | 2026-10 | Widget: Queda | 175000 | 220000
+casa-tasa | 2026-10 | Widget: hoy | 17500 | 22000
+casa-tiempo-horizonte | 2026-10 | Queda | 21502 | 26501
+casa-tiempo-horizonte | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-tiempo-horizonte | 2026-10 | Vencimientos | 7499 | 2500
+casa-tiempo-horizonte | 2026-10 | Widget: Queda | 21502 | 26501
+casa-tiempo-horizonte | 2026-10 | Widget: hoy | 2150 | 2650
+casa-total-formas | 2026-10 | Queda | 21502 | 26501
+casa-total-formas | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-total-formas | 2026-10 | Vencimientos | 7499 | 2500
+casa-total-formas | 2026-10 | Widget: Queda | 21502 | 26501
+casa-total-formas | 2026-10 | Widget: hoy | 2150 | 2650
+casa-total | 2026-10 | Queda | 21502 | 26501
+casa-total | 2026-10 | Puedes gastar hoy | 2150 | 2650
+casa-total | 2026-10 | Vencimientos | 7499 | 2500
+casa-total | 2026-10 | Widget: Queda | 21502 | 26501
+casa-total | 2026-10 | Widget: hoy | 2150 | 2650
+libro1 | 2026-09 | Queda | 724837 | 874837
+libro1 | 2026-09 | Lo que va del mes | 724837 | 874837
+libro1 | 2026-10 | Queda | 631837 | 781837
+libro1 | 2026-10 | Lo que va del mes | 631837 | 781837
+libro1 | 2026-11 | Queda | 610777 | 760777
+libro1 | 2026-11 | Lo que va del mes | 676837 | 826837
+libro1 | 2026-11 | Puedes gastar hoy | 55525 | 69162
+libro1 | 2026-11 | Widget: Queda | 610777 | 760777
+libro1 | 2026-11 | Widget: hoy | 55525 | 69162
+libro2 | 2026-09 | Queda | 20587 | 35587
+libro2 | 2026-09 | Lo que va del mes | 20587 | 35587
+libro2 | 2026-10 | Queda | -23013 | -8013
+libro2 | 2026-10 | Lo que va del mes | -23013 | -8013
+libro2 | 2026-11 | Queda | 24487 | 39487
+libro2 | 2026-11 | Lo que va del mes | 24487 | 39487
+libro2 | 2026-12 | Queda | -5358 | 9642
+libro2 | 2026-12 | Lo que va del mes | -358 | 14642
+libro2 | 2026-12 | Puedes gastar hoy | -233 | 419
+libro2 | 2026-12 | Widget: Queda | -5358 | 9642
+libro2 | 2026-12 | Widget: hoy | -233 | 419
+libro3 | 2026-08 | Queda | 741102 | 821102
+libro3 | 2026-08 | Lo que va del mes | 741102 | 821102
+libro3 | 2026-09 | Queda | 456293 | 536293
+libro3 | 2026-09 | Lo que va del mes | 456293 | 536293
+libro3 | 2026-10 | Queda | 133678 | 163678
+libro3 | 2026-10 | Lo que va del mes | 133678 | 163678
+libro3 | 2026-11 | Queda | 442102 | 552102
+libro3 | 2026-11 | Lo que va del mes | 442102 | 552102
+libro3 | 2026-12 | Tengo | 2020608 | 1920608
+libro3 | 2026-12 | Queda | 789845 | 689845
+libro3 | 2026-12 | Lo que va del mes | 789845 | 689845
+libro3 | 2026-12 | Usado | 60.910528 | 64.081947
+libro3 | 2026-12 | Meta de ahorro | 404122 | 384122
+libro3 | 2026-12 | Pagos, % del semáforo | 8.66076 | 9.111698
+libro3 | 2026-12 | Puedes gastar hoy | 98731 | 86231
+libro3 | 2026-12 | Widget: Queda | 789845 | 689845
+libro3 | 2026-12 | Widget: Tengo | 2020608 | 1920608
+libro3 | 2026-12 | Widget: hoy | 98731 | 86231
+libro4 | 2026-08 | Queda | 96936 | 106936
+libro4 | 2026-08 | Lo que va del mes | 96936 | 106936
+libro4 | 2026-09 | Queda | 97236 | 107236
+libro4 | 2026-09 | Lo que va del mes | 97236 | 107236
+libro4 | 2026-11 | Queda | 146 | 10146
+libro4 | 2026-11 | Lo que va del mes | 146 | 10146
+libro5 | 2026-12 | Queda | 2148365 | 1998365
+libro5 | 2026-12 | Puedes gastar hoy | 268546 | 249796
+libro5 | 2026-12 | Widget: Queda | 2148365 | 1998365
+libro5 | 2026-12 | Widget: hoy | 268546 | 249796
+libro6 | 2026-12 | Queda | -11750 | -23750
+libro6 | 2026-12 | Puedes gastar hoy | -1469 | -2969
+libro6 | 2026-12 | Widget: Queda | -11750 | -23750
+libro6 | 2026-12 | Widget: hoy | -1469 | -2969
+libro7A | 2026-12 | Queda | 235280 | 204280
+libro7A | 2026-12 | Puedes gastar hoy | 29410 | 25535
+libro7A | 2026-12 | Widget: Queda | 235280 | 204280
+libro7A | 2026-12 | Widget: hoy | 29410 | 25535
+libro8 | 2026-09 | Queda | -127210 | 151938
+libro8 | 2026-09 | Lo que va del mes | -127210 | 151938
+libro8 | 2026-10 | Queda | 305764 | 358938
+libro8 | 2026-10 | Lo que va del mes | 305764 | 358938
+libro8 | 2026-11 | Queda | 158882 | 174786
+libro8 | 2026-11 | Lo que va del mes | 158882 | 174786
+libro8 | 2026-12 | Queda | -64966 | -29062
+libro8 | 2026-12 | Lo que va del mes | -60966 | -10062
+libro8 | 2026-12 | Puedes gastar hoy | -8121 | -3633
+libro8 | 2026-12 | Widget: Queda | -64966 | -29062
+libro8 | 2026-12 | Widget: hoy | -8121 | -3633
+libro9 | 2026-07 | Queda | 398100 | 1288100
+libro9 | 2026-07 | Lo que va del mes | 398100 | 1288100
+libro9 | 2026-08 | Queda | 898600 | 1588600
+libro9 | 2026-08 | Lo que va del mes | 898600 | 1588600
+libro9 | 2026-09 | Queda | 182100 | 852100
+libro9 | 2026-09 | Lo que va del mes | 182100 | 852100
+libro9 | 2026-10 | Queda | 83100 | 743100
+libro9 | 2026-10 | Lo que va del mes | 83100 | 743100
+libro9 | 2026-11 | Queda | 149100 | 989100
+libro9 | 2026-11 | Lo que va del mes | 149100 | 989100
+libro9 | 2026-12 | Queda | 47600 | 939600
+libro9 | 2026-12 | Lo que va del mes | 109600 | 989600
+libro9 | 2026-12 | Puedes gastar hoy | 5950 | 117450
+libro9 | 2026-12 | Vencimientos | 12000 | 0
+libro9 | 2026-12 | Widget: Queda | 47600 | 939600
+libro9 | 2026-12 | Widget: hoy | 5950 | 117450
