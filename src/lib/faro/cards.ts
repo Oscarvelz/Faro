@@ -523,7 +523,7 @@ export function cardPlanDebts(state: LedgerState | null | undefined, today = tod
     const est = Math.max(convertMinor(2500, "USD", display, rateE4), Math.round(left * 0.01 + (free ? 0 : (left * apr) / (10000 * 12))));
     const min = Math.min(left, f.min != null && f.min > 0 ? convertMinor(f.min, c.currency, display, rateE4) : est);
     return {
-      id: c.id, name: c.name, left, monthlyInterest: free ? 0 : Math.round((left * apr) / (10000 * 12)), aprBps: apr, revolving: true, min, card: true,
+      id: c.id, name: c.name, left, asentado: { [c.currency]: f.balance }, monthlyInterest: free ? 0 : Math.round((left * apr) / (10000 * 12)), aprBps: apr, revolving: true, min, card: true,
       minGuess: !(f.min != null && f.min > 0), aprGuess: !c.aprBps, freeMonths: free,
     };
   }).filter((d) => d.left > 0);

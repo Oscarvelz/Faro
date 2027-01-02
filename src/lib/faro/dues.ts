@@ -18,6 +18,7 @@ import { cardFigures, cardsOf } from "./cards";
 import { lentOf, lentState } from "./debts";
 import { ISO_DAY, loanPays, loanState, loansOf, todayIso } from "./loans";
 import { convertMinor } from "./money";
+import type { Asentado } from "./moneda-asentada";
 import type { LedgerState, Line } from "./types";
 
 export type DueKind = "cuota" | "card" | "loan" | "lent";
@@ -28,6 +29,8 @@ export type DueEntry = {
   on: string;
   /** View-currency minor units, or null when the amount due is not modelled (loans). */
   amt: number | null;
+  /** La misma cifra en la moneda en que se asentó (ley 39); falta cuando `amt` es null. */
+  asentado?: Asentado;
   /** Source id: line id, card id, loan id or lent id. */
   id: string;
   /** The source line, for cuota entries (consumers name and navigate from it). */
@@ -138,7 +141,7 @@ function readDuesWindow(state: LedgerState, days: number, today: string): DueEnt
       if (seen.has(sig)) continue;
       seen.add(sig);
       if (autoCovered.has(sig) && !personCovered.has(sig)) continue; // pagado y anotado: no se anuncia
-      out.push({ kind: "cuota", name: (l.concept || "").trim() || "—", on, amt: view(l.amountMinor, l.currency), id: l.id, line: l });
+      out.push({ kind: "cuota", name: (l.concept || "").trim() || "—", on, amt: view(l.amountMinor, l.currency), asentado: { [l.currency]: l.amountMinor }, id: l.id, line: l });
     }
   }
 
@@ -149,7 +152,7 @@ function readDuesWindow(state: LedgerState, days: number, today: string): DueEnt
     const f = cardFigures(state, c, today);
     if (!f.known || f.balance <= 0 || !f.dueOn || f.dueOn > end) continue;
     const due = f.min != null && f.min > 0 ? Math.min(f.min, f.balance) : f.balance;
-    out.push({ kind: "card", name: c.name, on: f.dueOn, amt: view(due, c.currency), id: c.id });
+    out.push({ kind: "card", name: c.name, on: f.dueOn, amt: view(due, c.currency), asentado: { [c.currency]: due }, id: c.id });
   }
 
   // Received loans with a due day (1.3.149): the current occurrence of that day. No installment
@@ -181,7 +184,7 @@ function readDuesWindow(state: LedgerState, days: number, today: string): DueEnt
     if (l.archived || !ISO_DAY.test(l.dueOn || "") || l.dueOn > end) continue;
     const left = lentState(state, l, today).left;
     if (left <= 0) continue;
-    out.push({ kind: "lent", name: l.person, on: l.dueOn, amt: view(left, l.currency), id: l.id });
+    out.push({ kind: "lent", name: l.person, on: l.dueOn, amt: view(left, l.currency), asentado: { [l.currency]: left }, id: l.id });
   }
 
   return out.sort((a, b) => a.on.localeCompare(b.on) || a.name.localeCompare(b.name));

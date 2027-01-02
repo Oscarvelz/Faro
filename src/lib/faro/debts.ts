@@ -8,8 +8,9 @@
  * Interest rule is the one in loans.ts (simple, by the day, on the amount lent; payments never reduce it).
  */
 import { convertMinor, monthlyEquivalent, normCurrency } from "./money";
-import { cardBalanceAt, cardPays, cardPlanDebts, cardTotals, cardsOf, rewardsAt, rewardsTotals, storedCards } from "./cards";
+import { cardBalanceAt, cardFigures, cardPays, cardPlanDebts, cardTotals, cardsOf, rewardsAt, rewardsTotals, storedCards } from "./cards";
 import { ISO_DAY, isRealDay, dayGap, loanFigures, loanPays, loanState, loansOf, simpleInterest, todayIso } from "./loans";
+import { sumarAsentado, type Asentado } from "./moneda-asentada";
 import type { Currency, DebtPlan, LedgerState, Lent, Line, Loan } from "./types";
 
 /* ---------- Me deben (lent) ---------- */
@@ -52,13 +53,16 @@ export function lentState(state: LedgerState, l: Lent, today = todayIso()) {
 }
 
 export function lentTotals(state: LedgerState | null | undefined, today = todayIso()) {
-  const zero = { count: 0, lent: 0, interest: 0, paid: 0, left: 0, archived: 0 };
+  const zero = { count: 0, lent: 0, interest: 0, paid: 0, left: 0, archived: 0, asentado: { lent: {} as Asentado, paid: {} as Asentado, left: {} as Asentado } };
   if (!state) return zero;
   const { display, rateE4 } = state.settings;
   const view = (m: number, c: Currency) => convertMinor(m, c, display, rateE4);
   return lentOf(state).reduce((acc, l) => {
     if (l.archived) return { ...acc, archived: acc.archived + 1 };
     const f = lentState(state, l, today);
+    sumarAsentado(acc.asentado.lent, l.currency, l.amountMinor);
+    sumarAsentado(acc.asentado.paid, l.currency, f.paid);
+    sumarAsentado(acc.asentado.left, l.currency, f.left);
     return { ...acc, count: acc.count + 1, lent: acc.lent + view(l.amountMinor, l.currency), interest: acc.interest + view(f.interest, l.currency), paid: acc.paid + view(f.paid, l.currency), left: acc.left + view(f.left, l.currency) };
   }, zero);
 }
@@ -210,7 +214,25 @@ export function netBalance(state: LedgerState | null | undefined, today = todayI
   const cards = cardTotals(state, today).balance;
   const lines = lineDebtTotal(state, today);
   const owe = loans + cards + lines;
-  return { owed, owe, net: owed - owe, loans, cards, lines, lent, rewards };
+  const debo = deudaAsentada(state, today);
+  const prestado: Asentado = {};
+  for (const l of lentOf(state)) if (!l.archived) sumarAsentado(prestado, l.currency, lentState(state as LedgerState, l, today).left);
+  const premios: Asentado = {};
+  for (const r of rewardsTotals(state).rows) sumarAsentado(premios, r.card.currency, r.minor);
+  const meDeben: Asentado = { ...prestado };
+  for (const r of rewardsTotals(state).rows) sumarAsentado(meDeben, r.card.currency, r.minor);
+  return { owed, owe, net: owed - owe, loans, cards, lines, lent, rewards, asentado: { owe: debo.total, loans: debo.loans, cards: debo.cards, lines: debo.lines, owed: meDeben, lent: prestado, rewards: premios } };
+}
+
+/** Lo que se debe, por parte y sin convertir: las mismas tres fuentes de totalDebt, en la moneda en que se asentaron (ley 39). */
+export function deudaAsentada(state: LedgerState | null | undefined, today = todayIso()): { total: Asentado; loans: Asentado; cards: Asentado; lines: Asentado } {
+  const out = { total: {} as Asentado, loans: {} as Asentado, cards: {} as Asentado, lines: {} as Asentado };
+  if (!state) return out;
+  const pon = (parte: Asentado, cur: Currency, minor: number) => { if (minor) { sumarAsentado(parte, cur, minor); sumarAsentado(out.total, cur, minor); } };
+  for (const l of loansOf(state)) if (!l.archived) pon(out.loans, l.currency, loanState(state, l, today).left);
+  for (const card of cardsOf(state)) { const f = cardFigures(state, card, today); if (f.known) pon(out.cards, card.currency, f.balance); }
+  for (const line of lineDebtLines(state, today)) pon(out.lines, line.balanceCurrency || line.currency, line.balanceMinor as number);
+  return out;
 }
 
 function loansLeft(state: LedgerState | null | undefined, today: string) {
@@ -220,7 +242,7 @@ function loansLeft(state: LedgerState | null | undefined, today: string) {
 }
 
 export type PersonEvent = { date: string; kind: "loan" | "pay"; view: number; id: string };
-export type Person = { key: string; name: string; side: "owed" | "owe"; ids: string[]; events: PersonEvent[]; left: number; lastPay: string; days: number | null; active: number };
+export type Person = { key: string; name: string; side: "owed" | "owe"; ids: string[]; events: PersonEvent[]; left: number; /** `left` sin convertir, por moneda asentada (ley 39). */ asentado: Asentado; /** Lo prestado y lo abonado, igual. */ prestado: Asentado; abonado: Asentado; lastPay: string; days: number | null; active: number };
 
 export const personKey = (name: string) => name.trim().toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
@@ -235,15 +257,18 @@ export function peopleOf(state: LedgerState | null | undefined, side: "owed" | "
     : loansOf(state).map((l) => ({ id: l.id, name: l.lender, date: l.takenOn, amount: l.amountMinor, currency: l.currency, archived: l.archived, left: l.archived ? 0 : loanState(state, l, today).left, pays: loanPays(state, l.id) }));
   for (const r of rows) {
     const key = personKey(r.name) || r.id;
-    const p = map.get(key) ?? { key, name: r.name.trim(), side, ids: [], events: [], left: 0, lastPay: "", days: null, active: 0 };
+    const p = map.get(key) ?? { key, name: r.name.trim(), side, ids: [], events: [], left: 0, asentado: {}, prestado: {}, abonado: {}, lastPay: "", days: null, active: 0 };
     p.ids.push(r.id);
     p.events.push({ date: r.date, kind: "loan", view: view(r.amount, r.currency), id: r.id });
+    sumarAsentado(p.prestado, r.currency, r.amount);
     for (const line of r.pays) {
       const d = line.bookedOn || `${line.monthKey}-01`;
       p.events.push({ date: d, kind: "pay", view: view(line.amountMinor, line.currency), id: line.id });
+      sumarAsentado(p.abonado, line.currency, line.amountMinor);
       if (d <= today && d > p.lastPay) p.lastPay = d;
     }
     p.left += view(r.left, r.currency);
+    if (r.left) sumarAsentado(p.asentado, r.currency, r.left);
     if (!r.archived) p.active += 1;
     map.set(key, p);
   }
@@ -294,7 +319,7 @@ export function debtSeries(state: LedgerState | null | undefined, today = todayI
 /* ---------- payoff plan ---------- */
 
 /** `revolving` (a card): interest each month on what is left (APR / 12), not a fixed amount. `min`: paid every month first. */
-export type PlanDebt = { id: string; name: string; left: number; monthlyInterest: number; aprBps: number; revolving?: boolean; min?: number; card?: boolean; minGuess?: boolean; aprGuess?: boolean; freeMonths?: number };
+export type PlanDebt = { id: string; name: string; left: number; monthlyInterest: number; aprBps: number; revolving?: boolean; min?: number; card?: boolean; minGuess?: boolean; aprGuess?: boolean; freeMonths?: number; /** `left` en la moneda en que se asentó (ley 39). */ asentado?: Asentado };
 /** `first`: what each debt gets in the first month (minimums first, the rest to the target). */
 export type PlanRun = { months: number; interest: number; order: string[]; finish: Record<string, number>; interestOf: Record<string, number>; first: Record<string, number> } | null;
 
@@ -365,6 +390,7 @@ function linePlanDebts(state: LedgerState, today: string): PlanDebt[] {
         id: line.id,
         name: line.concept || state.structure.categories.find((c) => c.id === line.categoryId)?.customName || "Créditos",
         left: convertMinor(line.balanceMinor as number, balCur, display, rateE4),
+        asentado: { [balCur]: line.balanceMinor as number },
         monthlyInterest: convertMinor(monthly, balCur, display, rateE4),
         aprBps: line.aprBps,
       };
@@ -377,7 +403,7 @@ function loanPlanDebts(state: LedgerState, today: string): PlanDebt[] {
   return loansOf(state).filter((l) => !l.archived).map((l: Loan) => {
     const f = loanState(state, l, today);
     const monthly = l.kind === "interest" ? Math.round((l.amountMinor * l.aprBps) / (10000 * 12)) : 0;
-    return { id: l.id, name: l.lender, left: convertMinor(f.left, l.currency, display, rateE4), monthlyInterest: convertMinor(monthly, l.currency, display, rateE4), aprBps: l.kind === "interest" ? l.aprBps : 0 };
+    return { id: l.id, name: l.lender, left: convertMinor(f.left, l.currency, display, rateE4), asentado: { [l.currency]: f.left }, monthlyInterest: convertMinor(monthly, l.currency, display, rateE4), aprBps: l.kind === "interest" ? l.aprBps : 0 };
   }).filter((d) => d.left > 0);
 }
 

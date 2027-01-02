@@ -10,6 +10,7 @@ import { lentTotals, payoffPlan } from "./debts";
 import { cardFigures, cardMonthlyInterest, cardTotals, cardsOf, rewardsTotals, toThirty } from "./cards";
 import { cadenceLabel } from "./cadence";
 import { convertMinor, formatMoney, formatPct, monthlyEquivalent, roundHalfAway } from "./money";
+import { sumarAsentado, type Asentado } from "./moneda-asentada.ts";
 import type {
   AdviceCard,
   BudgetPlan,
@@ -75,6 +76,13 @@ function sum(lines: Line[], display: Currency, rateE4: number, pred: (l: Line) =
 
 export function monthLines(state: LedgerState, key: string): Line[] {
   return state.months[key]?.lines ?? [];
+}
+
+/** Los movimientos que pasan el filtro, sumados por moneda sin convertir: la misma puerta de inView. */
+function asentadoDe(lines: readonly Line[], pasa: (l: Line) => boolean): Asentado {
+  const a: Asentado = {};
+  for (const l of lines) if (l.active && !l.rest && !l.archived && pasa(l)) sumarAsentado(a, l.currency, l.amountMinor);
+  return a;
 }
 
 export function summarize(state: LedgerState, key: string, lang: Lang): Summary {
@@ -150,7 +158,16 @@ export function summarize(state: LedgerState, key: string, lang: Lang): Summary 
       "No payments sit in the credit category. The signal is green because the recorded load is zero, not because an outside debt was verified.",
     );
   }
+  /* LA MONEDA ASENTADA (leyes 39 y 41 de la casa): los totales que se dicen
+   * como movimientos del libro viajan también sin convertir, por moneda. */
+  const asentado = {
+    income: asentadoDe(lines, (l) => l.kind === "income-fixed" || l.kind === "income-variable"),
+    spend: asentadoDe(lines, (l) => isSpendLine(structure, l)),
+    expense: asentadoDe(lines, (l) => l.kind === "expense-fixed" || l.kind === "expense-variable" || l.kind === "purchase" || l.kind === "subscription"),
+    savingsFlow: asentadoDe(lines, (l) => roleOf(structure, l.categoryId) === "savings" && !l.kind.startsWith("income")),
+  };
   return {
+    asentado,
     income,
     fixed,
     variable,

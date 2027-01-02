@@ -1410,6 +1410,8 @@ export type InsightViz =
 export type Slice = { id: string; name: string; minor: number; color: string };
 
 export type Summary = {
+  /** Los totales de movimientos sin convertir, por moneda (leyes 39 y 41): para decirlos en la moneda en que se asentaron. */
+  asentado?: Partial<Record<"income" | "spend" | "expense" | "savingsFlow", Partial<Record<Currency, number>>>>;
   income: number;
   fixed: number;
   variable: number;
