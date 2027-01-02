@@ -89,4 +89,4 @@ El aviso no llega a las placas de abajo: llevan una cifra y un rótulo, sin luga
 
 ## Después del juicio de la casa (2 de enero de 2027)
 
-El tiempo con su guion, los votos de las cabezas y de dónde sale cada conteo del libro 2: `../medidas/LEEME.md`. El resto de este documento queda como la casa lo juzgó.
+El tiempo con su guion, los votos de las cabezas y de dónde sale cada conteo del libro 2: `../medidas/LEEME.md`. El resto de este documento queda como la casa lo juzgó. El arreglo de los votos entró después, en efe063e, y no cambia ninguna respuesta.

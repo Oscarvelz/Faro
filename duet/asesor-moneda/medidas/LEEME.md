@@ -1,13 +1,13 @@
-# Las dos medidas que pidió la casa: el tiempo y los votos
+# Las dos medidas que pidió la casa, y el arreglo de los votos
 
-Commits nuevos sobre e5c5208, en la misma rama. **No cambian ni una línea de `src/`**: lo que la casa juzgó sigue igual.
-Motor medido: el de e5c5208. «Antes» es el mismo motor con la segunda vuelta apagada, no otra versión.
+Commits nuevos sobre e5c5208, en la misma rama. Uno solo toca `src/`: efe063e, el arreglo de los votos, que Oscar aprobó el 2 de enero de 2027 («Sí, aplícalo»).
+Las secciones 1 y 2 miden el motor de e5c5208, antes del arreglo; la 3, el de efe063e. «Antes» es el mismo motor con la segunda vuelta apagada, no otra versión.
 
 ## Veredicto
 
 - **Tiempo: medido en las dos partes.** En esta máquina, 1.77 veces, de 1.72 a 1.80 en cinco corridas. En el teléfono de Oscar, 1.68 veces (88 a 147 ms), en una sola corrida y sin las cabezas.
-- **Votos: salió mal.** La segunda vuelta cuenta de más: OÍDO +77 % y FAMILIA +74 % en los siete libros con dos monedas. Ninguna respuesta cambia por eso; lo que se infla es el contador.
-- **Propuesta, sin aplicar:** `propuesta-un-voto.patch` deja los votos de más en 0 y no cambia ninguna de las 10,639 salidas de mis corridas. Espera la palabra de Oscar.
+- **Votos: salió mal en e5c5208, y está arreglado en efe063e.** La segunda vuelta contaba de más: OÍDO +77 % y FAMILIA +74 % en los siete libros con dos monedas. Ninguna respuesta cambiaba por eso; lo que se inflaba era el contador.
+- **Con el arreglo puesto:** 0 votos de más en las cuatro cabezas y 0 salidas distintas de 10,639.
 
 ## 1. Tiempo
 
@@ -55,7 +55,7 @@ La probé en un navegador simulado (jsdom), donde corrió entera y dio 1.73. Yo 
 
 **Libros con dos monedas de las pruebas anteriores** (1 dos veces, 2, 3, 5, superficie y adversario). Llamadas a cada cabeza:
 
-| cabeza | 857ca86 | e5c5208 | de más | con la propuesta |
+| cabeza | 857ca86 | e5c5208 | de más | efe063e |
 |---|---:|---:|---:|---:|
 | OÍDO | 4,941 | 8,756 | **+77 %** | 4,941 |
 | FORMA | 1,179 | 1,267 | +7 % | 1,179 |
@@ -66,19 +66,30 @@ En los libros 4, conversaciones y mezclado, 0 de más.
 **Frases de los bancos de la casa** (una de cada 8, 644 turnos, libro de prueba): OÍDO 653 → 1,049, FORMA 139 → 140, FAMILIA 655 → 1,050, CIUDADANO 0. Con todo en una sola moneda: 3 llamadas de más en OÍDO y 3 en FAMILIA, por frases que nombran la otra.
 El voto que viaja en la respuesta servida (`sombraFamilia`) es el mismo en los 644 turnos.
 
-### La causa y la propuesta
+## 3. El arreglo: un voto por pregunta (efe063e)
 
-La segunda vuelta vuelve a preguntar a las cabezas lo mismo. Las cabezas leen el texto y los nombres del libro, nunca la tasa, así que votarían igual.
-La propuesta les presta en la segunda vuelta el voto de la primera: 23 líneas más y 12 menos en `ask2.ts`. Medida en una copia:
+La segunda vuelta volvía a preguntar a las cabezas lo mismo. Las cabezas leen el texto y los nombres del libro, nunca la tasa, así que votarían igual.
+Ahora la segunda vuelta toma prestado el voto de la primera: 23 líneas más y 12 menos en `ask2.ts`. El préstamo se borra al empezar cada pregunta.
 
-- Votos de más: 0 en las cuatro cabezas, en los 11 libros y en los 644 turnos de los bancos.
-- Salidas que cambian: 0 de 10,639.
-- Pruebas de la casa: 5,215 bien y 36 mal, las mismas; las propias, 36 de 36.
-- Tiempo: 1.73 veces con cabezas (1.67 a 1.74, 3 corridas). No lo arregla, porque lo caro no son las cabezas.
+Medido con el commit ya puesto, en un clon limpio, contra e5c5208:
 
-Se aplica con `git apply duet/asesor-moneda/medidas/propuesta-un-voto.patch`.
+- **Votos de más:** 0 en las cuatro cabezas, en los 11 libros y en los 644 turnos de los bancos. OÍDO, FORMA, FAMILIA y CIUDADANO vuelven a las cuentas de 857ca86 libro por libro.
+- **Salidas que cambian:** 0 de 10,639 en los libros, y 0 en las frases selladas de las calculadas (12 corridas). Juicios que cambian: 0.
+- **Pruebas de la casa:** 5,215 bien y 36 mal, las mismas por nombre. Propias: 36 de 36.
+- **Bancos de la casa:** 2,348 bien de 2,569, los mismos fila por fila. Veinte bancos no corren en mi clon, ni antes ni después.
+- **Tiempo, dos monedas:** 1.75 veces sin cabezas (1.72 a 1.76) y 1.73 con ellas (1.73 a 1.76), 5 corridas cada una; 135 a 233 ms y 135 a 235 ms. La máquina iba más lenta que en la sección 1, así que se compara la razón y no los milisegundos. No lo arregla, porque lo caro no son las cabezas.
+- **Tiempo, una moneda:** 1.00 sin cabezas (0.99 a 1.01) y 1.00 con ellas (1.00 a 1.01).
 
-## Pronóstico contra resultado (`PRONOSTICO.md`, commit a140600, antes de medir)
+Apagarlo es revertir efe063e: ningún otro commit toca `src/` después de e5c5208.
+
+## 4. Con qué se junta
+
+- **Con `duet/asesor-queda-v1` (f15e63f):** junta sin choques. Con las dos juntas, las pruebas de la casa dan 5,215 bien y 36 mal, las mismas por nombre; las propias de las tres piezas, 45 de 45; votos de más, 0 en los 644 turnos de los bancos. No corrí los libros con las dos juntas.
+- **Con la 1.3.1188 (`source` en 22a7380):** la casa ya integró ahí la moneda asentada, con el mismo `ask2.ts` de 857ca86. Juntar la rama entera choca, porque la asentada llegaría dos veces. La pieza calculada sola entra limpia así:
+  `git diff 857ca86 efe063e -- src | git apply --index`
+  Comprobado en un clon: 5,220 bien y 31 mal en las pruebas de la casa, las mismas por nombre que la 1.3.1188 sola; las propias, 36 de 36. No corrí ahí los libros ni los bancos.
+
+## Pronóstico contra resultado (`PRONOSTICO.md`, commit a140600, antes de medir e5c5208)
 
 | medida | pronóstico (banda) | resultado | |
 |---|---|---:|---|
@@ -93,6 +104,24 @@ Se aplica con `git apply duet/asesor-moneda/medidas/propuesta-un-voto.patch`.
 | Voto servido que cambia | 0 | 0 | dentro |
 | Una moneda, de más | 0 (0–5 %) | 0.5 % | dentro |
 
+Del arreglo (`PRONOSTICO.md`, tercera parte; no era ciego, ya lo había medido en una copia):
+
+| medida | pronóstico (banda) | resultado | |
+|---|---|---:|---|
+| Votos de más, cada cabeza | 0 | 0 | dentro |
+| Salidas que cambian | 0 | 0 | dentro |
+| Filas de los bancos que cambian | 0 | 0 | dentro |
+| Pruebas de la casa / propias | las mismas / 36 de 36 | las mismas / 36 de 36 | dentro |
+| Tiempo, dos monedas, sin / con cabezas | 1.7 (1.5–1.9) | 1.75 / 1.73 | dentro |
+| Tiempo, una moneda, sin / con cabezas | 1.00 (0.95–1.06) | 1.00 / 1.00 | dentro |
+| Choques con `duet/asesor-queda-v1` | 0 | 0 | dentro |
+
+## Qué trae la pieza calculada sola, desde 857ca86
+
+- **7 commits:** 007b0af, e5c5208, a140600, 2767dc5, 38cd074, efe063e y el de este informe.
+- **Archivos de `src/` que ya existían: 2.** `ask2.ts` y `moneda-asentada.ts`. Nuevos: 2, `moneda-calculada.ts` y su prueba.
+- **Fuera de `src/`:** solo la carpeta `duet/asesor-moneda/`.
+
 ## Dos cosas para integrar
 
 - **Cinco puertas de ley 41 viajan en e5c5208**, no en 857ca86: una cosa entre dos meses, la diferencia y el «cuántas veces» entre dos cosas, «¿es el doble?», el segundo o tercer gasto, y lo que costó el mes en «¿cuánto debería ganar?». Mientras la calculada espere, esas cinco siguen dando lo anotado solo convertido.
@@ -101,4 +130,4 @@ Se aplica con `git apply duet/asesor-moneda/medidas/propuesta-un-voto.patch`.
 
 ## Lo que no verifiqué
 
-El teléfono con las cabezas cargadas, una segunda corrida en él, Chrome abierto aparte, la app en pantalla y la mente descargable. La casa no ha repetido ninguna de estas medidas.
+El teléfono con el arreglo puesto o con las cabezas cargadas, una segunda corrida en él, Chrome abierto aparte, la app en pantalla y la mente descargable. La casa no ha repetido ninguna de estas medidas.
