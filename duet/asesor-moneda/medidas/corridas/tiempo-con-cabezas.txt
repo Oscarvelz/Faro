@@ -1,0 +1,9 @@
+Intel(R) Xeon(R) Processor @ 2.10GHz · node v22.24.0 · 5 corridas · 6 vueltas por frase · cabezas cargadas
+corrida 1: dos monedas 100 → 174 ms, 1.75 veces · una moneda 103 → 104 ms, 1.00 veces
+corrida 2: dos monedas 105 → 186 ms, 1.77 veces · una moneda 120 → 121 ms, 1.00 veces
+corrida 3: dos monedas 114 → 203 ms, 1.78 veces · una moneda 115 → 112 ms, 0.98 veces
+corrida 4: dos monedas 101 → 180 ms, 1.78 veces · una moneda 112 → 113 ms, 1.01 veces
+corrida 5: dos monedas 108 → 185 ms, 1.71 veces · una moneda 107 → 112 ms, 1.05 veces
+DOS MONEDAS: antes 105 (100 a 114) ms · después 185 (174 a 203) ms · razón 1.77 (1.71 a 1.78) · la frase más lenta, después: 253 (242 a 274) ms
+UNA MONEDA: antes 112 (103 a 120) ms · después 112 (104 a 121) ms · razón 1.00 (0.98 a 1.05) · la frase más lenta, después: 157 (136 a 182) ms
+Entre paréntesis, la corrida más baja y la más alta.

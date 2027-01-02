@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiempo del Asesor en tu teléfono</title>
+<meta name="claude:search" content="Página que mide cuánto tarda el Asesor de Faro en contestar en un teléfono, con y sin el aviso de moneda convertida. Un botón corre la medida sobre un libro inventado y muestra dos barras, las veces que tarda de más y un texto para copiar.">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap");
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0e18,#f2f4fb);--suave:light-dark(#eef2ff,#161c33);--azul:light-dark(#1240e0,#7c9bff);--antes:light-dark(#8a97c4,#56639a);--sobre:light-dark(#fff,#0a0d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.05}
+header{background:#1240e0;color:#fff;padding:28px 20px 24px}header>*,main{max-width:680px;margin-inline:auto}
+h1{font-size:34px;margin:0 0 10px}header p{margin:0}
+main{padding:22px 20px 48px}h2{font-size:21px;margin:30px 0 10px}
+button{font:600 17px Inter,system-ui,sans-serif;min-height:52px;padding:12px 22px;border:0;border-radius:8px;background:var(--azul);color:var(--sobre);width:100%}
+button:disabled{opacity:.6}button.otro{background:var(--suave);color:var(--ink)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+progress{width:100%;height:12px;margin-top:16px;accent-color:var(--azul)}
+.num{font-size:64px;color:var(--azul)}.fila{margin:12px 0}.barra{height:30px;border-radius:5px;background:var(--antes)}.barra.d{background:var(--azul)}
+pre{background:var(--suave);padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.pares{display:grid;gap:10px;margin-top:10px}ul{padding-left:20px}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Cuánto tarda el Asesor en tu teléfono</h1><p>Mide la misma respuesta sin y con el aviso «convertido». Usa un libro inventado que va dentro de la página: no abre Faro ni lee tus datos.</p></header>
+<main>
+<p>Tarda unos dos minutos. Deja la pantalla encendida y no cambies de app. Si puedes, con más de 30 % de batería y sin ahorro de energía.</p>
+<button id="medir" disabled>Cargando el Asesor…</button>
+<progress id="avance" max="1" value="0" hidden></progress>
+<p id="estado" role="status"></p>
+<section id="salida" hidden>
+  <h2>Libro con dos monedas</h2>
+  <div><span class="num" id="veces"></span> lo de antes</div>
+  <div class="fila"><span id="ta"></span><div class="barra" id="ba"></div></div>
+  <div class="fila"><span id="td"></span><div class="barra d" id="bd"></div></div>
+  <p id="una"></p>
+  <h2>Mándame este resultado</h2>
+  <pre id="texto"></pre>
+  <div class="pares"><button id="copiar">Copiar</button><button id="mandar" class="otro" hidden>Mandarlo a Claude</button></div>
+  <p id="nota" role="status"></p>
+</section>
+</main>
+<script src="motor.js"></script>
+<script>
+{
+  const $ = (i) => document.getElementById(i), boton = $("medir");
+  const ms = (x) => Math.round(x) + " ms", veces = (x) => x.toFixed(2).replace(".", ",");
+  let oculta = 0, resultado = "";
+  document.addEventListener("visibilitychange", () => { if (document.hidden) oculta++; });
+  const pausa = () => new Promise((r) => setTimeout(r, 0));
+  async function correr() {
+    const F = globalThis.FARO_MEDIDA, libro = F.motor.prueba.libroPrueba();
+    boton.disabled = true; boton.textContent = "Midiendo…"; $("avance").hidden = false; $("salida").hidden = true; $("estado").textContent = ""; oculta = 0;
+    const V = [4, 2], total = F.FRASES.length * (V[0] + V[1] + 2); let van = 0;
+    const respiro = async () => { $("avance").value = ++van / total; await pausa(); };
+    let candado = null; try { candado = await navigator.wakeLock?.request("screen"); } catch {}
+    try {
+      await pausa();
+      const dos = await F.mide(F.preguntador(F.motor, libro), V[0], respiro);
+      const una = await F.mide(F.preguntador(F.motor, F.unaSolaMoneda(libro)), V[1], respiro);
+      $("veces").textContent = veces(dos.razon) + " veces";
+      $("ta").textContent = "Sin el aviso: " + ms(dos.antes); $("td").textContent = "Con el aviso: " + ms(dos.despues);
+      const mayor = Math.max(dos.antes, dos.despues); $("ba").style.width = 100 * dos.antes / mayor + "%"; $("bd").style.width = 100 * dos.despues / mayor + "%";
+      $("una").textContent = `En un libro de una sola moneda: ${ms(una.antes)} sin el aviso y ${ms(una.despues)} con él.`;
+      const aparato = (navigator.userAgent.match(/\(([^)]*)\)/) || [])[1] || "", chrome = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || "?";
+      resultado = `Faro, tiempo del Asesor en el teléfono. Dos monedas: ${ms(dos.antes)} → ${ms(dos.despues)}, ${veces(dos.razon)} veces; la más lenta ${ms(dos.peor)}. Una moneda: ${ms(una.antes)} → ${ms(una.despues)}, ${veces(una.razon)} veces. ${aparato}; Chrome ${chrome}; ${navigator.hardwareConcurrency ?? "?"} núcleos.${oculta ? ` La pantalla se ocultó ${oculta} veces: conviene repetirla.` : ""}`;
+      $("texto").textContent = resultado; $("salida").hidden = false; $("estado").textContent = oculta ? "La pantalla se ocultó a media medida. Repítela para estar seguros." : "";
+    } catch (e) { $("estado").textContent = "No se pudo medir: " + String(e && e.message || e).slice(0, 200); }
+    candado?.release?.(); boton.disabled = false; boton.textContent = "Medir otra vez"; $("avance").hidden = true;
+  }
+  boton.onclick = correr;
+  $("copiar").onclick = () => { navigator.clipboard.writeText(resultado).then(() => { $("nota").textContent = "Copiado. Pégalo en el chat."; }, () => { $("nota").textContent = "No se pudo copiar: selecciona el texto de arriba."; }); };
+  if (globalThis.FARO_MEDIDA) { boton.disabled = false; boton.textContent = "Medir"; } else { boton.textContent = "No cargó"; $("estado").textContent = "El Asesor no cargó. Recarga la página."; }
+  try { self.claude?.use?.("room").then(async (room) => {
+    const b = $("mandar"), can = await room?.canSendToClaudeSession?.().catch(() => "off"); b.hidden = can !== "available";
+    const deliver = "userActivation" in MessageEvent.prototype ? "send" : "stage";
+    b.onclick = () => { $("nota").textContent = ""; room.sendToClaudeSession({ choice: resultado }, { deliver }).then(() => { $("nota").textContent = "Mira el chat."; }).catch(() => { $("nota").textContent = "Puede que no haya llegado a Claude. Usa Copiar."; }); };
+  }).catch(() => {}); } catch {}
+}
+</script></body></html>

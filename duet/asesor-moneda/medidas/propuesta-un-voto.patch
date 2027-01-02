@@ -1,0 +1,144 @@
+diff --git a/src/lib/faro/ask2.ts b/src/lib/faro/ask2.ts
+index 579dbda..e25bbe8 100644
+--- a/src/lib/faro/ask2.ts
++++ b/src/lib/faro/ask2.ts
+@@ -1565,7 +1565,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
+        * la frase en vez de servir su cifra. */
+       const cedeAsiento = cabezaCiudadanoLista()
+         && reRivalDeToken(reCid("fondo", b.name), b.name, reLibroSaldos(c))
+-        && cabezaCiudadanoResuelve(folded, reLibroSaldos(c)) !== reCid("fondo", b.name);
++        && votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroSaldos(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroSaldos(c))) !== reCid("fondo", b.name);
+       if (!cedeAsiento) {
+       /* OLA 760 (examen sellado, clase 4, S-puente-04): LA PUERTA
+        * PEDIDA CON LA CIFRA — «¿cuánto tengo en el Banco? ábreme
+@@ -25157,7 +25157,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
+     /* EL ASIENTO EN CASCADA (la puerta del préstamo):
+      * el mismo dirimir que en el saldo. */
+     if (one785 && cabezaCiudadanoLista() && reRivalDeToken(reCid("prestamo", one785.lender), one785.lender, [...reLibroDeudas(c), ...reLibroSaldos(c)])) {
+-      const idResuelto785 = cabezaCiudadanoResuelve(folded, reLibroDeudas(c));
++      const idResuelto785 = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroDeudas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroDeudas(c)));
+       one785 = idResuelto785 ? (loans.find((l) => reCid("prestamo", l.lender) === idResuelto785) ?? null) : null;
+     }
+     if (one785) {
+@@ -25194,7 +25194,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
+        * por la cabeza; si no lo resuelve a él, el
+        * elegido cae y la lectura sirve sus totales. */
+       if (one && cabezaCiudadanoLista() && reRivalDeToken(reCid("prestamo", nameOf(one)), nameOf(one), [...reLibroDeudas(c), ...reLibroSaldos(c)])) {
+-        const idResuelto = cabezaCiudadanoResuelve(folded, reLibroDeudas(c));
++        const idResuelto = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroDeudas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroDeudas(c)));
+         one = idResuelto ? (loans.find((l) => reCid("prestamo", nameOf(l)) === idResuelto) ?? null) : null;
+       }
+       const paysOf = (l: (typeof loans)[number]) => loanPays(c.state, l.id).filter((p) => !p.rest && (p.bookedOn || `${p.monthKey}-01`) <= c.today);
+@@ -25349,7 +25349,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
+       const f735 = foldQ(pick735.name);
+       const fuerte735 = f735.length >= 3 && folded.includes(f735);
+       const debil735 = !fuerte735 && f735.split(/\s+/).every((w) => !folded.includes(w) || /^(tarjeta|tarjetas|card|cards|credito|credit)$/.test(w));
+-      if (debil735 && cabezaCiudadanoResuelve(folded, reLibroTarjetas(c)) !== reCid("tarjeta", pick735.name)) pick735 = null;
++      if (debil735 && votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroTarjetas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroTarjetas(c))) !== reCid("tarjeta", pick735.name)) pick735 = null;
+     }
+     /* La tarjeta ÚNICA como referente solo vale cuando la
+      * frase no trae otro asunto: «los límites de la ciudad»
+@@ -25436,7 +25436,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
+       if (f.length >= 3 && folded.includes(f)) return true;
+       const debil = f.split(/\s+/).every((w) => !folded.includes(w) || /^(tarjeta|tarjetas|card|cards|credito|credit)$/.test(w));
+       if (!debil) return true;
+-      return cabezaCiudadanoResuelve(folded, reLibroTarjetas(c)) === reCid("tarjeta", card.name);
++      return votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroTarjetas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroTarjetas(c))) === reCid("tarjeta", card.name);
+     });
+     if (named.length) {
+       // OLA 628: la condición sobre la queda («¿cuánto me queda
+@@ -39314,7 +39314,7 @@ function rePlan(c: Ctx, folded: string): { plan: ReturnType<typeof planDebts>[nu
+     return { plan: casados[0] };
+   }
+   const libro = reLibroPlanes(c);
+-  const id = cabezaCiudadanoResuelve(folded, libro);
++  const id = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(libro)}`, () => cabezaCiudadanoResuelve(folded, libro));
+   const elegido = id ? casados.find((p) => reCid("prestamo", p.name) === id) : undefined;
+   return elegido ? { plan: elegido } : null;
+ }
+@@ -39346,7 +39346,7 @@ function reFondo(c: Ctx, folded: string): { subId: string; etiqueta: string; min
+     const et = c.names.cat(cat.id);
+     libro.push({ id: reCid("categoria", et), tipo: "categoria", nombre: et });
+   }
+-  const id = cabezaCiudadanoResuelve(folded, libro);
++  const id = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(libro)}`, () => cabezaCiudadanoResuelve(folded, libro));
+   const elegida = id ? casados.find(([, v]) => reCid("fondo", v.etiqueta) === id) : undefined;
+   return elegida ? { subId: elegida[0], etiqueta: elegida[1].etiqueta, minor: elegida[1].minor, asentado: elegida[1].asentado } : null;
+ }
+@@ -39774,7 +39774,7 @@ function lecEjes(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string):
+ let ejesSoloDentro = false;
+ function lecEjesSolo(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string): BankResult | null {
+   if (convo || ejesSoloDentro) return null;
+-  const fam = cabezaFormaVota("", raw);
++  const fam = votoUnaVez(`FORMA\u0001${raw}`, () => cabezaFormaVota("", raw));
+   if (!fam || fam === "F7" || fam === "F8") return null;
+   const dominio = FORMA_DOMINIO[fam];
+   if (!dominio) return null;
+@@ -40286,7 +40286,7 @@ function answerBankQuestionInner(
+    * forma es una pregunta que la cascada sirve. Las dos
+    * cesiones quedan juntas en la misma guarda, en la forma
+    * combinada que el acta de la costura escribe. */
+-  if (!convo && !pin && cabezaOidoVota(raw) === "anotar"
++  if (!convo && !pin && votoUnaVez(`OIDO\u0001${raw}`, () => cabezaOidoVota(raw)) === "anotar"
+     && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))
+     && !formaPreguntaCostura(raw)) return { kind: "unknown" };
+   /* LA PUERTA DEL CONTRAFACTUAL (asiento temprano por
+@@ -43984,7 +43984,7 @@ function categoriasParaComparar(state: LedgerState, names: Namer): { id: string;
+  * hablar se decide sobre la cuenta de esta sombra en suelo
+  * vivo. */
+ function conSombraFamilia(r: BankResult, convo: ConvoFrame | null | undefined, raw: string): BankResult {
+-  const voto = cabezaFamiliaSegundaVota(convo?.question ?? "", raw);
++  const voto = votoUnaVez(`FAMILIA\u0001${convo?.question ?? ""}\u0001${raw}`, () => cabezaFamiliaSegundaVota(convo?.question ?? "", raw));
+   if (!voto) return r;
+   return { ...r, sombraFamilia: voto };
+ }
+@@ -46979,7 +46979,7 @@ export function convoTurnoMuerto(raw: string): ConvoFrame | null {
+      * etiqueta el turno: el marco nace para la etiqueta y su
+      * consumo, con la cerca de arriba. Sin etiqueta, el turno
+      * queda como hoy: sin marco. */
+-    const voto = cabezaFormaVota("", raw);
++    const voto = votoUnaVez(`FORMA\u0001${raw}`, () => cabezaFormaVota("", raw));
+     if (!voto || voto === "ninguna") return null;
+     soloEtiqueta = true;
+     return {
+@@ -46998,7 +46998,7 @@ export function convoTurnoMuerto(raw: string): ConvoFrame | null {
+    * como siempre. La cabeza no sirve cifra: etiqueta. */
+   let formaFamily: string | undefined;
+   if (!cal.family) {
+-    const voto = cabezaFormaVota("", raw);
++    const voto = votoUnaVez(`FORMA\u0001${raw}`, () => cabezaFormaVota("", raw));
+     if (voto && voto !== "ninguna") formaFamily = voto;
+   }
+   return {
+@@ -47033,6 +47033,15 @@ export function bankSourceIds(): Set<string> {
+  * en ella. La familia del conversor queda fuera: su respuesta ya es la
+  * tasa o la conversión que se pidió. */
+ let enSegundaVuelta = false;
++/* UN VOTO POR PREGUNTA: las cabezas leen el texto y los nombres del libro, nunca la tasa, así que en la segunda
++ * vuelta votarían lo mismo. Se les presta el voto de la primera y el contador de la casa no las cuenta dos veces. */
++const votosDeLaPrimera = new Map<string, unknown>();
++function votoUnaVez<T>(clave: string, vota: () => T): T {
++  if (enSegundaVuelta && votosDeLaPrimera.has(clave)) return votosDeLaPrimera.get(clave) as T;
++  const v = vota();
++  if (!enSegundaVuelta) votosDeLaPrimera.set(clave, v);
++  return v;
++}
+ function conAvisoDeMoneda<R extends BankResult | null>(r: R, state: LedgerState, raw: string, lang: Lang, otraVez: (movido: LedgerState) => BankResult | null): R {
+   if (!r || r.kind !== "answer" || r.family === "conversor" || !/\d/.test(r.verdict) || !puedeCruzar(state, raw)) return r;
+   enSegundaVuelta = true;
+@@ -47048,6 +47057,7 @@ function conAvisoDeMoneda<R extends BankResult | null>(r: R, state: LedgerState,
+   }
+ }
+ export function answerBankQuestion(...a: Parameters<typeof answerBankQuestionHilo>): BankResult {
++  votosDeLaPrimera.clear();
+   const [state, , lang, , raw, parseCtx] = a;
+   return conAvisoDeMoneda(answerBankQuestionHilo(...a), state, raw, lang, (movido) => {
+     const b = [...a] as typeof a;
+@@ -47057,6 +47067,7 @@ export function answerBankQuestion(...a: Parameters<typeof answerBankQuestionHil
+   });
+ }
+ export function answerFollowUp(...a: Parameters<typeof answerFollowUpHilo>): BankResult | null {
++  votosDeLaPrimera.clear();
+   const [state, , lang, , raw, parseCtx] = a;
+   return conAvisoDeMoneda(answerFollowUpHilo(...a), state, raw, lang, (movido) => {
+     const b = [...a] as typeof a;
