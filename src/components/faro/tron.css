@@ -555,6 +555,9 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
 
 /* The track: a light line on the Grid. Empty, a cycle runs along it waiting for the first deposit. */
 [data-theme="tron"] .save-track { position: relative; height: 6px; gap: 2px; border-radius: 1px; background: #02070a; box-shadow: inset 0 0 0 1px rgba(120, 225, 250, .22); overflow: hidden; }
+[data-theme="tron"] .save-track.is-pledged { gap: 0; }
+[data-theme="tron"] .save-pledged-fill { gap: 0; }
+[data-theme="tron"] .save-track.is-pledged .save-tick { display: none; }
 [data-theme="tron"] .save-track i { border-radius: 1px; box-shadow: 0 0 8px currentColor; }
 [data-theme="tron"] .save-track i:only-child:not([style]) {
   width: 100%;
@@ -631,7 +634,8 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
    aunque la cifra cabe de sobra. El nombre baja a su medida real y
    el pie gana aire: la ficha deja de estar sobre y la cifra queda
    en su tamaño. */
-[data-theme="tron"] .save-seg .seg-foot { margin-inline: 8px; }
+[data-theme="tron"] .save-seg .seg-foot { margin-inline: 4px; }
+[data-theme="tron"] .save-seg .seg-line { margin-inline: 4px; }
 /* La cajita del porcentaje, en miniatura junto a la cifra (ventanas, 2026-11-16):
    el idioma de la pastilla vieja — filo cuadrado, tinte y anillo — abrazando solo
    al número, en la línea de la cifra. (La regla vestía a <small>, la pastilla de

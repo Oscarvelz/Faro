@@ -324,9 +324,26 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // publicado por ella misma con el protocolo y a
   // Canon parado tras su 1144) también nace
   // GRANDE: la grande más nueva pasa a ser la 1145.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1145");
+  // ENMIENDA 1.3.1147: la 1147 (la fila de «Pagos
+  // por atender» lleva a su pago exacto: la línea
+  // abre su editor en su libro y su mes y la
+  // tarjeta abre su hoja, el paquete de la línea
+  // Budget and more publicado por ella misma con
+  // el protocolo y a Canon parado tras su 1146)
+  // también nace GRANDE: la grande más nueva
+  // pasa a ser la 1147.
+  // ENMIENDA 1.3.1182: la 1182 (el apartado de Ahorros
+  // con su escudo, su pastilla y su barra en la
+  // proporción exacta, las tarjetas que dan la cuenta
+  // completa en una línea, la multiplicación exacta de
+  // la meta con su puerta al porciento y el % dentro
+  // de la caja, el paquete de la línea de
+  // Presentaciones publicado por ella misma con el
+  // protocolo sobre la 1181 de Canon) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1182.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1182");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1145");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1182");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

@@ -79,17 +79,24 @@ describe("la luz de naturaleza (ventanas, 2026-11-16)", () => {
 
   it("la tarjeta es un vistazo: cifra corta con K y la cajita del porcentaje en miniatura", () => {
     // La cifra exacta bajo mil; la corta de mil en adelante (su idea, 2026-11-16).
+    // ENMIENDA 2026-12-31 (fallo de Oscar): la K no ayuda en cifras chicas;
+    // la cifra va entera hasta los cien mil y la K entra ahí, en la ficha
+    // y en las sublíneas por igual. Las aserciones de la K desde los mil
+    // se corrigen a la cifra entera, y la frontera nueva queda cercada.
     assert.equal(formatMoneyShort(0, "NIO", "es"), "C$0");
     assert.equal(formatMoneyShort(85050, "NIO", "es"), "C$850.50");
     assert.equal(formatMoneyShort(99999, "NIO", "es"), "C$999.99");
-    assert.equal(formatMoneyShort(100000, "NIO", "es"), "C$1K");
-    assert.equal(formatMoneyShort(165000, "NIO", "es"), "C$1.65K");
-    assert.equal(formatMoneyShort(105000, "NIO", "es"), "C$1.05K");
-    assert.equal(formatMoneyShort(630000, "NIO", "es"), "C$6.3K");
+    assert.equal(formatMoneyShort(100000, "NIO", "es"), "C$1,000");
+    assert.equal(formatMoneyShort(165000, "NIO", "es"), "C$1,650");
+    assert.equal(formatMoneyShort(105000, "NIO", "es"), "C$1,050");
+    assert.equal(formatMoneyShort(630000, "NIO", "es"), "C$6,300");
+    assert.equal(formatMoneyShort(9999999, "NIO", "es"), "C$99,999.99");
+    assert.equal(formatMoneyShort(10000000, "NIO", "es"), "C$100K");
+    assert.equal(formatMoneyShort(25550000, "NIO", "es"), "C$255.5K");
     assert.equal(formatMoneyShort(99999999, "NIO", "es"), "C$1M");
     assert.equal(formatMoneyShort(125000000, "NIO", "es"), "C$1.25M");
-    assert.equal(formatMoneyShort(165000, "USD", "en"), "$1.65K");
-    assert.equal(formatMoneyShort(-165000, "NIO", "es"), "-C$1.65K");
+    assert.equal(formatMoneyShort(165000, "USD", "en"), "$1,650");
+    assert.equal(formatMoneyShort(-165000, "NIO", "es"), "-C$1,650");
     // La cifra corta manda en la caja y el porcentaje vive en su línea
     // de progreso: se llena con la parte de la bolsa a todo el ancho
     // del pie (2026-12-30, orden de Oscar; la cajita miniatura del

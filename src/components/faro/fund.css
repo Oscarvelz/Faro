@@ -144,18 +144,48 @@
 /* ---- Oleada 3 (§4.1, §4.2): los dos totales en la cara ---- */
 
 /* La segunda línea de la banda: lo comprometido, tranquilo bajo el titular. */
-.save-pledged { margin-top: 2px; }
+/* 2026-12-31 (orden de Oscar): la línea agregada sube 6px hacia la meta
+   — el hueco entre «Meta de este mes» y la línea baja de 19 a 13px, y
+   toda la banda se acorta ese tanto. Compacticidad. */
+.save-pledged { margin-top: -4px; }
+/* 2026-12-31 (orden de Oscar): el renglón del apartado copia su
+   referencia — la frase entera se retira a la tarjeta y el renglón es
+   la cifra con su «apartado» y su escudo, en oscuro y en negrita, con
+   la pastilla del porciento a la derecha. */
+.save-pledged { display: flex; align-items: center; gap: 10px; }
+.save-pledged > :first-child { flex: 1; min-width: 0; }
+.save-pledged > :last-child { flex: none; }
 .save-pledged .save-from { text-align: left; }
-.save-pledged .save-from summary span { color: var(--muted); font-size: .9rem; }
+.save-pledged .save-from summary span.pledged-label { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); font-size: .89rem; font-weight: 700; }
+.save-pledged .save-from summary span.pledged-label > span { color: var(--fg); font-size: .89rem; }
+.save-pledged .pledged-shield { width: 18px; height: 18px; color: var(--sav); flex: none; }
+.save-pledged .pledged-pct { flex: none; background: color-mix(in oklab, var(--sav) 16%, var(--surface)); color: color-mix(in oklab, var(--sav) 55%, var(--fg)); font-size: .71rem; font-weight: 650; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 
 /* La sublínea del chip: lo que la bolsa monta sobre el saldo. 2026-12-30
    (orden de Oscar): la sublínea va en UNA línea siempre, como sus hermanas
    — la etiqueta ya no baja a su propia línea en chips estrechos; la letra
    baja un paso más y el texto entra entero, sin cortarse (regla 4). */
-.save-seg-sub { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 4px; color: var(--muted); font-size: .72rem; line-height: 1.25; white-space: nowrap; }
+.save-seg-sub { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 4px; color: var(--muted); font-size: .66rem; line-height: 1.25; white-space: nowrap; }
 .save-seg-sub .ss-amt { white-space: nowrap; }
-@container (max-width: 5.15rem) {
-  .save-seg-sub { font-size: .6rem; }
+/* 2026-12-30 (fallo de Oscar sobre su foto: «Mal centrado. Cortado por
+   el borde. Texto muy grande»): la línea del apartado — la más larga de
+   la ficha — se cortaba contra el borde porque el único escalón vivía
+   a 5.15rem y la ficha mide ~6.6–7.1rem: nunca disparaba. La base baja
+   de .72rem a .66rem y los escalones viven donde la ficha vive.
+   2026-12-31 (medido en el banco): la sublínea solo se centra si es
+   MÁS ESTRECHA que su asiento (.seg-subs); si lo pasa, la rejilla la
+   pega al inicio y se corta. El asiento se ensanchó bajando el margen
+   del pie a 4px (la línea de progreso guarda su ancho con su propio
+   margen) y el escalón hondo vive a 6.9rem con .52rem: la línea entra
+   entera y centrada, sin motor de ajuste. */
+@container (max-width: 7.6rem) {
+  .save-seg-sub { font-size: .62rem; }
+}
+@container (max-width: 7rem) {
+  .save-seg-sub { font-size: .58rem; }
+}
+@container (max-width: 6.9rem) {
+  .save-seg-sub { font-size: .52rem; }
 }
 .save-seg strong .fund-light-wrap { vertical-align: -1px; }
 /* Oscar (2026-11-20): en estas tarjetas la luz respira más pequeña — 5px, un

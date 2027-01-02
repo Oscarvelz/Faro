@@ -79,6 +79,31 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1182",
+    date: "2027-01-01",
+    level: "grande",
+    clase: "trabajo",
+    topic: "ahorros-banda",
+    title: {
+      es: "Tus apartados en Ahorros se explican solos",
+      en: "Your set-asides in Savings explain themselves",
+    },
+    points: {
+      es: [
+        "Bajo el total de Ahorros, tu dinero apartado lleva su escudo y su cifra, con la pastilla de su porciento y una barra que se llena en esa misma proporción.",
+        "Toca la cifra del apartado, la barra o el porciento de una ficha: su tarjeta te da la cuenta completa en una línea, con el redondeo nombrado si aplica.",
+        "La tarjeta de «Meta de este mes» muestra la multiplicación exacta, tu ingreso por tu factor con tu porciento, y su puerta «Cambiar mi porcentaje» te lleva directo a ese campo en Ajustes.",
+        "En Ajustes, los campos que guardan un porciento llevan su % dentro de la caja, y las flechitas de deshacer y rehacer cuelgan sobre la línea entre la brújula y la lupa.",
+      ],
+      en: [
+        "Under the Savings total, your set-aside money carries its shield and its figure, with its percentage pill and a bar that fills in that same proportion.",
+        "Tap the set-aside figure, the bar or a card's percentage: its card gives you the whole sum in one line, with the rounding named when it applies.",
+        "The “This month's goal” card shows the exact multiplication, your income times your factor with your percentage, and its “Change my percentage” door takes you straight to that field in Settings.",
+        "In Settings, the fields that hold a percentage carry their % inside the box, and the undo and redo arrows hang over the line between the compass and the search icons.",
+      ],
+    },
+  },
+  {
     version: "1.3.1181",
     date: "2027-01-01",
     level: "menor",

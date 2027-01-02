@@ -36,7 +36,11 @@
 /* ---------- el anuncio en Central (P7: la dignidad de Novedades) ---------- */
 .lg-announce {
   display: flex; align-items: flex-start; gap: 12px; padding: 12px;
-  border-radius: 16px; margin: 10px 0;
+  /* 2026-12-31 (orden de Oscar): cuando el anuncio aparece, sus dos
+     brechas — la de arriba y la de abajo — se reducen un poco más: el
+     margen propio baja de 10px a 6px (con el hueco de 12px de la columna
+     de Central, cada brecha pasa de 22px a 18px). */
+  border-radius: 16px; margin: 6px 0;
   border: 1px solid var(--accent); background: var(--surface, transparent);
 }
 /* Fallo de Oscar (2026-12-06): la estrella se sienta en la línea del

@@ -1921,7 +1921,7 @@ function Cobros({ onClose, jumped = false, ping = 0, startSide = "out", wait = f
   );
 }
 
-function SourceNote({ label, title, meaning, formula, implication, children }: { label: string; title: string; meaning: string; formula: string; implication: string; children: ReactNode }) {
+function SourceNote({ label, title, meaning, formula, implication, popClass, action, children }: { label: string; title: string; meaning: string; formula: string; implication: string; popClass?: string; action?: { label: string; onClick: () => void }; children: ReactNode }) {
   const box = useRef<HTMLDetailsElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -1937,11 +1937,12 @@ function SourceNote({ label, title, meaning, formula, implication, children }: {
   return (
     <details className="save-from" ref={box} onToggle={(e) => setShown((e.currentTarget as HTMLDetailsElement).open)}>
       <summary aria-label={label}>{children}</summary>
-      <div className="card explain-pop text-sm">
+      <div className={"card explain-pop text-sm" + (popClass ? " " + popClass : "")}>
         <p className="font-medium">{title}</p>
         <p>{meaning}</p>
         <p className="text-muted">{formula}</p>
         <p>{implication}</p>
+        {action ? <button type="button" className="explain-door" onClick={action.onClick}>{action.label}<ChevronRight aria-hidden /></button> : null}
       </div>
     </details>
   );
@@ -2158,6 +2159,27 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   const [cobrosSide, setCobrosSide] = useState<"in" | "out">("out");
   const [saveOn, setSaveOn] = useState<string | null>(null);
   const [openSave, setOpenSave] = useState<string | null>(null);
+  /* Las tarjetas de explicación de la banda (2026-12-31, órdenes de
+     Oscar): la del apartado, cuya puerta es la cifra misma («C$12,450»);
+     la de la barra, cuya puerta es la barra entera, colores y gris; y la
+     del porciento de una ficha, cuya puerta es su número y cuyo toque no
+     llega nunca a la ficha — ni la selecciona ni abre su editor. Una
+     sola tarjeta abierta a la vez, manejada por estado: ninguna de
+     estas puertas puede ser un <details> dentro de su superficie. */
+  const [explain, setExplain] = useState<null | { kind: "label" } | { kind: "bar" } | { kind: "seg"; id: string }>(null);
+  const explainRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!explain) return;
+    const onDown = (e: PointerEvent) => {
+      const el = explainRef.current;
+      if (!el || el.contains(e.target as Node)) return;
+      if ((e.target as HTMLElement).closest(".seg-pct, .pledged-amt, .save-track.is-pledged")) return;
+      setExplain(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [explain]);
+  useLayer(explain != null, () => setExplain(null));
   const [deskLine, setDeskLine] = useState<string | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   // Las dos puertas de una cuenta de bolsillo (Oscar, 2026-12-26): el
@@ -2719,8 +2741,10 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     };
   };
   const saveSegs = (seed.length ? seed : [{ id: "rest", name: t("desk.savings"), categoryId: savingsCats[0]?.id ?? "" }]).map((s) => ({ ...s, ...segOf(segAggs.get(s.id), s.id) }));
+  const pctSeg = explain?.kind === "seg" ? saveSegs.find((x) => x.id === explain.id) ?? null : null;
   const restAgg = segAggs.get("rest");
   if (restAgg && restAgg.total !== 0 && seed.length) saveSegs.push({ id: "rest", name: t("desk.savings"), categoryId: savingsCats[0]?.id ?? "", ...segOf(restAgg, "rest") });
+
   ringLive.current = { lens, openSave, ids: saveSegs.map((s) => s.id) };
   // Lo guardado: el titular (§3). Lo comprometido: la segunda lectura, que nunca suma.
   const keptTotal = keptTotalOf(stock);
@@ -2733,10 +2757,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     `${saveSegs.find((s) => s.id.endsWith(".retiro"))?.name ?? t("vault.retiro")} ${fmt(stock.byClass.retiro)}`,
   ].join(" · ");
   // La lista de fondos del saldo, para la fórmula de la segunda línea (§4.1).
-  const pledgedFundsList = [...stock.series.entries()]
+  // 2026-12-30 (orden de Oscar): la fórmula se lee como SUMA — las partes
+  // con su «+» y el total tras el «=» — no como una lista con puntos.
+  const pledgedParts = [...stock.series.entries()]
     .filter(([, r]) => r.cls === "saldo")
-    .map(([sid, r]) => `${seriesName(session.ledger, sid) || names.sub(r.subId)} ${fmt(r.minor)}`)
-    .join(" · ");
+    .map(([sid, r]) => `${seriesName(session.ledger, sid) || names.sub(r.subId)} ${fmt(r.minor)}`);
+  const pledgedFundsList = pledgedParts.length > 1 ? `${pledgedParts.join(" + ")} = ${fmt(stock.pledged)}` : (pledgedParts[0] ?? "");
   // Etapa 3.1 (C-2): los fondos mudos de un modo sin bolsillos — el dinero que
   // suma a los totales sin tener cara en este modo (aparte, sin declarar y
   // Retiro). Lo del saldo no se cuenta aquí: ya vive dentro de las cuentas.
@@ -4108,8 +4134,15 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 label={t("desk.savings.from")}
                 title={t("desk.savings.from")}
                 meaning={t("desk.savings.from.goal")}
-                formula={`${session.ledger.settings.savingsGoalPct}% ${t("desk.savings.from.goal.how")} · ${fmt(summary.income)}`}
+                /* 2027-01-01 (orden de Oscar): la multiplicación exacta,
+                   en su forma — la cifra pelada, el factor decimal y el
+                   porciento nombrado: «35,476 × 0.20 (tu 20%) = 7,095.20».
+                   Y la tarjeta lleva su puerta: desde esta ayuda el
+                   usuario comprueba la cuenta y cambia su porciento,
+                   que vive en Ajustes (la meta, ancla aj-goal). */
+                formula={`${fmt(summary.income).replace(/^C?\$/, "")} × ${(session.ledger.settings.savingsGoalPct / 100).toLocaleString(lang === "es" ? "es-NI" : "en", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} ${t("desk.savings.from.goal.factor").replace("{p}", String(session.ledger.settings.savingsGoalPct))} = ${fmt(summary.savingsGoal).replace(/^C?\$/, "")}`}
                 implication={t("desk.savings.from.goal.note")}
+                action={{ label: t("desk.savings.goal.change"), onClick: () => goTopic("meta-ahorro", { screen: "settings", fold: "rate", anchor: "aj-goal" }) }}
               >
                 <em>{t("desk.savings.goal.line").replace("{x}", fmt(Math.round(summary.savingsGoal / 100) * 100))}</em>
               </SourceNote>
@@ -4118,23 +4151,81 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
         </div>
         {has("nature.class-saldo") && stock.pledged > 0 ? (
           <div className="save-pledged" data-anchor="desk-pledged">
+            {/* El renglón del apartado, copiado de la referencia de Oscar
+                (2026-12-31): la cifra con su «apartado» y su escudo a la
+                izquierda, y a la derecha la pastilla con el porciento de
+                lo que suma lo apartado contra el total. La puerta de su
+                explicación es la cifra misma (su orden, esa noche): el
+                escudo y la palabra no abren nada. */}
+            <span className="pledged-label">
+              <svg className="pledged-shield" viewBox="0 0 24 24" aria-hidden><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor" /><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="#fff" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <span className="pledged-amt" onClick={() => setExplain(explain?.kind === "label" ? null : { kind: "label" })}>{fmt(stock.pledged)}</span>
+              <span>{t("desk.savings.pledged.word")}</span>
+            </span>
             <SourceNote
-              label={t("desk.savings.from")}
-              title={t("desk.savings.from")}
-              meaning={t("desk.savings.pledged.what")}
-              formula={pledgedFundsList}
-              implication={t("desk.savings.pledged.note")}
+              label={t("desk.savings.pct.from").replace("{p}", String(Math.round(keptTotal > 0 ? (stock.pledged / keptTotal) * 100 : 0)))}
+              title={t("desk.savings.pct.from").replace("{p}", String(Math.round(keptTotal > 0 ? (stock.pledged / keptTotal) * 100 : 0)))}
+              meaning={t("desk.savings.pct.what").replace("{p}", String(Math.round(keptTotal > 0 ? (stock.pledged / keptTotal) * 100 : 0)))}
+              formula={t("desk.savings.pct.formula").replace("{x}", fmt(stock.pledged)).replace("{total}", fmt(keptTotal)).replace("{d}", (keptTotal > 0 ? (stock.pledged / keptTotal) * 100 : 0).toLocaleString(lang === "es" ? "es" : "en", { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + (keptTotal > 0 && Math.abs((stock.pledged / keptTotal) * 100 - Math.round((stock.pledged / keptTotal) * 100)) > 0.004 ? t("desk.savings.pct.rounded").replace("{p}", String(Math.round((stock.pledged / keptTotal) * 100))) : "")}
+              implication={t("desk.savings.pct.note").replace("{rest}", fmt(Math.max(keptTotal - stock.pledged, 0)))}
+              popClass="is-pct"
             >
-              <span>{t("desk.savings.pledged").replace("{x}", fmt(stock.pledged))}</span>
+              <span className="pledged-pct">{t("desk.savings.pledged.pct").replace("{p}", String(Math.round(keptTotal > 0 ? (stock.pledged / keptTotal) * 100 : 0)))}</span>
             </SourceNote>
           </div>
         ) : null}
         {has("vault.segments") ? (
+        has("nature.class-saldo") && stock.pledged > 0 ? (
+        /* 2026-12-31 (orden de Oscar): con la línea del apartado presente,
+           la barra ES el apartado — lo sombreado mide lo apartado contra
+           el total del titular, el de arriba (C$33.850): el apartado está
+           DENTRO de ese total, y el resto sin apartar es C$21.400. En su
+           forma completa: (12.450 ÷ 33.850) × 100 = 36,78%, el 37% de la
+           pastilla. (Su ejemplo con 46.300 fue su desliz: «puse 40
+           algo».) Compuesta por sus fondos en el lavado claro de las
+           fichas, con su rayita gris entre fondo y fondo. El bloque lleno
+           mide exactamente esa fracción: los fondos se reparten dentro
+           de ese bloque, así la raya y el hueco nunca inflan la
+           proporción. */
+        <div className="save-track is-pledged" onClick={() => setExplain(explain?.kind === "bar" ? null : { kind: "bar" })}>
+          <div className="save-pledged-fill" style={{ width: `${keptTotal > 0 ? (stock.pledged / keptTotal) * 100 : 0}%` }}>
+            {saveSegs.filter((s) => s.pledgedMinor > 0).flatMap((s, k, arr) => {
+              const i = saveSegs.indexOf(s);
+              const seg = <i key={s.id} style={{ width: `${(s.pledgedMinor / stock.pledged) * 100}%`, background: `color-mix(in oklab, ${saveTints[i % saveTints.length]} 48%, var(--surface))`, borderRadius: arr.length === 1 ? "999px" : k === 0 ? "999px 0 0 999px" : k === arr.length - 1 ? "0 999px 999px 0" : "0" }} />;
+              return k === 0 ? [seg] : [<b key={`${s.id}-tick`} className="save-tick" />, seg];
+            })}
+          </div>
+        </div>
+        ) : (
         <div className="save-track" aria-hidden>
           {keptSegTotal <= 0 ? <i /> : saveSegs.map((s, i) => (
             <i key={s.id} style={{ width: `${(s.keptMinor / keptSegTotal) * 100}%`, background: saveTints[i % saveTints.length] }} />
           ))}
         </div>
+        )
+        ) : null}
+        {explain?.kind === "label" ? (
+          <div className="card explain-pop text-sm is-pct" ref={explainRef} role="dialog" aria-label={t("desk.savings.from")}>
+            <p className="font-medium">{t("desk.savings.from")}</p>
+            <p>{t("desk.savings.pledged.what")}</p>
+            <p className="text-muted">{pledgedFundsList}</p>
+            <p>{t("desk.savings.pledged.note")}</p>
+          </div>
+        ) : explain?.kind === "bar" ? (
+          <div className="card explain-pop text-sm is-pct" ref={explainRef} role="dialog" aria-label={t("desk.savings.bar.from")}>
+            <p className="font-medium">{t("desk.savings.bar.from")}</p>
+            <p>{t("desk.savings.bar.what")}</p>
+            <p className="text-muted">{pledgedFundsList}</p>
+            <p className="text-muted">{t("desk.savings.bar.rest").replace("{rest}", fmt(Math.max(keptTotal - stock.pledged, 0)))}</p>
+            <p>{t("desk.savings.bar.note").replace("{total}", fmt(keptTotal))}</p>
+          </div>
+        ) : pctSeg ? (
+          <div className="card explain-pop text-sm is-pct" ref={explainRef} role="dialog" aria-label={t("desk.savings.pct.from").replace("{p}", String(Math.round(keptTotal > 0 ? (pctSeg.keptMinor / keptTotal) * 100 : 0)))}>
+            <p className="font-medium">{t("desk.savings.pct.from").replace("{p}", String(Math.round(keptTotal > 0 ? (pctSeg.keptMinor / keptTotal) * 100 : 0)))}</p>
+            <p>{t("desk.savings.segpct.what").replace("{p}", String(Math.round(keptTotal > 0 ? (pctSeg.keptMinor / keptTotal) * 100 : 0))).replace("{name}", pctSeg.name)}</p>
+            <p className="text-muted">{t("desk.savings.pct.formula").replace("{x}", fmt(pctSeg.keptMinor)).replace("{total}", fmt(keptTotal)).replace("{d}", (keptTotal > 0 ? (pctSeg.keptMinor / keptTotal) * 100 : 0).toLocaleString(lang === "es" ? "es" : "en", { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + (keptTotal > 0 && Math.abs((pctSeg.keptMinor / keptTotal) * 100 - Math.round((pctSeg.keptMinor / keptTotal) * 100)) > 0.004 ? t("desk.savings.pct.rounded").replace("{p}", String(Math.round((pctSeg.keptMinor / keptTotal) * 100))) : "")}</p>
+            <p>{t("desk.savings.segpct.note").replace("{rest}", fmt(Math.max(keptTotal - pctSeg.keptMinor, 0)))}</p>
+          </div>
         ) : null}
         <div className="save-segs" data-anchor="desk-pockets" style={{ gridTemplateColumns: `repeat(${Math.max(saveSegs.length, 1)}, minmax(0, 1fr))` }}>
           {saveSegs.map((s, i) => {
@@ -4162,7 +4253,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                     dejaba el pie vacío a su izquierda; la línea usa el
                     ancho entero. Mismo cuerpo en día y en noche. */}
                 <span className="seg-foot">
-                  <span className="seg-line"><i><b style={{ width: `${pct}%` }} /></i><span>{pct}%</span></span>
+                  <span className="seg-line"><i><b style={{ width: `${pct}%` }} /></i><span className="seg-pct" onClick={(e) => { e.stopPropagation(); setExplain(explain?.kind === "seg" && explain.id === s.id ? null : { kind: "seg", id: s.id }); }} onDoubleClick={(e) => e.stopPropagation()}>{pct}%</span></span>
                   <span className="seg-subs">
                 {has("nature.class-saldo") && s.pledgedMinor > 0 ? (
                   /* Oscar (2026-11-20): el dato manda a la izquierda. 2026-12-30
@@ -4170,8 +4261,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                      de la sublínea — la palabra «sobre tu saldo» ya dice lo que
                      el circulito callaba, y de un vistazo el signo no se
                      decodificaba. La luz del nombre de la bolsa se queda: es
-                     otro signo, con su casa en el Manual. */
-                  <span className="save-seg-sub"><span className="ss-amt">{`+ ${fmtShort(s.pledgedMinor)}`}</span><span className="ss-lab">{t("desk.savings.onBalance")}</span></span>
+                     otro signo, con su casa en el Manual. 2026-12-31 (fallo
+                     de Oscar): la sublínea dice «{x} apartado», sin «+» — el
+                     «+» queda solo para lo que entró este mes; «en tus
+                     cuentas» era texto mío, nunca asentado por él, y en ese
+                     asiento se confundía con una entrada. */
+                  <span className="save-seg-sub"><span className="ss-amt">{fmtShort(s.pledgedMinor)}</span><span className="ss-lab">{t("desk.savings.onBalance")}</span></span>
                 ) : null}
                 {!(has("nature.class-saldo") && s.pledgedMinor > 0) ? (
                   /* El asiento de las entradas (Oscar, 2026-12-30: el hueco
@@ -7203,13 +7298,13 @@ export function Settings() {
       {has("settings.savings-goal") ? (
       <Fold id="rate" icon={SlidersHorizontal} sub={lang === "en" ? "Goals, signal and rate" : "Metas, semáforo y tasa"} topic="reglas" title={t("settings.rate")} open={openFold === "rate"} onToggle={() => toggle("rate")}>
         <label className="label" data-anchor="aj-goal"><span className="lab-head">{glueHint(t("settings.goal"), <Hint topic="meta-ahorro" fitParent />)}</span>
-          <input className="field num" defaultValue={settings.savingsGoalPct} onBlur={(e) => { const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)); commitGuarded((s) => (s.settings.savingsGoalPct === v ? s : { ...s, settings: { ...s.settings, savingsGoalPct: v } }), "goal"); }} />
+          <span className="field-pct"><input className="field num" defaultValue={settings.savingsGoalPct} onBlur={(e) => { const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)); commitGuarded((s) => (s.settings.savingsGoalPct === v ? s : { ...s, settings: { ...s.settings, savingsGoalPct: v } }), "goal"); }} /><i aria-hidden>%</i></span>
         </label>
         <label className="label mt-2" data-anchor="aj-green"><span className="lab-head">{glueHint(t("settings.green"), <Hint topic="semaforo-verde" fitParent />)}</span>
-          <input className="field num" defaultValue={settings.debtGreenPct} onBlur={(e) => { const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)); commitGuarded((s) => (s.settings.debtGreenPct === v ? s : { ...s, settings: { ...s.settings, debtGreenPct: v } }), "green"); }} />
+          <span className="field-pct"><input className="field num" defaultValue={settings.debtGreenPct} onBlur={(e) => { const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)); commitGuarded((s) => (s.settings.debtGreenPct === v ? s : { ...s, settings: { ...s.settings, debtGreenPct: v } }), "green"); }} /><i aria-hidden>%</i></span>
         </label>
         <label className="label mt-2" data-anchor="aj-yellow"><span className="lab-head">{glueHint(t("settings.yellow"), <Hint topic="semaforo-amarillo" fitParent />)}</span>
-          <input className="field num" defaultValue={settings.debtYellowPct} onBlur={(e) => { const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)); commitGuarded((s) => (s.settings.debtYellowPct === v ? s : { ...s, settings: { ...s.settings, debtYellowPct: v } }), "yellow"); }} />
+          <span className="field-pct"><input className="field num" defaultValue={settings.debtYellowPct} onBlur={(e) => { const v = Math.min(100, Math.max(0, Number(e.target.value) || 0)); commitGuarded((s) => (s.settings.debtYellowPct === v ? s : { ...s, settings: { ...s.settings, debtYellowPct: v } }), "yellow"); }} /><i aria-hidden>%</i></span>
         </label>
         {has("settings.cushion-months") ? (
         <label className="label mt-2" data-anchor="aj-months"><span className="lab-head">{glueHint(t("settings.emergency"), <Hint topic="meses-colchon" fitParent />)}</span>

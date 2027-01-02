@@ -264,16 +264,19 @@ export function formatMoney(minor: number, currency: Currency, lang: Lang): stri
 }
 
 /**
- * La cifra corta de referencia rápida (la banda de Ahorros, Oscar 2026-11-16):
- * bajo mil, la cifra exacta con sus centavos; de mil en adelante, K — y M al
- * millón — con hasta dos decimales y sin ceros colgando: C$1.65K, C$6.3K,
- * C$1.25M. La tarjeta es un vistazo que jamás se desborda por grande que el
- * dinero crezca; la cifra exacta vive a un toque, en el detalle de la bolsa.
+ * La cifra corta de referencia rápida (la banda de Ahorros, Oscar 2026-11-16;
+ * umbral corregido por su fallo del 2026-12-31): la K no ayuda en cifras
+ * chicas — obliga a decodificar y esconde la cifra exacta — así que la cifra
+ * va ENTERA hasta los cien mil (C$3,750, C$14,700, C$99,999.99); la K entra
+ * a los cien mil (C$100K, C$255.5K) y la M al millón (C$1.25M), con hasta
+ * dos decimales y sin ceros colgando. La misma lógica rige la cifra de la
+ * ficha y las sublíneas «este mes» y «apartado»: la K queda para lo
+ * realmente grande, que es donde la cifra entera desborda su asiento.
  */
 export function formatMoneyShort(minor: number, currency: Currency, lang: Lang): string {
   if (minor < 0 && Math.round(minor) !== 0) return `-${formatMoneyShort(-minor, currency, lang)}`;
   const value = Math.abs(minor) / 100;
-  if (value < 1000) return formatMoney(minor, currency, lang);
+  if (value < 100_000) return formatMoney(minor, currency, lang);
   const sym = currency === "NIO" ? "C$" : "$";
   const body = (v: number) => numFmt(lang === "en" ? "en-US" : "es-NI", {
     minimumFractionDigits: 0,
