@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1189",
+    date: "2027-01-02",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Cuando una cifra calculada cruza de una moneda a otra, el Asesor lo dice",
+      en: "When a calculated figure crosses from one currency to another, the Advisor says so",
+    },
+    points: {
+      es: [
+        "Pregunta por una diferencia, un promedio o una proyección entre monedas: si la cifra salió convirtiendo, la respuesta lo avisa una vez, «Calculado con todo convertido a…».",
+      ],
+      en: [
+        "Ask for a difference, an average or a projection across currencies: if the figure came out by converting, the answer says so once, “Calculated with everything converted to…”.",
+      ],
+    },
+  },
+  {
     version: "1.3.1188",
     date: "2027-01-02",
     level: "menor",

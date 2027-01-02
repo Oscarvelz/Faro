@@ -8,7 +8,8 @@
  * Lo que no es: no convierte (eso es money.ts), no decide qué líneas
  * entran en una suma (eso es de cada puerta) y no toca la cifra CALCULADA
  * que cruza monedas — la resta del mes, el promedio, la diferencia, el
- * porcentaje, la proyección: la ley no dice cómo se lee y sigue en la vista.
+ * porcentaje, la proyección: esa sigue en la vista y dice que está
+ * convertida (moneda-calculada.ts).
  *
  * La garantía: si todo lo asentado vive en la moneda de la pantalla, el
  * texto es byte a byte el de siempre (formatMoney de la cifra de vista).

@@ -49,6 +49,7 @@
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoEnmienda, veredictoFaltaEdad, veredictoFaltaSoltado, veredictoSoltado, type SesionHilo } from "./libreta.ts";
 import { asentadoDeLineas, asentadoEnVista, cifraAsentada, colaConvertida, partesAsentadas, sumarAsentado, type Asentado } from "./moneda-asentada.ts";
+import { avisarCalculada, conTasaMovida, puedeCruzar } from "./moneda-calculada.ts";
 import { manoPara } from "./manos.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { esEmisionMixta } from "./mixta.ts";
@@ -1564,7 +1565,7 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
        * la frase en vez de servir su cifra. */
       const cedeAsiento = cabezaCiudadanoLista()
         && reRivalDeToken(reCid("fondo", b.name), b.name, reLibroSaldos(c))
-        && cabezaCiudadanoResuelve(folded, reLibroSaldos(c)) !== reCid("fondo", b.name);
+        && votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroSaldos(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroSaldos(c))) !== reCid("fondo", b.name);
       if (!cedeAsiento) {
       /* OLA 760 (examen sellado, clase 4, S-puente-04): LA PUERTA
        * PEDIDA CON LA CIFRA — «¿cuánto tengo en el Banco? ábreme
@@ -23082,7 +23083,7 @@ function composicionDeriva847(c: Ctx, folded: string): BankResult | null {
     const r = xs[1].total > 0 ? xs[0].total / xs[1].total : 0;
     const si = r >= 1.8 && r <= 2.2;
     return { kind: "answer", family: "comparar",
-      verdict: L(c.lang, `${si ? "Casi exactamente sí" : "No"}: este mes «${xs[0].name}» va en ${c.money(xs[0].total)} y «${xs[1].name}» en ${c.money(xs[1].total)}, o sea ${String(Math.round(r * 10) / 10).replace(".", ",")} veces, no un doble clavado de ${c.money(xs[1].total * 2)}.`, `${si ? "Almost exactly yes" : "No"}: this month "${xs[0].name}" is at ${c.money(xs[0].total)} and "${xs[1].name}" at ${c.money(xs[1].total)}, that is ${Math.round(r * 10) / 10} times, not a nailed double of ${c.money(xs[1].total * 2)}.`),
+      verdict: L(c.lang, `${si ? "Casi exactamente sí" : "No"}: este mes «${xs[0].name}» va en ${suyaTxt(c, xs[0], xs[0].total)} y «${xs[1].name}» en ${suyaTxt(c, xs[1], xs[1].total)}, o sea ${String(Math.round(r * 10) / 10).replace(".", ",")} veces, no un doble clavado de ${c.money(xs[1].total * 2)}.`, `${si ? "Almost exactly yes" : "No"}: this month "${xs[0].name}" is at ${suyaTxt(c, xs[0], xs[0].total)} and "${xs[1].name}" at ${suyaTxt(c, xs[1], xs[1].total)}, that is ${Math.round(r * 10) / 10} times, not a nailed double of ${c.money(xs[1].total * 2)}.`),
       pieces: xs.map((x) => ({ label: x.name, minor: x.total })), note: null, source: ["historial.stream"], lines: xs.reduce((a, x) => a + x.n, 0) };
   }
   if (/(decima parte|tenth)/.test(folded)) {
@@ -23709,8 +23710,8 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   if (!/deberia ganar (un|una|el|la) /.test(folded) && /(tengo que ganar|necesito ganar|otro turno|segundo trabajo|overtime|me suben [0-9]+|gano [0-9]+ mas|viviria tranquilo|deberia ganar|need to make|should i earn|buscar otro trabajo)/.test(folded)) {
     const vida = s.expense;
     return r("ingreso", L(c.lang,
-      `Tu vida de este mes costó ${c.money(vida)} y entraron ${campoTxt(c, s, "income")}. Para estar bien en tu escala, no en la de nadie: cubrir eso y apartar algo, digamos ${c.money(Math.round(vida * 1.15))} al mes con un 15% de aire, el porcentaje lo pones tú. ${s.income >= vida * 1.15 ? "Ya estás ahí con lo anotado." : `Te faltan unos ${c.money(Math.round(vida * 1.15) - s.income)} al mes, y pueden venir de ingreso, de recorte o de los dos: el recorte tiene suelo, el ingreso no, pero el ingreso cuesta horas de tu vida y eso también es una cifra.`}${monto ? ` Esos ${c.money(monto)} de más, si llegan, rinden más donde tu libro duele: ${deuda ? "la deuda más cara" : "el colchón"}.` : ""}${ojo}`,
-      `Your life this month cost ${c.money(vida)} and ${campoTxt(c, s, "income")} came in. To be well on your scale: cover that plus air, about ${c.money(Math.round(vida * 1.15))} a month.${ojo}`),
+      `Tu vida de este mes costó ${campoTxt(c, s, "expense")} y entraron ${campoTxt(c, s, "income")}. Para estar bien en tu escala, no en la de nadie: cubrir eso y apartar algo, digamos ${c.money(Math.round(vida * 1.15))} al mes con un 15% de aire, el porcentaje lo pones tú. ${s.income >= vida * 1.15 ? "Ya estás ahí con lo anotado." : `Te faltan unos ${c.money(Math.round(vida * 1.15) - s.income)} al mes, y pueden venir de ingreso, de recorte o de los dos: el recorte tiene suelo, el ingreso no, pero el ingreso cuesta horas de tu vida y eso también es una cifra.`}${monto ? ` Esos ${c.money(monto)} de más, si llegan, rinden más donde tu libro duele: ${deuda ? "la deuda más cara" : "el colchón"}.` : ""}${ojo}`,
+      `Your life this month cost ${campoTxt(c, s, "expense")} and ${campoTxt(c, s, "income")} came in. To be well on your scale: cover that plus air, about ${c.money(Math.round(vida * 1.15))} a month.${ojo}`),
       [{ label: L(c.lang, "Entró", "Came in"), minor: s.income }, { label: L(c.lang, "Costó el mes", "The month cost"), minor: vida }], "historial.stream", 1);
   }
   if (!/si pago/.test(folded) && /(quincenal|comisiones|cheque viene|whole month or until|del mes o de la quincena|pagan el 15|no me han pagado|unos meses gano)/.test(folded)) {
@@ -24466,8 +24467,8 @@ function torcidas861(c: Ctx, folded: string): BankResult | null {
     const xs = [...por.entries()].sort((a, b) => b[1] - a[1]);
     const x = xs[n - 1];
     return r("extremos", x
-      ? L(c.lang, `Tu ${n === 2 ? "segundo" : "tercer"} gasto de este mes es «${x[0]}», ${c.money(x[1])}. El primero es «${xs[0][0]}», ${c.money(xs[0][1])}.`, `Your ${n === 2 ? "second" : "third"} expense this month is "${x[0]}", ${c.money(x[1])}. The first is "${xs[0][0]}", ${c.money(xs[0][1])}.`)
-      : L(c.lang, `Este mes solo tienes ${xs.length} ${xs.length === 1 ? "partida de gasto" : "partidas de gasto"}${xs[0] ? `, «${xs[0][0]}» ${c.money(xs[0][1])}` : ""}: no hay un ${n === 2 ? "segundo" : "tercero"} que darte.`, `This month you have only ${xs.length} spending ${xs.length === 1 ? "item" : "items"}${xs[0] ? `, "${xs[0][0]}" ${c.money(xs[0][1])}` : ""}: there is no ${n === 2 ? "second" : "third"} to give you.`),
+      ? L(c.lang, `Tu ${n === 2 ? "segundo" : "tercer"} gasto de este mes es «${x[0]}», ${lineasTxt(c, ls.filter((l) => l.concept === x[0]), x[1])}. El primero es «${xs[0][0]}», ${lineasTxt(c, ls.filter((l) => l.concept === xs[0][0]), xs[0][1])}.`, `Your ${n === 2 ? "second" : "third"} expense this month is "${x[0]}", ${lineasTxt(c, ls.filter((l) => l.concept === x[0]), x[1])}. The first is "${xs[0][0]}", ${lineasTxt(c, ls.filter((l) => l.concept === xs[0][0]), xs[0][1])}.`)
+      : L(c.lang, `Este mes solo tienes ${xs.length} ${xs.length === 1 ? "partida de gasto" : "partidas de gasto"}${xs[0] ? `, «${xs[0][0]}» ${lineasTxt(c, ls.filter((l) => l.concept === xs[0][0]), xs[0][1])}` : ""}: no hay un ${n === 2 ? "segundo" : "tercero"} que darte.`, `This month you have only ${xs.length} spending ${xs.length === 1 ? "item" : "items"}${xs[0] ? `, "${xs[0][0]}" ${lineasTxt(c, ls.filter((l) => l.concept === xs[0][0]), xs[0][1])}` : ""}: there is no ${n === 2 ? "second" : "third"} to give you.`),
       xs.slice(0, n).map(([name, minor]) => ({ label: name, minor })), "historial.stream", ls.length);
   }
   return null;
@@ -24481,15 +24482,15 @@ function pendientes850(c: Ctx, folded: string): BankResult | null {
   const mes = monthLines(c.state, c.key).filter((l) => l.active && !l.rest && !l.xfer);
   const gasto = mes.filter((l) => isSpendLine(c.state.structure, l));
   const cosas = (en: Line[]) => {
-    const por = new Map<string, { name: string; total: number; n: number }>();
+    const por = new Map<string, { name: string; total: number; n: number; asentado: Asentado }>();
     for (const l of en) {
       const k = foldQ(l.concept || "");
-      const x = por.get(k) ?? { name: l.concept, total: 0, n: 0 };
-      x.total += valor(l); x.n += 1; por.set(k, x);
+      const x = por.get(k) ?? { name: l.concept, total: 0, n: 0, asentado: {} };
+      x.total += valor(l); x.n += 1; sumarAsentado(x.asentado, l.currency, l.amountMinor); por.set(k, x);
       const nombre = c.names.cat(l.categoryId), kk = foldQ(nombre);
       if (kk && !por.has(kk)) {
         const ls = en.filter((y) => y.categoryId === l.categoryId);
-        por.set(kk, { name: nombre, total: ls.reduce((a, y) => a + valor(y), 0), n: ls.length });
+        por.set(kk, { name: nombre, total: ls.reduce((a, y) => a + valor(y), 0), n: ls.length, asentado: asentadoDeLineas(ls) });
       }
     }
     return [...por.entries()].map(([k, x]) => ({ ...x, at: Math.min(...k.split(/[^a-z0-9]+/).filter((w) => w.length >= 4)
@@ -24550,8 +24551,8 @@ function pendientes850(c: Ctx, folded: string): BankResult | null {
     const veces = /(veces|times)/.test(folded);
     const razon = xs[1].total > 0 ? Math.round((xs[0].total / xs[1].total) * 10) / 10 : 0;
     return r("comparar", veces
-      ? L(c.lang, `Este mes «${xs[0].name}» (${c.money(xs[0].total)}) es ${String(razon).replace(".", ",")} veces «${xs[1].name}» (${c.money(xs[1].total)}).`, `This month "${xs[0].name}" (${c.money(xs[0].total)}) is ${razon} times "${xs[1].name}" (${c.money(xs[1].total)}).`)
-      : L(c.lang, `Este mes «${xs[0].name}» va en ${c.money(xs[0].total)} y «${xs[1].name}» en ${c.money(xs[1].total)}: ${c.money(Math.abs(xs[0].total - xs[1].total))} de diferencia.`, `This month "${xs[0].name}" is at ${c.money(xs[0].total)} and "${xs[1].name}" at ${c.money(xs[1].total)}: ${c.money(Math.abs(xs[0].total - xs[1].total))} apart.`),
+      ? L(c.lang, `Este mes «${xs[0].name}» (${adentro(suyaTxt(c, xs[0], xs[0].total))}) es ${String(razon).replace(".", ",")} veces «${xs[1].name}» (${adentro(suyaTxt(c, xs[1], xs[1].total))}).`, `This month "${xs[0].name}" (${adentro(suyaTxt(c, xs[0], xs[0].total))}) is ${razon} times "${xs[1].name}" (${adentro(suyaTxt(c, xs[1], xs[1].total))}).`)
+      : L(c.lang, `Este mes «${xs[0].name}» va en ${suyaTxt(c, xs[0], xs[0].total)} y «${xs[1].name}» en ${suyaTxt(c, xs[1], xs[1].total)}: ${c.money(Math.abs(xs[0].total - xs[1].total))} de diferencia.`, `This month "${xs[0].name}" is at ${suyaTxt(c, xs[0], xs[0].total)} and "${xs[1].name}" at ${suyaTxt(c, xs[1], xs[1].total)}: ${c.money(Math.abs(xs[0].total - xs[1].total))} apart.`),
       xs.map((x) => ({ label: x.name, minor: x.total })), "historial.stream", gasto.length);
   }
   if (/(me falta para (saldar|pagar todo|pagarla)|to pay (it|everything) off)/.test(folded)) {
@@ -24596,11 +24597,11 @@ function pendientes850(c: Ctx, folded: string): BankResult | null {
       if (!k) return null;
       const ls = monthLines(c.state, k).filter((l) => l.active && !l.rest && !l.xfer && isSpendLine(c.state.structure, l));
       const x = cosas(ls)[0];
-      return x ? { k, name: x.name, total: x.total } : null;
-    }).filter(Boolean) as { k: string; name: string; total: number }[];
+      return x ? { k, name: x.name, total: x.total, asentado: x.asentado } : null;
+    }).filter(Boolean) as { k: string; name: string; total: number; asentado: Asentado }[];
     if (lecturas.length === 2) return r("comparar", L(c.lang,
-      `«${lecturas[0].name}»: en ${lecturas[0].k} fue ${c.money(lecturas[0].total)} y en ${lecturas[1].k} ${c.money(lecturas[1].total)}, ${c.money(Math.abs(lecturas[1].total - lecturas[0].total))} de diferencia.`,
-      `"${lecturas[0].name}": in ${lecturas[0].k} it was ${c.money(lecturas[0].total)} and in ${lecturas[1].k} ${c.money(lecturas[1].total)}, ${c.money(Math.abs(lecturas[1].total - lecturas[0].total))} apart.`),
+      `«${lecturas[0].name}»: en ${lecturas[0].k} fue ${suyaTxt(c, lecturas[0], lecturas[0].total)} y en ${lecturas[1].k} ${suyaTxt(c, lecturas[1], lecturas[1].total)}, ${c.money(Math.abs(lecturas[1].total - lecturas[0].total))} de diferencia.`,
+      `"${lecturas[0].name}": in ${lecturas[0].k} it was ${suyaTxt(c, lecturas[0], lecturas[0].total)} and in ${lecturas[1].k} ${suyaTxt(c, lecturas[1], lecturas[1].total)}, ${c.money(Math.abs(lecturas[1].total - lecturas[0].total))} apart.`),
       lecturas.map((x) => ({ label: x.k, minor: x.total })), "historial.stream", 2);
   }
   if (/(cuantos lugares|en cuantos lugares|how many places)/.test(folded)) {
@@ -25156,7 +25157,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     /* EL ASIENTO EN CASCADA (la puerta del préstamo):
      * el mismo dirimir que en el saldo. */
     if (one785 && cabezaCiudadanoLista() && reRivalDeToken(reCid("prestamo", one785.lender), one785.lender, [...reLibroDeudas(c), ...reLibroSaldos(c)])) {
-      const idResuelto785 = cabezaCiudadanoResuelve(folded, reLibroDeudas(c));
+      const idResuelto785 = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroDeudas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroDeudas(c)));
       one785 = idResuelto785 ? (loans.find((l) => reCid("prestamo", l.lender) === idResuelto785) ?? null) : null;
     }
     if (one785) {
@@ -25193,7 +25194,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
        * por la cabeza; si no lo resuelve a él, el
        * elegido cae y la lectura sirve sus totales. */
       if (one && cabezaCiudadanoLista() && reRivalDeToken(reCid("prestamo", nameOf(one)), nameOf(one), [...reLibroDeudas(c), ...reLibroSaldos(c)])) {
-        const idResuelto = cabezaCiudadanoResuelve(folded, reLibroDeudas(c));
+        const idResuelto = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroDeudas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroDeudas(c)));
         one = idResuelto ? (loans.find((l) => reCid("prestamo", nameOf(l)) === idResuelto) ?? null) : null;
       }
       const paysOf = (l: (typeof loans)[number]) => loanPays(c.state, l.id).filter((p) => !p.rest && (p.bookedOn || `${p.monthKey}-01`) <= c.today);
@@ -25348,7 +25349,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       const f735 = foldQ(pick735.name);
       const fuerte735 = f735.length >= 3 && folded.includes(f735);
       const debil735 = !fuerte735 && f735.split(/\s+/).every((w) => !folded.includes(w) || /^(tarjeta|tarjetas|card|cards|credito|credit)$/.test(w));
-      if (debil735 && cabezaCiudadanoResuelve(folded, reLibroTarjetas(c)) !== reCid("tarjeta", pick735.name)) pick735 = null;
+      if (debil735 && votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroTarjetas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroTarjetas(c))) !== reCid("tarjeta", pick735.name)) pick735 = null;
     }
     /* La tarjeta ÚNICA como referente solo vale cuando la
      * frase no trae otro asunto: «los límites de la ciudad»
@@ -25435,7 +25436,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       if (f.length >= 3 && folded.includes(f)) return true;
       const debil = f.split(/\s+/).every((w) => !folded.includes(w) || /^(tarjeta|tarjetas|card|cards|credito|credit)$/.test(w));
       if (!debil) return true;
-      return cabezaCiudadanoResuelve(folded, reLibroTarjetas(c)) === reCid("tarjeta", card.name);
+      return votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(reLibroTarjetas(c))}`, () => cabezaCiudadanoResuelve(folded, reLibroTarjetas(c))) === reCid("tarjeta", card.name);
     });
     if (named.length) {
       // OLA 628: la condición sobre la queda («¿cuánto me queda
@@ -28728,7 +28729,7 @@ function excluirSeguimiento(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, e
  * Sin marco, solo DESCOMPONER tiene lectura sola legítima (L-S1): «¿en
  * qué gasté más?» en caja fresca es la mayor categoría del mes en
  * curso, nombrada como tal — jamás una comparación inventada. */
-export function answerFollowUp(
+function answerFollowUpHilo(
   state: LedgerState,
   key: string,
   lang: Lang,
@@ -39313,7 +39314,7 @@ function rePlan(c: Ctx, folded: string): { plan: ReturnType<typeof planDebts>[nu
     return { plan: casados[0] };
   }
   const libro = reLibroPlanes(c);
-  const id = cabezaCiudadanoResuelve(folded, libro);
+  const id = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(libro)}`, () => cabezaCiudadanoResuelve(folded, libro));
   const elegido = id ? casados.find((p) => reCid("prestamo", p.name) === id) : undefined;
   return elegido ? { plan: elegido } : null;
 }
@@ -39345,7 +39346,7 @@ function reFondo(c: Ctx, folded: string): { subId: string; etiqueta: string; min
     const et = c.names.cat(cat.id);
     libro.push({ id: reCid("categoria", et), tipo: "categoria", nombre: et });
   }
-  const id = cabezaCiudadanoResuelve(folded, libro);
+  const id = votoUnaVez(`CIUDADANO\u0001${folded}\u0001${JSON.stringify(libro)}`, () => cabezaCiudadanoResuelve(folded, libro));
   const elegida = id ? casados.find(([, v]) => reCid("fondo", v.etiqueta) === id) : undefined;
   return elegida ? { subId: elegida[0], etiqueta: elegida[1].etiqueta, minor: elegida[1].minor, asentado: elegida[1].asentado } : null;
 }
@@ -39773,7 +39774,7 @@ function lecEjes(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string):
 let ejesSoloDentro = false;
 function lecEjesSolo(c: Ctx, folded: string, convo: ConvoFrame | null, raw: string): BankResult | null {
   if (convo || ejesSoloDentro) return null;
-  const fam = cabezaFormaVota("", raw);
+  const fam = votoUnaVez(`FORMA\u0001${raw}`, () => cabezaFormaVota("", raw));
   if (!fam || fam === "F7" || fam === "F8") return null;
   const dominio = FORMA_DOMINIO[fam];
   if (!dominio) return null;
@@ -40285,7 +40286,7 @@ function answerBankQuestionInner(
    * forma es una pregunta que la cascada sirve. Las dos
    * cesiones quedan juntas en la misma guarda, en la forma
    * combinada que el acta de la costura escribe. */
-  if (!convo && !pin && cabezaOidoVota(raw) === "anotar"
+  if (!convo && !pin && votoUnaVez(`OIDO\u0001${raw}`, () => cabezaOidoVota(raw)) === "anotar"
     && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))
     && !formaPreguntaCostura(raw)) return { kind: "unknown" };
   /* LA PUERTA DEL CONTRAFACTUAL (asiento temprano por
@@ -43577,7 +43578,7 @@ export function canonAsesor(raw: string): string | null {
  * del cambio («Ese cambio no logro aplicarlo»), la frase elíptica se
  * completa con la pregunta anterior y se vuelve a preguntar. Lo que
  * la casa ya sirve en el hilo no se toca. */
-export function answerBankQuestion(
+function answerBankQuestionHilo(
   state: LedgerState,
   key: string,
   lang: Lang,
@@ -43633,7 +43634,7 @@ function answerBankQuestionCasa(
   {
     const canon = canonAsesor(raw);
     if (canon && canonAsesor(canon) === null) {
-      const rc = answerBankQuestion(state, key, lang, names, canon, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rc = answerBankQuestionHilo(state, key, lang, names, canon, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rc.kind !== "unknown") return rc;
     }
   }
@@ -43652,7 +43653,7 @@ function answerBankQuestionCasa(
   {
     const ah = canonAhorros(raw, lang, today);
     if (ah) {
-      const ra = answerBankQuestion(state, key, lang, names, ah, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const ra = answerBankQuestionHilo(state, key, lang, names, ah, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (ra.kind !== "unknown") return ra;
     }
   }
@@ -43662,7 +43663,7 @@ function answerBankQuestionCasa(
   {
     const sg = canonSeguro(raw, lang);
     if (sg) {
-      const rs = answerBankQuestion(state, key, lang, names, sg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rs = answerBankQuestionHilo(state, key, lang, names, sg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rs.kind !== "unknown") return rs;
     }
   }
@@ -43674,7 +43675,7 @@ function answerBankQuestionCasa(
   {
     const fm = canonFaroMismo(raw, lang);
     if (fm) {
-      const rf = answerBankQuestion(state, key, lang, names, fm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rf = answerBankQuestionHilo(state, key, lang, names, fm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rf.kind !== "unknown") return rf;
     }
   }
@@ -43687,7 +43688,7 @@ function answerBankQuestionCasa(
   {
     const cg = canonCargo(raw, lang, state);
     if (cg) {
-      const rcg = answerBankQuestion(state, key, lang, names, cg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rcg = answerBankQuestionHilo(state, key, lang, names, cg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rcg.kind !== "unknown") return rcg;
     }
   }
@@ -43699,7 +43700,7 @@ function answerBankQuestionCasa(
   {
     const rp = canonReparto(raw, lang);
     if (rp) {
-      const rrp = answerBankQuestion(state, key, lang, names, rp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rrp = answerBankQuestionHilo(state, key, lang, names, rp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rrp.kind !== "unknown") return rrp;
     }
   }
@@ -43711,7 +43712,7 @@ function answerBankQuestionCasa(
   {
     const sm = canonSimulador(raw, lang, state, today);
     if (sm) {
-      const rsm = answerBankQuestion(state, key, lang, names, sm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rsm = answerBankQuestionHilo(state, key, lang, names, sm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rsm.kind !== "unknown") return rsm;
     }
   }
@@ -43724,7 +43725,7 @@ function answerBankQuestionCasa(
   {
     const hp = canonHipotetico(raw, lang);
     if (hp) {
-      const rhp = answerBankQuestion(state, key, lang, names, hp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rhp = answerBankQuestionHilo(state, key, lang, names, hp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rhp.kind !== "unknown") return rhp;
     }
   }
@@ -43745,7 +43746,7 @@ function answerBankQuestionCasa(
   {
     const fr = canonFrecuencia(raw, lang, state, today);
     if (fr) {
-      const rfr = answerBankQuestion(state, key, lang, names, fr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rfr = answerBankQuestionHilo(state, key, lang, names, fr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rfr.kind !== "unknown") return rfr;
     }
   }
@@ -43755,7 +43756,7 @@ function answerBankQuestionCasa(
   {
     const pr = canonPromedio(raw, lang, state, today);
     if (pr) {
-      const rp = answerBankQuestion(state, key, lang, names, pr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rp = answerBankQuestionHilo(state, key, lang, names, pr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rp.kind !== "unknown") return rp;
     }
   }
@@ -43766,7 +43767,7 @@ function answerBankQuestionCasa(
   {
     const re2 = canonEstacionalidad(raw, lang, state, today);
     if (re2) {
-      const rre = answerBankQuestion(state, key, lang, names, re2, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rre = answerBankQuestionHilo(state, key, lang, names, re2, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rre.kind !== "unknown") return rre;
     }
   }
@@ -43777,7 +43778,7 @@ function answerBankQuestionCasa(
   {
     const rk = canonRanking(raw, lang, state, today);
     if (rk) {
-      const rrk = answerBankQuestion(state, key, lang, names, rk, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rrk = answerBankQuestionHilo(state, key, lang, names, rk, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rrk.kind !== "unknown") return rrk;
     }
   }
@@ -43788,7 +43789,7 @@ function answerBankQuestionCasa(
   {
     const cl = canonCalendario(raw, lang, state, today);
     if (cl) {
-      const rcl = answerBankQuestion(state, key, lang, names, cl, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rcl = answerBankQuestionHilo(state, key, lang, names, cl, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rcl.kind !== "unknown") return rcl;
     }
   }
@@ -43799,7 +43800,7 @@ function answerBankQuestionCasa(
   {
     const ag = canonAgenda(raw, lang, state, today);
     if (ag) {
-      const rag = answerBankQuestion(state, key, lang, names, ag, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rag = answerBankQuestionHilo(state, key, lang, names, ag, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rag.kind !== "unknown") return rag;
     }
   }
@@ -43810,7 +43811,7 @@ function answerBankQuestionCasa(
   {
     const ex = canonExtremos(raw, lang, state, today);
     if (ex) {
-      const rex = answerBankQuestion(state, key, lang, names, ex, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rex = answerBankQuestionHilo(state, key, lang, names, ex, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rex.kind !== "unknown") return rex;
     }
   }
@@ -43822,7 +43823,7 @@ function answerBankQuestionCasa(
   {
     const co = canonContrafactual(raw, lang, state, today);
     if (co) {
-      const rco = answerBankQuestion(state, key, lang, names, co, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rco = answerBankQuestionHilo(state, key, lang, names, co, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rco.kind !== "unknown") return rco;
     }
   }
@@ -43842,7 +43843,7 @@ function answerBankQuestionCasa(
   {
     const rj = canonRojo2(raw, lang);
     if (rj) {
-      const rrj = answerBankQuestion(state, key, lang, names, rj, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      const rrj = answerBankQuestionHilo(state, key, lang, names, rj, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rrj.kind !== "unknown") return rrj;
     }
   }
@@ -43983,7 +43984,7 @@ function categoriasParaComparar(state: LedgerState, names: Namer): { id: string;
  * hablar se decide sobre la cuenta de esta sombra en suelo
  * vivo. */
 function conSombraFamilia(r: BankResult, convo: ConvoFrame | null | undefined, raw: string): BankResult {
-  const voto = cabezaFamiliaSegundaVota(convo?.question ?? "", raw);
+  const voto = votoUnaVez(`FAMILIA\u0001${convo?.question ?? ""}\u0001${raw}`, () => cabezaFamiliaSegundaVota(convo?.question ?? "", raw));
   if (!voto) return r;
   return { ...r, sombraFamilia: voto };
 }
@@ -43999,6 +44000,7 @@ function conSombraFamilia(r: BankResult, convo: ConvoFrame | null | undefined, r
  * auditoría fallan, la respuesta va sin el campo, byte a
  * byte como siempre. */
 function conSombraAuditor(r: BankResult, state: LedgerState, today: string, names: Namer): BankResult {
+  if (enSegundaVuelta) return r;
   try {
     const { sombra } = auditarSombra(state, today, (id) => names.catalog(id));
     return { ...r, sombraAuditor: { total: sombra.total, clases: sombra.clases, proyectadas: sombra.proyectadas } };
@@ -44018,6 +44020,7 @@ function conSombraAuditor(r: BankResult, state: LedgerState, today: string, name
  * la respuesta va sin el campo, byte a byte como
  * siempre. */
 function conSombraPresupuesto(r: BankResult, state: LedgerState, key: string, names: Namer): BankResult {
+  if (enSegundaVuelta) return r;
   try {
     const { sombra } = presupuestoSombra(state, key, (id) => names.cat(id), (id) => names.catalog(id));
     return { ...r, sombraPresupuesto: { conTope: sombra.conTope, pasadas: sombra.pasadas, cerca: sombra.cerca, faltas: sombra.faltas } };
@@ -44036,6 +44039,7 @@ function conSombraPresupuesto(r: BankResult, state: LedgerState, key: string, na
  * en suelo vivo. Si el cómputo falla, la respuesta va
  * sin el campo, byte a byte como siempre. */
 function conSombraLiquidez(r: BankResult, state: LedgerState, today: string, names: Namer): BankResult {
+  if (enSegundaVuelta) return r;
   try {
     const { sombra } = liquidezSombra(state, today, (id) => names.catalog(id));
     return { ...r, sombraLiquidez: { cuentas: sombra.cuentas, descubiertas: sombra.descubiertas, comprometido: sombra.comprometido, faltas: sombra.faltas } };
@@ -44057,6 +44061,7 @@ function conSombraLiquidez(r: BankResult, state: LedgerState, today: string, nam
  * sellado (34 filas). Si el cómputo falla, la respuesta
  * va como venía, byte a byte. */
 function conSombraUniverso(r: BankResult, state: LedgerState, key: string, today: string, names: Namer, lang: Lang): BankResult {
+  if (enSegundaVuelta) return r;
   try {
     const { sombra } = universoSombra(state, key, today, lang, (id) => names.cat(id), (id) => names.catalog(id));
     /* las voces viajan si dispara la extensión o la
@@ -44086,6 +44091,7 @@ function conSombraUniverso(r: BankResult, state: LedgerState, key: string, today
  * (34 filas). Si el cómputo falla, la respuesta va sin
  * los campos, byte a byte como siempre. */
 function conSombraConsejos(r: BankResult, state: LedgerState, key: string, today: string, names: Namer, lang: Lang): BankResult {
+  if (enSegundaVuelta) return r;
   try {
     const { sombra } = consejosSombra(state, key, today, lang, (id) => names.cat(id), (id) => names.catalog(id));
     /* las voces viajan si dispara el parque o la meta
@@ -44200,6 +44206,7 @@ function conServicioCadena(
 }
 
 function conSombraAlcance(r: BankResult, state: LedgerState, today: string, names: Namer, raw: string, lang: Lang): BankResult {
+  if (enSegundaVuelta) return r;
   try {
     return { ...r, sombraAlcance: alcanceSombra(state, today, (id) => names.catalog(id), raw, lang) };
   } catch {
@@ -46972,7 +46979,7 @@ export function convoTurnoMuerto(raw: string): ConvoFrame | null {
      * etiqueta el turno: el marco nace para la etiqueta y su
      * consumo, con la cerca de arriba. Sin etiqueta, el turno
      * queda como hoy: sin marco. */
-    const voto = cabezaFormaVota("", raw);
+    const voto = votoUnaVez(`FORMA\u0001${raw}`, () => cabezaFormaVota("", raw));
     if (!voto || voto === "ninguna") return null;
     soloEtiqueta = true;
     return {
@@ -46991,7 +46998,7 @@ export function convoTurnoMuerto(raw: string): ConvoFrame | null {
    * como siempre. La cabeza no sirve cifra: etiqueta. */
   let formaFamily: string | undefined;
   if (!cal.family) {
-    const voto = cabezaFormaVota("", raw);
+    const voto = votoUnaVez(`FORMA\u0001${raw}`, () => cabezaFormaVota("", raw));
     if (voto && voto !== "ninguna") formaFamily = voto;
   }
   return {
@@ -47016,4 +47023,56 @@ export function bankChips(lang: Lang): string[] {
  * que no exista en el mapa (la cerca banco.test.ts la ejecuta). */
 export function bankSourceIds(): Set<string> {
   return new Set(FARO_FUNCTION_MAP.map((f) => f.id));
+}
+
+/* LA CIFRA CALCULADA (ley de Oscar, 2 de enero de 2027): a la salida,
+ * la respuesta con cifras se calcula otra vez con la tasa movida; si una
+ * cifra cambia y la frase no dice que está convertida, lleva el aviso
+ * corto. La segunda vuelta solo presta su texto: lo que se sirve es la
+ * primera, y las seis sombras, que no escriben el veredicto, no corren
+ * en ella. La familia del conversor queda fuera: su respuesta ya es la
+ * tasa o la conversión que se pidió. */
+let enSegundaVuelta = false;
+/* UN VOTO POR PREGUNTA: las cabezas leen el texto y los nombres del libro, nunca la tasa, así que en la segunda
+ * vuelta votarían lo mismo. Se les presta el voto de la primera y el contador de la casa no las cuenta dos veces. */
+const votosDeLaPrimera = new Map<string, unknown>();
+function votoUnaVez<T>(clave: string, vota: () => T): T {
+  if (enSegundaVuelta && votosDeLaPrimera.has(clave)) return votosDeLaPrimera.get(clave) as T;
+  const v = vota();
+  if (!enSegundaVuelta) votosDeLaPrimera.set(clave, v);
+  return v;
+}
+function conAvisoDeMoneda<R extends BankResult | null>(r: R, state: LedgerState, raw: string, lang: Lang, otraVez: (movido: LedgerState) => BankResult | null): R {
+  if (!r || r.kind !== "answer" || r.family === "conversor" || !/\d/.test(r.verdict) || !puedeCruzar(state, raw)) return r;
+  enSegundaVuelta = true;
+  try {
+    const m = otraVez(conTasaMovida(state));
+    if (!m || m.kind !== "answer") return r;
+    const verdict = avisarCalculada(r.verdict, m.verdict, state.settings.display, lang);
+    return verdict === r.verdict ? r : { ...r, verdict };
+  } catch {
+    return r;
+  } finally {
+    enSegundaVuelta = false;
+  }
+}
+export function answerBankQuestion(...a: Parameters<typeof answerBankQuestionHilo>): BankResult {
+  votosDeLaPrimera.clear();
+  const [state, , lang, , raw, parseCtx] = a;
+  return conAvisoDeMoneda(answerBankQuestionHilo(...a), state, raw, lang, (movido) => {
+    const b = [...a] as typeof a;
+    b[0] = movido;
+    b[5] = { ...parseCtx, ledger: movido };
+    return answerBankQuestionHilo(...b);
+  });
+}
+export function answerFollowUp(...a: Parameters<typeof answerFollowUpHilo>): BankResult | null {
+  votosDeLaPrimera.clear();
+  const [state, , lang, , raw, parseCtx] = a;
+  return conAvisoDeMoneda(answerFollowUpHilo(...a), state, raw, lang, (movido) => {
+    const b = [...a] as typeof a;
+    b[0] = movido;
+    b[5] = { ...parseCtx, ledger: movido };
+    return answerFollowUpHilo(...b);
+  });
 }
