@@ -14641,3 +14641,92 @@ adoptados tal cual, y el dist
 reconstruido en esta caja es
 byte a byte el publicado
 (JS a5cbaecd, CSS 1f7990ce).
+
+## 1.3.1187 · 2027-01-02
+
+ABRIR SIN ESPERAR A LA RED Y
+VOLVER A LO MISMO (el paquete
+de Claude del pull request 45,
+rama arranque/sin-red sobre la
+1.3.1185, publicado por la línea
+Budget and more con el
+protocolo, a Canon parado tras
+su 1186; sin APK nueva).
+
+La rama se unió con el árbol
+completo de la casa, no con el
+source de GitHub, al que le
+faltan presupuestos,
+lib/faro/pages y
+verif-compuestas-v1/index: 7
+archivos entraron tal cual de
+la rama; sw.js entró con su
+versión puesta a la 1187;
+provider.tsx y widget-host.tsx
+se unieron a mano, cura por
+cura, conservando la deriva de
+la casa (la página de
+Presupuestos y los iconos de
+confirmación). Dos arreglos:
+
+(1) Abrir sin esperar a la red:
+el service worker ya no guarda
+respuestas ajenas como
+index.html ni activa una
+versión a medias (entra entera
+o no entra); la hoja de fuentes
+no frena la primera pantalla;
+con la sesión vencida y sin
+red, Faro abre con el libro del
+aparato y renueva la sesión por
+detrás, sin volver a pedir la
+huella; techos por llamada en
+la nube (20 s, 45 s al bajar el
+libro, 90 s al subirlo); lo
+anotado durante una subida ya
+no se marca subido (solo se
+limpia la revisión que de
+verdad subió) y al volver a
+Faro lo pendiente sube ya. La
+carrera de 2500 ms contra la
+red de la 1.3.1121 deja de
+existir: se abre primero con
+lo guardado.
+
+(2) Volver a Faro es volver a
+lo mismo: el candado va encima
+(Veil) y Faro sigue montado
+debajo, invisible e inerte;
+Atrás y el toque del widget
+respetan html[data-locked] y el
+toque espera a faro-unlocked;
+la versión nueva espera si hay
+capa, editor o campo abierto;
+y si Android mata la app, la
+vuelta guardada
+(faro.vuelta.<uid>: página,
+también Ajustes, mes, pestaña
+y altura; vale 12 h y una sola
+vez) devuelve al punto exacto.
+La ley del arranque de la
+1.3.228 sigue: cerrada del
+todo, Faro nunca abre en
+Ajustes.
+
+Pruebas: los dos archivos
+nuevos de Claude
+(arranque-sinred.test.ts y
+vuelta-misma.test.ts) entran
+en test:faro por package.json.
+Su informe declara lo no
+probado: ningún teléfono real;
+el WebView conservando el
+historial cuando Android mata
+la app se imitó recargando la
+página. La comprobación en el
+teléfono de Oscar queda en su
+lista del informe (modo avión,
+anotar sin conexión, formulario
+a medias tras la huella, vuelta
+desde Ajustes tras otra app
+pesada).
