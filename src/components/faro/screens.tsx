@@ -2832,6 +2832,13 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     return { id: s.id, name: s.customName || names.sub(s.id), categoryId: c.id, minor, icon: s.icon, order: s.order };
   }));
   const accountTotal = accountRows.reduce((sum, row) => sum + row.minor, 0);
+  // 2027-01-01 (auditoría de ayudas, orden de Oscar): las fórmulas de
+  // partes de las tarjetas de «Lo guardado» se leen como SUMA cuando hay
+  // dos o más partes — con su «+» y el total tras el «=» — igual que la
+  // del titular; con una sola parte, la parte sola.
+  const sumFormula = (parts: string[], total: string) => parts.length > 1 ? `${parts.join(" + ")} = ${total}` : (parts[0] ?? "");
+  const acctFormula = sumFormula(accountRows.map((r) => `${r.name} ${fmt(r.minor)}`), fmt(accountTotal));
+  const aparteFormula = sumFormula([...stock.series.entries()].filter(([, r]) => r.cls === "aparte" || r.cls === "sin-declarar").map(([sid, r]) => `${seriesName(session.ledger, sid) || names.sub(r.subId)} ${fmt(r.minor)}`), fmt(stock.byClass.aparte + stock.undeclared));
   const fixedSave = lines.filter((line) => line.active && !line.rest && line.kind === "expense-fixed" && savingsIds.has(line.categoryId) && !vaultIds.has(line.subId));
   const aside = fixedSave.reduce((sum, line) => sum + convertMinor(line.amountMinor, line.currency, rate.display, rate.rateE4), 0);
   // Oleada 3 (§4.2): el Apartado partido en dos lecturas — lo que solo etiquetó el
@@ -4053,7 +4060,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 label={t("desk.savings.from")}
                 title={t("save.accounts")}
                 meaning={t("save.kept.cuentas.what")}
-                formula={accountRows.map((r) => `${r.name} ${fmt(r.minor)}`).join(" · ")}
+                formula={acctFormula}
                 implication={t("save.kept.cuentas.note")}
               >
                 <span className="kept-part"><span className="kept-part-name">{t("save.accounts")}</span><strong className="num">{fmt(stock.byClass.cuenta)}</strong></span>
@@ -4062,7 +4069,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 label={t("desk.savings.from")}
                 title={t("save.kept.funds")}
                 meaning={t("save.kept.aparte.what")}
-                formula={[...stock.series.entries()].filter(([, r]) => r.cls === "aparte" || r.cls === "sin-declarar").map(([sid, r]) => `${seriesName(session.ledger, sid) || names.sub(r.subId)} ${fmt(r.minor)}`).join(" · ")}
+                formula={aparteFormula}
                 implication={t("save.kept.aparte.note")}
               >
                 <span className="kept-part"><span className="kept-part-name">{t("save.kept.funds")}</span><strong className="num">{fmt(stock.byClass.aparte + stock.undeclared)}</strong></span>
@@ -4348,7 +4355,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                   label={t("desk.savings.from")}
                   title={t("save.kept.funds")}
                   meaning={t("save.kept.aparte.what")}
-                  formula={[...stock.series.entries()].filter(([, r]) => r.subId === openSeg.id && r.cls === "aparte").map(([sid, r]) => `${seriesName(session.ledger, sid) || names.sub(r.subId)} ${fmt(r.minor)}`).join(" · ")}
+                  formula={(() => { const rows = [...stock.series.entries()].filter(([, r]) => r.subId === openSeg.id && r.cls === "aparte"); return sumFormula(rows.map(([sid, r]) => `${seriesName(session.ledger, sid) || names.sub(r.subId)} ${fmt(r.minor)}`), fmt(rows.reduce((acc, [, r]) => acc + r.minor, 0))); })()}
                   implication={t("save.kept.aparte.note")}
                 >
                   <span>{t("save.part.of").replace("{pocket}", openSeg.name).replace("{x}", fmt(stock.keptByPocket.get(openSeg.id) ?? 0))}</span>
@@ -4697,7 +4704,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                         label={t("desk.savings.from")}
                         title={t("save.free")}
                         meaning={t("save.panel.pledged.what")}
-                        formula={`${row.name} ${fmt(stock.pledgedByHost.get(row.id) ?? 0)}`}
+                        formula={`${row.name} ${fmt(row.minor)} − ${t("save.acct.namedLab")} ${fmt(stock.pledgedByHost.get(row.id) ?? 0)} = ${fmt(row.minor - (stock.pledgedByHost.get(row.id) ?? 0))} ${t("save.free").toLowerCase()}`}
                         implication={t("save.panel.pledged.note")}
                       >
                         <span className="acct-meter" aria-hidden="true"><i style={{ width: `${row.minor > 0 ? Math.max(0, Math.min(100, ((stock.pledgedByHost.get(row.id) ?? 0) / row.minor) * 100)) : 0}%` }} /></span>

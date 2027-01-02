@@ -79,6 +79,27 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1185",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "trabajo",
+    topic: "ahorros-banda",
+    title: {
+      es: "Las ayudas de Ahorros, en llano",
+      en: "The Savings helps, in plain words",
+    },
+    points: {
+      es: [
+        "Las tarjetas de «De dónde sale» de tus cuentas, tus fondos aparte y lo libre ya dicen las cosas en llano, y sus cuentas se leen como suma con el resultado.",
+        "La línea de cada cuenta ahora dice «Apartado» y su ayuda muestra la resta entera: saldo − apartado = libre.",
+      ],
+      en: [
+        "The “Where it's from” cards for your accounts, your set-apart funds and the free amount now say things in plain words, and their math reads as a sum with the result.",
+        "Each account's line now says “Set aside” and its help shows the whole subtraction: balance − set aside = free.",
+      ],
+    },
+  },
+  {
     version: "1.3.1184",
     date: "2027-01-01",
     level: "menor",

@@ -235,9 +235,13 @@ describe("totales289: los textos de la oleada (§10)", () => {
        su línea; la doctrina sobrevive en la explicación al tocar las
        cifras de la tarjeta (save.panel.pledged.what/.note, vivas abajo en
        su propio pin si lo hay — aquí basta su existencia). */
-    assert.equal(translate("es", "save.acct.namedLab"), "Ya tiene nombre");
-    assert.equal(translate("en", "save.acct.namedLab"), "Already named");
-    assert.match(translate("es", "save.panel.pledged.what"), /límite/);
+    /* ENMIENDA 1.3.1185 (auditoría de ayudas, orden de Oscar,
+       2027-01-01): la etiqueta «Ya tiene nombre» era la metáfora
+       retirada; la línea de la cuenta dice «Apartado», y la explicación
+       de lo libre ya no habla de límites: dice lo que queda sin apartar. */
+    assert.equal(translate("es", "save.acct.namedLab"), "Apartado");
+    assert.equal(translate("en", "save.acct.namedLab"), "Set aside");
+    assert.match(translate("es", "save.panel.pledged.what"), /sin apartar/);
     assert.match(translate("en", "save.panel.pledged.note"), /negative/);
     assert.match(translate("es", "save.part.of"), /\{pocket\}.*\{x\}/);
     assert.match(translate("en", "vault.aside.saldo"), /\{x\}/);

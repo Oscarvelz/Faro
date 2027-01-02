@@ -54,8 +54,11 @@ describe("cuentas328: la tira de estadísticas sustituye a la frase suelta", () 
   });
 
   it("el diccionario: la etiqueta vive en los dos idiomas y la frase murió", () => {
-    assert.equal(translate("es", "save.acct.namedLab"), "Ya tiene nombre");
-    assert.equal(translate("en", "save.acct.namedLab"), "Already named");
+    /* ENMIENDA 1.3.1185 (auditoría de ayudas, orden de Oscar,
+       2027-01-01): la etiqueta «Ya tiene nombre» era la metáfora
+       retirada; la línea de la cuenta dice «Apartado». */
+    assert.equal(translate("es", "save.acct.namedLab"), "Apartado");
+    assert.equal(translate("en", "save.acct.namedLab"), "Set aside");
     assert.ok(!i18nSrc.includes("\"save.acct.named\":"), "save.acct.named retirada de ambos diccionarios");
   });
 
