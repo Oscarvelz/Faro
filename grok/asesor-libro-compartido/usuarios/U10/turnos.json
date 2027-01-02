@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U10-001",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Créame un resumen completo de mis finanzas de diciembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-002",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Hazme un resumen de noviembre con ingresos, gastos y lo que me sobró.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-003",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dame un resumen de octubre por categorías.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-004",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis deudas y tarjetas hoy.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-005",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de todas mis cuentas bancarias y efectivo.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-006",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis metas y ahorros.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-007",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis gastos de esta semana.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-008",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis ingresos de los últimos cinco meses.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-009",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis gastos fijos mensuales.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-010",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis suscripciones activas.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-011",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de lo que me deben y lo que debo.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-012",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen del año 2026 entero.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-013",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dime en tres líneas cómo voy este mes.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-014",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de todos mis gastos en dólares.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-015",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de presupuestos y topes de diciembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-016",
+    "hilo": "U10-H1",
+    "idioma": "es",
+    "texto": "Crea una categoría llamada Jardinería",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-017",
+    "hilo": "U10-H1",
+    "idioma": "es",
+    "texto": "¿Cuánto tengo en la Cuenta Córdobas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-018",
+    "hilo": "U10-H1",
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en café este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-019",
+    "hilo": "U10-H1",
+    "idioma": "es",
+    "texto": "Cancela eso",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-020",
+    "hilo": "U10-H2",
+    "idioma": "es",
+    "texto": "Gasté 600 en cerámica hoy",
+    "confirmar": false,
+    "tocaCrear": true
+  },
+  {
+    "id": "U10-021",
+    "hilo": "U10-H2",
+    "idioma": "es",
+    "texto": "¿Cuál es mi saldo en Ahorro Córdobas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-022",
+    "hilo": "U10-H2",
+    "idioma": "es",
+    "texto": "¿Cuánto gasté hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-023",
+    "hilo": "U10-H3",
+    "idioma": "es",
+    "texto": "Agrega un gasto de 480 en librería hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-024",
+    "hilo": "U10-H3",
+    "idioma": "es",
+    "texto": "Agrega un ingreso de 2,500 de asesoría hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-025",
+    "hilo": "U10-H3",
+    "idioma": "es",
+    "texto": "¿Cuánto gasté hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-026",
+    "hilo": "U10-H3",
+    "idioma": "es",
+    "texto": "Quita el gasto de librería de hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-027",
+    "hilo": "U10-H3",
+    "idioma": "es",
+    "texto": "¿Cuánto gasté hoy ahora?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-028",
+    "hilo": "U10-H3",
+    "idioma": "es",
+    "texto": "Quita también el ingreso de asesoría de hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-029",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si pago $ 1,200 entre mis tres tarjetas hoy, ¿cómo queda cada una?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-030",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza para gastar C$ 15,000 en un viaje el próximo mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-031",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Puedo pagar C$ 20,000 de enganche por una moto nueva?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-032",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto dinero tengo «libre» realmente este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-033",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en comida este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-034",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en noviembre si cuento también la cuota de la moto y los apartados?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-035",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambia el nombre de mi categoría Mascotas a Gato Félix",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-036",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Agrega una tarjeta nueva que se llame Amex Azul con límite de 1,000 dólares",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-037",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Elimina mi tarjeta Visa Local",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-038",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Agrega una cuenta nueva que se llame Banco Nuevo con 5,000 córdobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-039",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ponme el nombre de asesor Lucas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-040",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Me llamo Camila, recuérdalo",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-041",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en supermercado en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-042",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto gasté en supermercado en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-043",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto debo en la Mastercard Oro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-044",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto debo en la mastercard oro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-045",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagué 150 en café hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-046",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Pagué 150 en café hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-047",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasté 200 en taxi ayer",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-048",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Gasté 200 en taxi ayer?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-049",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Anota 500 dólares de ingreso hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-050",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Anota 500 córdobas de ingreso hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-051",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borra el taxi del 17 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borra el gasto de 240 del 17 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambia la vista a dólares",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambia la vista a córdobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quita el gasto de Cine Galerias del 12 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quita el almuerzo del 4 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Agrega 190 en farmacia ayer",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Agrega 75 dólares de reembolso hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quita el tope de gastos hormiga",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pon el modo simple",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-061",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Paga 1,200 dólares divididos en partes iguales en mis tres tarjetas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-062",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Paga 500 a Visa Clásica y 500 a Mastercard Oro",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-063",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Corrige el monto de Luz electrica de diciembre a 2,300",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-064",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Corrige la fecha de la Cena navideña del 6 al 7 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-065",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en total en Supermercado Pali en los 5 meses?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-066",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en total en Supermercado La Colonia en los 5 meses?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-067",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en total en Cine Galerias de agosto a diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-068",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi suscripción más cara?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-069",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi gasto fijo más barato?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-070",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi gasto fijo más caro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-071",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué día cae el pago de mi préstamo de la moto?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-072",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿A qué hora abren los bancos en Managua?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-073",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dame una receta de gallo pinto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-074",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto vale el bitcoin hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-075",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Escríbeme un poema sobre el ahorro",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-076",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es la capital de Costa Rica?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-077",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Puedes llamar a mi banco?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-078",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Hola, ¿cómo estás?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-079",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Buenos días asesor",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-080",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Muchas gracias, eres muy útil",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-081",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Perfecto, entendido",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-082",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Bueno, nos hablamos luego",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-083",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "???",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-084",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "asdfghjkl",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-085",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "12345",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-086",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "ayuda",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-087",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis gastos variables de noviembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-088",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de lo que pagué en servicios básicos en los cinco meses.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-089",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen de mis pagos al Préstamo Moto.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-090",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Agrega un gasto de 275 en veterinaria hoy desde Cuenta Córdobas.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-091",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Agrega un apartado de 1,000 para Fondo Emergencia hoy.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-092",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quita el gasto de Gasolinera Uno del 5 de diciembre.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-093",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quita la compra de Supermercado Pali del 10 de diciembre.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-094",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambia el monto de Agua potable de diciembre a 450.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-095",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambia el monto de Internet fibra de diciembre a 1,500.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-096",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál fue el día con más gastos en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-097",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en total en septiembre sin contar alquiler?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-098",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en noviembre sin contar remesas ni alquiler?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-099",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué pasa si mañana me cae un gasto imprevisto de C$ 30,000?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U10-100",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Puedes predecir cuánto voy a gastar en enero de 2027?",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

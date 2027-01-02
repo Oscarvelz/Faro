@@ -1,0 +1,10 @@
+{
+  "id": "U04",
+  "nombre": "La bilingue (ES/EN y Spanglish)",
+  "descripcion": "Alterna turnos en ingles puro, espanol y Spanglish sobre el mismo libro en NIO/USD.",
+  "pronostico": {
+    "bien": 38,
+    "rango": "30-46",
+    "razon": "El ingles puro tiene banco propio en Faro, pero el Spanglish mezclado suele confundir al clasificador de idioma y a las cabezas."
+  }
+}

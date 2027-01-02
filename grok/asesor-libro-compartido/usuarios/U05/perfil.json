@@ -1,0 +1,10 @@
+{
+  "id": "U05",
+  "nombre": "El de ordenes secas",
+  "descripcion": "Da ordenes directas y telegraficas: asentar, borrar, corregir, mover, programar, topes, ajustes, exportar, pagar tarjetas.",
+  "pronostico": {
+    "bien": 42,
+    "rango": "34-50",
+    "razon": "Las ordenes simples de relato y programa tienen puertas dedicadas, pero borrar/corregir con fecha y repartir pagos entre 3 tarjetas suelen fallar o danar el libro."
+  }
+}

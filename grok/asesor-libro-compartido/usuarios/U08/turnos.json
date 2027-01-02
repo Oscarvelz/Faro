@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U08-001",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en comida en octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-002",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "dime cuanto tengo en todas mis cuentas hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-003",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto debo en las tarjetas de credito",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-004",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en cafe este mes de diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-005",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto pague de luz en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-006",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me queda en la cuenta de cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-007",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto hay en la cuenta de dolares",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-008",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto tengo guardado en ahorro cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-009",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto efectivo ando en la cartera",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-010",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me debe diego solis todavia",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-011",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en total en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-012",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en total en diciembre hasta hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-013",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto ingrese en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-014",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto ingrese en octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-015",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me falta para llegar a la meta del viaje a costa rica",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-016",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto llevo en el fondo de emergencia",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-017",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "que pagos me toca hacer en lo que queda del mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-018",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuando vence la tarjeta visa local",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-019",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto es el pago minimo de la visa clasica",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-020",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto es el pago minimo de la mastercard oro",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-021",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "dime un resumen de como voy este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-022",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "dime un resumen de noviembre por favor",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-023",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en supermercado en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-024",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me queda del presupuesto de alimentos",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-025",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en gasolina en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-026",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en taxis en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-027",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en almuerzos este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-028",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto pague de alquiler este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-029",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto pague de internet este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-030",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto pague de agua y celular en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-031",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto le mande a mi mama marta en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-032",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto pago de cuota de la moto cada mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-033",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me falta por pagar del prestamo de la moto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-034",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en entretenimiento este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-035",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en farmacia este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-036",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto son trescientos dolares en cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-037",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto son mil dolares en cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-038",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "me alcanza para comprar algo de cinco mil cordobas hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-039",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "me alcanza para pagar mil doscientos dolares hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-040",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cual fue mi ultimo gasto registrado",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-041",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cual fue el gasto mas grande de diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-042",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuantas veces compre cafe en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-043",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "en que categoria gaste mas en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-044",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste ayer diecisiete de diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-045",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto pague de spotify y adobe en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-046",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "anota que pague trescientos cincuenta cordobas de taxi hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-047",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "anota que gaste ciento ochenta cordobas en cafe hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-048",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "anota un gasto de mil doscientos cincuenta cordobas con cincuenta centavos en supermercado hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-049",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "hoy cobre cuatrocientos dolares de un proyecto freelance",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-050",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "quiero pagar mil doscientos dolares repartidos en las tres tarjetas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-051",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "paga doscientos dolares a la visa clasica desde la cuenta dolares",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pasa cinco mil cordobas de la cuenta cordobas a ahorro cordobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "aparta dos mil cordobas para el viaje a costa rica hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "diego me pago mil quinientos cordobas hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "borra el taxi de ayer diecisiete de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "borra la farmacia del nueve de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cambia el cafe del dieciseis de diciembre a ciento cincuenta cordobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "programa quince dolares mensuales de icloud el dia veintiocho",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pon un tope de ocho mil cordobas en alimentos",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "exporta mis gastos de noviembre por favor",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-061",
+    "hilo": "U08-H1",
+    "idioma": "es",
+    "texto": "cuanto gaste en almuerzos en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-062",
+    "hilo": "U08-H1",
+    "idioma": "es",
+    "texto": "y en octubre cuanto fue",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-063",
+    "hilo": "U08-H1",
+    "idioma": "es",
+    "texto": "y este mes de diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-064",
+    "hilo": "U08-H1",
+    "idioma": "es",
+    "texto": "anota que hoy pague 310 en almuerzo",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-065",
+    "hilo": "U08-H1",
+    "idioma": "es",
+    "texto": "espera fueron 330",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-066",
+    "hilo": "U08-H1",
+    "idioma": "es",
+    "texto": "si anotalo",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-067",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "anota que pague 350 cordobas de taxi hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-068",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gaste cuatrocientos veinte en farmacia hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-069",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "compre dos mil cien en supermercado la colonia hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-070",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pague setenta dolares en ropa hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-071",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en supermercado en agosto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-072",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en supermercado en septiembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-073",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en cine en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-074",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en cena con amigas en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-075",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en la veterinaria en septiembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-076",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en el regalo de elena",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-077",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cual tarjeta tiene el saldo mas bajo",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-078",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cual tarjeta vence primero despues de hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-079",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto dinero me sobro en octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-080",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto dinero me sobro en septiembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-081",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en promedio en cafe por mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-082",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en promedio en luz por mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-083",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en promedio en gasolina por mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-084",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cambia la vista a dolares por favor",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-085",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "crea una categoria llamada libros",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-086",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto es el tope de gastos hormiga",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-087",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto es el tope de entretenimiento",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-088",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en walmart en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-089",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en la colonia en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-090",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en gastos fijos en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-091",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto he ahorrado este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-092",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me entro de sueldo en diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-093",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me entro de freelance en octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-094",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me entro de freelance en agosto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-095",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "que puedes hacer por mi",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-096",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pon una alarma para las seis de la manana",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-097",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "traduce buen dia al frances",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-098",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "hola buenas tardes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-099",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "muchas gracias por todo",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U08-100",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "adios hasta luego",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

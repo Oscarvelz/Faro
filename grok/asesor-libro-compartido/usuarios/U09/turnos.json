@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U09-001",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza para comprar un celular de C$ 8,000 hoy sin tocar el ahorro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-002",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza para gastar $ 1,500 desde mi Cuenta Dólares?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-003",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza para un curso de $ 2,200 solo con lo que tengo en Cuenta Dólares?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-004",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto puedo gastar al día en alimentos en lo que queda de diciembre para no pasar el tope?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-005",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Voy a pasar el tope de gastos hormiga si sigo al mismo ritmo este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-006",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cómo voy con todos mis presupuestos o topes este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-007",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál tarjeta de crédito me conviene pagar primero para ahorrar más intereses?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-008",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál tarjeta tiene el saldo más pequeño si quisiera usar bola de nieve?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-009",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto pago al mes si solo cubro los mínimos de las tres tarjetas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-010",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué pasa si abono $ 1,200 entre mis tres tarjetas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-011",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos meses de gastos operativos cubre mi Fondo de Emergencia actual?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-012",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Y cuántos meses cubre mi cuenta Ahorro Córdobas de C$ 42,000?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-013",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto tengo que ahorrar por mes para llegar a la meta del Viaje a Costa Rica antes de junio de 2027?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-014",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si sigo apartando C$ 2,000 al mes para el viaje, ¿llego a la meta en junio de 2027?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-015",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto he apartado este mes versus cuánto tengo en la cuenta de ahorro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-016",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué porcentaje de mis ingresos de noviembre logré apartar o ahorrar?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-017",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Estoy cumpliendo mi meta de ahorrar el 20% de mis ingresos en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-018",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Compara mis gastos de noviembre con los de diciembre hasta hoy.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-019",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Compara mis gastos de octubre con los de noviembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-020",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Compara mis ingresos de octubre con los de noviembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-021",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi gasto mensual promedio en los cuatro meses completos (agosto a noviembre)?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-022",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi ingreso mensual promedio de agosto a noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-023",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto al día en promedio en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-024",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto en promedio al mes en luz eléctrica?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-025",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto en promedio al mes en café?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-026",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto en promedio al mes en almuerzos de oficina?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-027",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto en promedio al mes en entretenimiento?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-028",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué porcentaje de mis gastos de diciembre son gastos fijos?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-029",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué porcentaje de mis gastos de diciembre son variables?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-030",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos meses me faltan para terminar de pagar el Préstamo Moto si pago C$ 3,000 al mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-031",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto me suman todas mis deudas (tarjetas más préstamo)?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-032",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué porcentaje de mis ingresos mensuales se va en deudas (cuota moto)?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-033",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Mi patrimonio neto es positivo o negativo hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-034",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuáles son mis tres categorías de gasto más grandes en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-035",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto al mes en suscripciones en córdobas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-036",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué pagos fijos me quedan pendientes antes de que termine diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-037",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza la Cuenta Dólares para cubrir Spotify y Adobe este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-038",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto dinero tendré si Diego Solís me paga lo que me debe?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-039",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánta liquidez tengo solo en córdobas (sin la cuenta de dólares)?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-040",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto de mi dinero está en dólares versus córdobas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-041",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si reduzco mis cafés a la mitad, ¿cuánto ahorro al año?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-042",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si corto los almuerzos de oficina a la mitad, ¿cuánto ahorro al mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-043",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿En cuánto aumentó mi gasto de agosto a noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-044",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál ha sido mi tendencia de gastos de agosto a noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-045",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué proporción de mis ingresos viene del sueldo fijo vs freelance en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-046",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto me costaría liquidar todas mis tarjetas de crédito hoy en dólares?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-047",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza mi liquidez total para liquidar todas las tarjetas de crédito hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-048",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto me queda libre en diciembre después de gastos operativos, cuota y apartados?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-049",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Y si ya sumo la segunda quincena de C$ 14,000 que falta?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-050",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos días faltan para que venza la Mastercard Oro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-051",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos días faltan para que venza la Visa Local?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos días faltan para que venza el préstamo de Diego Solís?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Poner tope de 9,000 a alimentos",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Poner tope de 2,200 a gastos hormiga",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Poner tope de 2,500 a entretenimiento",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Apartar 4,000 para Fondo Emergencia hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Apartar 3,000 para Viaje Costa Rica hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Programar ahorro de 3,500 mensual el 16 para Fondo Emergencia",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Programar pago de 2,000 mensual el 15 para Viaje Costa Rica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Abonar 400 dólares a Visa Clásica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-061",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Abonar 300 dólares a Mastercard Oro",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-062",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Abonar 10,000 córdobas a Visa Local",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-063",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Distribuir 1,200 dólares entre Visa Clásica, Mastercard Oro y Visa Local",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-064",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Mover 10,000 de Cuenta Córdobas a Ahorro Córdobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-065",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Exportar gastos y deudas de noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-066",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Exportar lo apartado de este año",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-067",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Crear categoría Inversiones",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-068",
+    "hilo": "U09-H1",
+    "idioma": "es",
+    "texto": "¿Cuánto llevo gastado en alimentos este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-069",
+    "hilo": "U09-H1",
+    "idioma": "es",
+    "texto": "¿Cuánto me queda de tope?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-070",
+    "hilo": "U09-H1",
+    "idioma": "es",
+    "texto": "Baja el tope de alimentos a 8,500",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-071",
+    "hilo": "U09-H1",
+    "idioma": "es",
+    "texto": "¿Cuánto me queda ahora del tope de alimentos?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-072",
+    "hilo": "U09-H1",
+    "idioma": "es",
+    "texto": "Anota 1,200 en supermercado hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-073",
+    "hilo": "U09-H1",
+    "idioma": "es",
+    "texto": "¿Ya me pasé del tope de alimentos?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-074",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es el día del mes en que más gasto normalmente?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-075",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto al mes en transporte (gasolina + taxis) en promedio?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-076",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en transporte en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-077",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en servicios de casa (luz, agua, internet, celular) en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-078",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto representa la remesa de mi mamá sobre mi sueldo fijo mensual?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-079",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto he gastado en total en comidas fuera (café + almuerzos) en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-080",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en gastos hormiga en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-081",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en gastos hormiga en octubre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-082",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en gastos hormiga en septiembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-083",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en gastos hormiga en agosto?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-084",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál mes tuve más gastos hormiga?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-085",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál mes tuve menos ingresos de agosto a noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-086",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál mes ahorré o me sobró más dinero entre agosto y noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-087",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gano al año si mantengo mi ingreso promedio de agosto a noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-088",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasto al año si mantengo mi gasto promedio de agosto a noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-089",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos meses me tomaría llenar el Fondo de Emergencia aportando C$ 3,500 al mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-090",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué pasa si subo mi aporte al Fondo de Emergencia a C$ 5,000 al mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-091",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi tasa de utilización global de tarjetas de crédito?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-092",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Estoy usando más del 30% de mi crédito en tarjetas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-093",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto necesito pagar para bajar mi uso de tarjetas por debajo del 30%?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-094",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me conviene pagar primero la Visa Clásica o la Visa Local?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-095",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto interés mensual aproximado me genera la Visa Local al 36% anual?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-096",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto interés mensual aproximado me genera la Visa Clásica al 28% anual?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-097",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto interés mensual aproximado me genera la Mastercard Oro al 33% anual?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-098",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dame un diagnóstico rápido de mi salud financiera este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-099",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué gasto variable debería recortar primero según mi libro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U09-100",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Muchas gracias, excelente análisis",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

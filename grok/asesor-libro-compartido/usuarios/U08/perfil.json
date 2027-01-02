@@ -1,0 +1,10 @@
+{
+  "id": "U08",
+  "nombre": "El que dicta por voz",
+  "descripcion": "Sin signos de puntuacion ni interrogacion, frases corridas como dictado de voz, numeros escritos en palabras.",
+  "pronostico": {
+    "bien": 27,
+    "rango": "20-35",
+    "razon": "Los numeros en palabras ('trescientos cincuenta', 'mil doscientos') y la falta total de signos suelen romper parsers de cifras y ordenes."
+  }
+}

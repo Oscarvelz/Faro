@@ -1,0 +1,10 @@
+{
+  "id": "U01",
+  "nombre": "El apurado en telefono",
+  "descripcion": "Escribe rapido desde el celular: dedazos, sin signos de pregunta, frases cortas de 1 a 3 palabras, abreviaturas.",
+  "pronostico": {
+    "bien": 32,
+    "rango": "25-40",
+    "razon": "Dedazos y frases muy cortas sin verbo ni signos suelen disparar mudo o familia equivocada, aunque oido-4 puede rescatar algunas."
+  }
+}

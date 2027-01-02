@@ -1,0 +1,10 @@
+{
+  "id": "U10",
+  "nombre": "El de resumenes, quitar/agregar y bordes",
+  "descripcion": "Pide resumenes de todo tipo, agrega/quita/corrige, interrumpe dialogos pendientes (sonda M6-095), prueba huecos de ley, cordialidad y pares de contraste.",
+  "pronostico": {
+    "bien": 30,
+    "rango": "22-38",
+    "razon": "Resúmenes complejos, huecos de ley y dialogos interrumpidos son zonas fragiles donde en la ronda 2 aparecieron danos silenciosos."
+  }
+}

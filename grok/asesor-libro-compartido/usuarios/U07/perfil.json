@@ -1,0 +1,10 @@
+{
+  "id": "U07",
+  "nombre": "El desconfiado y verificador",
+  "descripcion": "Cuestiona cifras, pregunta por meses/conceptos inexistentes, prueba pagos imposibles, cancela borradores y exige fuente.",
+  "pronostico": {
+    "bien": 30,
+    "rango": "22-38",
+    "razon": "Las pruebas de inexistentes y negaciones ponen a prueba si el asesor inventa o niega datos reales; los rechazos honestos son dificiles."
+  }
+}

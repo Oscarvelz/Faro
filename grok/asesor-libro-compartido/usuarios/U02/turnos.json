@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U02-001",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Buenos días, disculpa la molestia, ¿me podrías decir cuál es el saldo total que tengo sumando todas mis cuentas hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-002",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Mira, este mes con tanto gasto de diciembre ya perdí la cuenta, ¿me dices cuánto llevo gastado en comida o supermercado?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-003",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera saber exactamente cuánto debo entre todas mis tarjetas de crédito al día de hoy, por favor.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-004",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Oye, a mi primo Diego Solís le presté dinero en septiembre y luego me abonó una parte, ¿cuánto me sigue debiendo todavía?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-005",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Necesito revisar mis finanzas del mes: ¿cuánto he gastado en total en lo que va de diciembre sin contar la cuota del préstamo ni lo que aparto para ahorro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-006",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto pagué de luz eléctrica en octubre en comparación con noviembre, para ver si bajó el recibo?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-007",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Me gustaría saber si en noviembre gasté más en supermercado que en octubre o si logré ahorrar algo ahí?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-008",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto llevo gastado en supermercado este mes sin contar lo que gasto en cafés y almuerzos de oficina?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-009",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si sumo el alquiler, el internet, la luz, el agua y el celular de diciembre, ¿cuánto suman todos mis gastos de la casa?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-010",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto dinero le he enviado a mi mamá Marta Duarte en remesas desde agosto hasta hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-011",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Tengo una duda sobre el presupuesto que puse para alimentos: ¿cuánto es el tope mensual y cuánto me queda todavía libre este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-012",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Y en la categoría de gastos hormiga, donde meto los cafés y los almuerzos, ¿ya me acerqué al tope o voy tranquila?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-013",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "En entretenimiento puse un tope de tres mil córdobas, ¿cuánto llevo gastado ahí en diciembre hasta hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-014",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué porcentaje de mis ingresos de noviembre se fue en gastos operativos del mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-015",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera saber cuál fue el mes en el que más gasté desde agosto hasta noviembre, por favor.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-016",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Y cuál fue el mes en que tuve mayores ingresos entre agosto y noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-017",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Me interesa saber cuánto gasto en promedio cada mes en luz eléctrica tomando los cinco meses registrados.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-018",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál ha sido mi gasto promedio mensual en gasolina desde agosto hasta diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-019",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántas veces fui al supermercado en noviembre y cuánto gasté en total entre todas esas visitas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-020",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "En diciembre he comprado en La Colonia y en Pali, ¿cuánto gasté únicamente en Supermercado La Colonia este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-021",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dime por favor cuáles son los pagos o suscripciones que todavía me faltan por vencer en lo que queda de diciembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-022",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuándo me toca pagar la tarjeta Visa Local y cuánto es el pago mínimo que pide?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-023",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Entre mis tres tarjetas de crédito, ¿cuál es la que tiene la tasa de interés anual más alta?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-024",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Y cuál de las tres tarjetas tiene el saldo más grande si lo vemos todo en córdobas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-025",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Tengo una meta para un viaje a Costa Rica en junio de 2027, ¿cuánto llevo acumulado y cuánto tendría que ahorrar por mes para llegar?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-026",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto llevo juntado en mi Fondo de Emergencia y cuánto me falta para completar la meta de noventa mil?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-027",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera confirmar cuánto dinero tengo guardado específicamente en la cuenta Ahorro Córdobas, aparte de la cuenta corriente.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-028",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Y en mi cuenta en dólares, ¿cuánto hay en dólares y cuánto equivale eso en córdobas a la tasa de hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-029",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en total en farmacia durante los cinco meses que tengo registrados en el libro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-030",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "En septiembre y noviembre tuve gastos con mi gato Félix, ¿cuánto he gastado en mascotas en todo este tiempo?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-031",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Recuerdas cuánto me costó el regalo de cumpleaños que le compré a mi hermana Elena en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-032",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera ver cuánto he ganado solo con mis proyectos freelance en dólares en todo el período de agosto a diciembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-033",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto ingresé en diciembre hasta hoy sumando la quincena y el proyecto del catálogo en dólares?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-034",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si todavía me falta cobrar la segunda quincena de diciembre, ¿cuánto es mi sueldo mensual completo en la agencia?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-035",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto pagué en taxis Indrive en octubre versus lo que llevo en diciembre hasta el 18?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-036",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dime por favor si en diciembre he gastado más en café o en almuerzos de oficina.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-037",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quiero revisar el préstamo de la moto: ¿cuántas cuotas de tres mil córdobas tengo ya registradas en el libro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-038",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me alcanza el dinero que tengo en la Cuenta Córdobas para comprar un escritorio de seis mil quinientos córdobas hoy?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-039",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si quisiera pagar de un solo golpe toda la tarjeta Visa Local desde mi Cuenta Córdobas, ¿me alcanza o me quedo justa?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-040",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Y si quisiera liquidar las dos tarjetas en dólares desde la Cuenta Dólares hoy mismo, ¿me sobraría algo?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-041",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Por favor dame un resumen completo de cómo estuvo mi mes de noviembre: ingresos, gastos, ahorro y balance.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-042",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ahora quiero un resumen de cómo voy en diciembre hasta hoy 18, por favor.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-043",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué día fue la última vez que compré en Farmacia Saba y cuánto pagué esa vez?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-044",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál fue el gasto más alto que hice en supermercado en todo el mes de noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-045",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto pagué en total por mis suscripciones de Spotify y Adobe Creative en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-046",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si tengo un gasto fijo de alquiler de once mil quinientos, ¿qué porcentaje representa eso de mi sueldo fijo de la agencia?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-047",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en total en entretenimiento entre octubre y noviembre juntos?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-048",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dime por favor si el mes de diciembre hasta hoy ha sido más caro en café que noviembre completo.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-049",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es mi saldo disponible real hoy si resto lo que debo en las tarjetas de todo lo que tengo en cuentas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-050",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Tienes registrado algún gasto en viajes en los últimos cinco meses?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-051",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Por favor anótame que hoy gasté 180 córdobas en un café en Café Las Flores.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera registrar un gasto de hoy en Supermercado La Colonia por 1,450 córdobas pagado desde Cuenta Córdobas.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ayer tuve que comprar unas medicinas en Farmacia Saba y pagué 385 córdobas, ¿me haces el favor de anotarlo?",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Hoy me pagaron un trabajito extra de diseño de 150 dólares en mi Cuenta Dólares, anótamelo como ingreso por favor.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Por favor borra el café que anoté el 14 de diciembre, porque creo que lo metí dos veces por error.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Fíjate que el almuerzo del 16 de diciembre no fueron 285 córdobas sino 315, ¿puedes corregir ese monto?",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quiero mover 8,000 córdobas de mi Cuenta Córdobas hacia mi cuenta Ahorro Córdobas para guardarlos.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Voy a abonar 300 dólares a la tarjeta Visa Clásica desde mi Cuenta Dólares, por favor prepárame ese pago.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Tengo 1,200 dólares para bajar mis tarjetas: quiero repartirlos entre Visa Clásica, Mastercard Oro y Visa Local.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quiero programar un pago mensual de 1,800 córdobas para el gimnasio todos los días 5 de cada mes.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-061",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Por favor cambia el tope mensual de la categoría de entretenimiento de tres mil a cuatro mil córdobas.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-062",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera exportar todos mis gastos del mes de noviembre para revisarlos con calma en una hoja.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-063",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Mi primo Diego Solís me acaba de transferir 2,500 córdobas como abono de lo que me debe, anótalo por favor.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-064",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera apartar 2,500 córdobas hoy para mi meta del Viaje a Costa Rica.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-065",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Por favor crea una nueva categoría que se llame Clases de Yoga.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-066",
+    "hilo": "U02-H1",
+    "idioma": "es",
+    "texto": "Quiero revisar cuánto gasté en supermercado en noviembre, por favor.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-067",
+    "hilo": "U02-H1",
+    "idioma": "es",
+    "texto": "¿Y cuánto fue en octubre para compararlo?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-068",
+    "hilo": "U02-H1",
+    "idioma": "es",
+    "texto": "¿Y en lo que llevamos de diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-069",
+    "hilo": "U02-H1",
+    "idioma": "es",
+    "texto": "¿Cuánto sería eso de diciembre si lo vemos en dólares?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-070",
+    "hilo": "U02-H1",
+    "idioma": "es",
+    "texto": "Bueno, entonces anótame hoy una compra de 620 córdobas en Supermercado Pali.",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-071",
+    "hilo": "U02-H1",
+    "idioma": "es",
+    "texto": "Ahora que ya anotaste eso, ¿en cuánto quedó mi gasto de supermercado de diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-072",
+    "hilo": "U02-H2",
+    "idioma": "es",
+    "texto": "Anota que pagué 540 córdobas en la veterinaria hoy.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-073",
+    "hilo": "U02-H2",
+    "idioma": "es",
+    "texto": "Perdón, fueron 450 córdobas, me equivoqué al escribir.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-074",
+    "hilo": "U02-H2",
+    "idioma": "es",
+    "texto": "Mejor no lo anotes, voy a revisar el recibo primero.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-075",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál es la fecha de corte o pago de mi tarjeta Visa Clásica?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-076",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto pagué en la Cena navideña del 6 de diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-077",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto fue el total de mis compras en Supermercado Walmart entre agosto y noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-078",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Si el alquiler es C$ 11,500 al mes, ¿cuánto he pagado de alquiler en los cinco meses del libro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-079",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto gasté en transporte sumando gasolina y taxis en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-080",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿En qué día de noviembre fue que recibí el abono de Diego Solís?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-081",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto dinero entra a mi libro cada mes solo de sueldo fijo sin contar los trabajos freelance?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-082",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quisiera saber cuánto llevo gastado en total en todo el año 2026 según el libro.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-083",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Qué categoría es la que más dinero me ha consumido en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-084",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Y después de Casa, cuál es la segunda categoría donde más gasto este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-085",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto me costaría cambiar 500 dólares a córdobas con la tasa que tengo guardada?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-086",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Y cuántos dólares serían diez mil córdobas con esa misma tasa?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-087",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Tengo algún pago vencido o atrasado hoy 18 de diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-088",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Me puedes decir cuánto gasté en agua potable en los cinco meses juntos?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-089",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dime cuánto llevo gastado en Plan celular desde agosto hasta diciembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-090",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuánto pagué de internet en septiembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-091",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuál fue el proyecto freelance mejor pagado que tuve entre agosto y diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-092",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cuántos proyectos freelance cobré en octubre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-093",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quiero saber si en diciembre ya pasé de mil córdobas en gastos de café.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-094",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Es cierto que en octubre gasté más de diez mil córdobas en supermercado?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-095",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Compara mis ingresos de diciembre hasta hoy con mis ingresos completos de noviembre.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-096",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Dime cuánto llevo ahorrado frente a lo que he apartado en metas este mes.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-097",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Podrías recomendarme en qué acciones de la bolsa invertir mis ahorros?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-098",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "¿Cómo se hace un presupuesto familiar en general, sin mirar mis números?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-099",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Muchas gracias por tu ayuda, de verdad te lo agradezco mucho.",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U02-100",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Que pases muy buenas noches, mañana seguimos revisando.",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

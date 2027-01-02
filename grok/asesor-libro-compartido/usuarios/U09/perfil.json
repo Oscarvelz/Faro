@@ -1,0 +1,10 @@
+{
+  "id": "U09",
+  "nombre": "La planificadora",
+  "descripcion": "Enfocada en factibilidad, metas, apartados vs ahorro, topes, intereses de tarjetas, promedios, proyecciones y comparaciones.",
+  "pronostico": {
+    "bien": 34,
+    "rango": "26-42",
+    "razon": "Preguntas analiticas de metas, topes e intereses funcionan bien cuando calzan con familias de Faro, pero proyecciones compuestas y ahorro vs apartado suelen fallar."
+  }
+}

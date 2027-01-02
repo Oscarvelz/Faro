@@ -1,0 +1,10 @@
+{
+  "id": "U03",
+  "nombre": "El joven con jerga",
+  "descripcion": "Jerga nica/latina ('bro', 'tuani', 'pesos', 'la bolsa', 'quemado', 'clavo'), un solo signo ? al final, tono relajado.",
+  "pronostico": {
+    "bien": 28,
+    "rango": "22-36",
+    "razon": "La jerga ('quemado', 'la bolsa', 'clavo', 'pesos') rompe palabras clave de las reglas; solo las frases con nucleo estandar pasan."
+  }
+}

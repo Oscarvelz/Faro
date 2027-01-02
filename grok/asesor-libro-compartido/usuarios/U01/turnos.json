@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U01-001",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "saldo cuentas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-002",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto en cafe",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-003",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gsto comda mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-004",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "q me qda en la cuetna cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-005",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "saldp trjetas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-006",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "luz nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-007",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "tope alimetnos",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-008",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste ayer",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-009",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "ingresos dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-010",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me debe diego",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-011",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-012",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gastado en super oct",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-013",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "q pago viene",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-014",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "minimo visa clasica",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-015",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuando vence la mastercard",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-016",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "tasa dolar",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-017",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "100 dolares en cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-018",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto llevo en gasolina dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-019",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "farmcia nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-020",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "remesa mama",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-021",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto ahorre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-022",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "meta viaje",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-023",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "fondo emergncia",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-024",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "efectivo cartera",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-025",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuenta dolars",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-026",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "alquiler mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-027",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "internet",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-028",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "agua",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-029",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "plan cel",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-030",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuota moto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-031",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto debo moto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-032",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "taxis dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-033",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "almuerzos mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-034",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cine este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-035",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "entretenimineto dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-036",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "tope hormiga",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-037",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-038",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "ultimo gasto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-039",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "ultimo ingreso",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-040",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "mayor gasto dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-041",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuantos cafes este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-042",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto en pali dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-043",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto en la colonia dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-044",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gastos fijos mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-045",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-046",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "suscripciones",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-047",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "spotify cuanto es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-048",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "adobe cuanto pago",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-049",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "promedio cafe",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-050",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en el gato",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-051",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "regalo elena",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "freelance dic",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "sueldo nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me sobro en nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "me alcanza pa gastar 5000",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "puedo gastar 1200 dolares",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste esta semana",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "resumen",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "hola",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "grax",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-061",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gaste 180 cafe hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-062",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "anotme 250 taxy hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-063",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pague 320 almurzo ayer",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-064",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cobre 200 dolares proyecto hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-065",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "borra el cfe del 14",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-066",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "elimina el taxi del 17",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-067",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cambia el cafe del 16 a 160",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-068",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "paga 200 usd visa clasica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-069",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "paga 1200 dolares entre las 3 tarjetas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-070",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pasa 5000 de cordobas a ahorro",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-071",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pon tope 8000 alimentos",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-072",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "progrma netflix 12 usd mensual dia 28",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-073",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cambia vista a dolares",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-074",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "expotar nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-075",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gaste 450 farmcia hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-076",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "aparta 1000 pal viaje",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-077",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "diego me pago 1500 hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-078",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "pague cuota moto 3000",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-079",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gaste 85 en panaderia",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-080",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "borra la farmacia del 9",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-081",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "cuanto gaste en cafe este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-082",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "y en nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-083",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "y en dolares",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-084",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "anota 140 cafe hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-085",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "no fueron 160",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-086",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "si",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-087",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "ya quedo anotado",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-088",
+    "hilo": "U01-H1",
+    "idioma": "es",
+    "texto": "cuanto llevo en cafe ahora",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-089",
+    "hilo": "U01-H2",
+    "idioma": "es",
+    "texto": "gaste 900 ropa hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-090",
+    "hilo": "U01-H2",
+    "idioma": "es",
+    "texto": "olvidalo",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-091",
+    "hilo": "U01-H2",
+    "idioma": "es",
+    "texto": "ya quedo anotado",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-092",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en gasolina nov",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-093",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto gaste en enero",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-094",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto debo en total",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-095",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cuanto me falta pa la meta del viaje",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-096",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "gaste 1200 en cena",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-097",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "q hora es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-098",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "cliam managua",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-099",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "q puedes hacer",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U01-100",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "chao",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

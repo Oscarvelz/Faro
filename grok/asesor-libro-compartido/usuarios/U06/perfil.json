@@ -1,0 +1,10 @@
+{
+  "id": "U06",
+  "nombre": "La conversadora en hilo",
+  "descripcion": "Conduce hilos largos de 4 a 6 turnos seguidos con anaforas ('eso', 'el otro', 'y en octubre'), correcciones en vivo y verificaciones.",
+  "pronostico": {
+    "bien": 35,
+    "rango": "28-44",
+    "razon": "La 1.3.1188 agrego correccion de tarjeta, afirmacion escrita y puertas de acuse, pero los hilos con cambios de tema y anaforas largas suelen perder el contexto."
+  }
+}

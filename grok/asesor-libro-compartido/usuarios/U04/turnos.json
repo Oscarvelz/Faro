@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U04-001",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on coffee this month?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-002",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on groceries in November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-003",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is my total balance across all accounts?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-004",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much do I have in my USD account?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-005",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much do I owe on my credit cards?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-006",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is the minimum payment on Visa Clasica?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-007",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "When is Mastercard Oro due?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-008",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Which card has the highest APR?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-009",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much does Diego Solis still owe me?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-010",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I earn this month?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-011",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend in total in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-012",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend in October?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-013",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is my grocery budget and how much is left?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-014",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What bills are coming up this month?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-015",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much do I pay for Spotify and Adobe?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-016",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much is 100 dollars in cordobas?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-017",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Can I afford a $400 laptop today?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-018",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Can I afford to spend $1,200 right now?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-019",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much have I saved for my Costa Rica trip?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-020",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much is in my Emergency Fund?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-021",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What was my electricity bill in November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-022",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on gas in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-023",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on pharmacy in October?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-024",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I send to Marta Duarte in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-025",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What was my biggest expense in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-026",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What was my last expense?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-027",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Give me a summary of December so far",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-028",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Compare my spending in October vs November",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-029",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend yesterday?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-030",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend today?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-031",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Spent $35 on groceries today",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-032",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Paid $15 for coffee yesterday",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-033",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Earned $400 from freelance client today",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-034",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Pay $200 to Visa Clasica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-035",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Pay $1,200 across my three credit cards",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-036",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Delete the coffee from Dec 14",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-037",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Delete the taxi from Dec 17",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-038",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Change the Dec 16 coffee to 150",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-039",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Schedule Netflix $15 monthly on the 28th",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-040",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Set food budget to 9000",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-041",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Switch display currency to USD",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-042",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Export November expenses",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-043",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Transfer $200 from Cuenta Dolares to Ahorro Cordobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-044",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Set aside 1500 for Viaje Costa Rica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-045",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Diego paid me back 1000 today",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-046",
+    "hilo": "U04-H1",
+    "idioma": "en",
+    "texto": "How much did I spend on coffee in October?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-047",
+    "hilo": "U04-H1",
+    "idioma": "en",
+    "texto": "What about November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-048",
+    "hilo": "U04-H1",
+    "idioma": "en",
+    "texto": "And in dollars?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-049",
+    "hilo": "U04-H1",
+    "idioma": "en",
+    "texto": "Log $5 for coffee today",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-050",
+    "hilo": "U04-H1",
+    "idioma": "en",
+    "texto": "yes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-051",
+    "hilo": "U04-H1",
+    "idioma": "en",
+    "texto": "did it post?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto llevo spent en groceries este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuál es mi balance en la cuenta de dollars?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "How much me queda de budget en alimentos?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Qué subscriptions me faltan por pagar este month?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Anota que pagué $25 de lunch en el mall hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pague 18 dollars en Uber hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto es el APR de la Mastercard Oro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Check mi saldo en Cuenta Córdobas porfa",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto gasté en coffee shops en noviembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-061",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Me alcanza para comprar unos AirPods de $250?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-062",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto tengo en cash en la cartera?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-063",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto llevo de income en dólares en diciembre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-064",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuál es el due date de la Visa Local?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-065",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto me falta para mi savings goal del viaje?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-066",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Hazme un recap de noviembre please",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-067",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto pagué de rent este mes?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-068",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cuánto gasté en entertainment en octubre?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-069",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borra el coffee de ayer porfa",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-070",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Paga $100 a la Visa Clasica from Cuenta Dolares",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-071",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on rent in November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-072",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much is my monthly loan payment?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-073",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much do I still owe on Prestamo Moto?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-074",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is my savings account balance?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-075",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on taxis in November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-076",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on lunch in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-077",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How many times did I buy coffee in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-078",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is my average monthly electricity bill?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-079",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on pets this year?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-080",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is the exchange rate?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-081",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Convert 10000 cordobas to dollars",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-082",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on entertainment in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-083",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What was my total income in November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-084",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend in January 2026?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-085",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Did I spend more in November or December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-086",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much of my entertainment budget is left?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-087",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is my credit limit on Mastercard Oro?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-088",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend at La Colonia in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-089",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on internet in October?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-090",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on water in December?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-091",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "How much did I spend on my phone plan in November?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-092",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Who owes me money?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-093",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What can you do?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-094",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Do I have any overdue bills?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-095",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is my net worth right now?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-096",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "What is the weather in Managua?",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-097",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Tell me a recipe for pancakes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-098",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Hi there!",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-099",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Thanks a lot!",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U04-100",
+    "hilo": null,
+    "idioma": "en",
+    "texto": "Good night!",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

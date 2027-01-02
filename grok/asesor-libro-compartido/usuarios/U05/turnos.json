@@ -1,0 +1,802 @@
+[
+  {
+    "id": "U05-001",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 450 farmacia hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-002",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 1250 supermercado La Colonia hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-003",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 350 almuerzo hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-004",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 95 cafe ayer",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-005",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 180 taxi anteayer",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-006",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 45 dolares amazon hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-007",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 1200 gasolina desde Cuenta Cordobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-008",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 320 cena desde Efectivo Cartera",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-009",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ingreso 5000 bono hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-010",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ingreso 350 dolares diseno web en Cuenta Dolares",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-011",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Transferir 10000 de Cuenta Cordobas a Ahorro Cordobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-012",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Mover 1500 de Cuenta Cordobas a Efectivo Cartera",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-013",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Apartar 3000 para Fondo Emergencia",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-014",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Apartar 2500 para Viaje Costa Rica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-015",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar 300 dolares a Visa Clasica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-016",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar 200 dolares a Mastercard Oro desde Cuenta Dolares",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-017",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar 5000 cordobas a Visa Local desde Cuenta Cordobas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-018",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar 1200 dolares entre las tres tarjetas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-019",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar 1200 dolares: 600 a Visa Clasica, 400 a Mastercard Oro y 200 a Visa Local",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-020",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar el minimo de Visa Clasica",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-021",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar el minimo de las tres tarjetas",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-022",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar cuota de Prestamo Moto 3000",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-023",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Registrar abono de Diego Solis 2000 hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-024",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borrar gasto de taxi del 17 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-025",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borrar gasto de 460 del 9 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-026",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borrar gasto de 120 del 14 de diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-027",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Eliminar la cena navidena del 6 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-028",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borrar el cine del 12 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-029",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borrar el gasto de 7777 del 10 de diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-030",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambiar monto del cafe del 16 de diciembre a 150",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-031",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambiar monto del almuerzo del 11 de diciembre a 340",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-032",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambiar fecha de Farmacia Saba del 9 al 10 de diciembre",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-033",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Programar Netflix 12 dolares mensual el 28",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-034",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Programar gimnasio 1500 cordobas mensual el 1",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-035",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Programar limpieza 800 cordobas quincenal",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-036",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Programar ahorro 2000 cordobas mensual el 15",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-037",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Poner tope de 8500 a alimentos",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-038",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Poner tope de 2000 a gastos hormiga",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-039",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Poner tope de 3500 a entretenimiento",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-040",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Quitar tope de entretenimiento",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-041",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambiar moneda de vista a USD",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-042",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambiar idioma a ingles",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-043",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cambiar tema a oscuro",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-044",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Exportar gastos de noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-045",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Exportar ingresos de octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-046",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Exportar deudas de este mes",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-047",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Exportar todo en CSV",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-048",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "No exportes nada",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-049",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Crear categoria Educacion",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-050",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Crear subcategoria Libros",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-051",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Recordatorio pagar Visa Local el 26",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-052",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Deshacer ultimo cambio",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-053",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Restaurar ultimo gasto borrado",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-054",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Buscar gastos de Farmacia Saba",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-055",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Buscar gastos de Supermercado Pali en noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-056",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 200 cafe y 300 taxi hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-057",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 500 supermercado, 150 cafe y 240 almuerzo hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-058",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pague 4500 remesa a Marta Duarte hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-059",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 125.50 cafe hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-060",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 2,400 mantenimiento moto hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-061",
+    "hilo": "U05-H1",
+    "idioma": "es",
+    "texto": "Gasto 310 panaderia hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-062",
+    "hilo": "U05-H1",
+    "idioma": "es",
+    "texto": "Ya quedo anotado",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-063",
+    "hilo": "U05-H1",
+    "idioma": "es",
+    "texto": "Cuanto gaste hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-064",
+    "hilo": "U05-H1",
+    "idioma": "es",
+    "texto": "Borrar el gasto de panaderia de hoy",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-065",
+    "hilo": "U05-H1",
+    "idioma": "es",
+    "texto": "Cuanto gaste hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-066",
+    "hilo": "U05-H2",
+    "idioma": "es",
+    "texto": "Exportar gastos de noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-067",
+    "hilo": "U05-H2",
+    "idioma": "es",
+    "texto": "Mejor de octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-068",
+    "hilo": "U05-H2",
+    "idioma": "es",
+    "texto": "Sin nombres",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-069",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Total cuentas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-070",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Total tarjetas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-071",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Cuenta Cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-072",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Ahorro Cordobas",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-073",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Cuenta Dolares",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-074",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Efectivo Cartera",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-075",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Visa Clasica",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-076",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Mastercard Oro",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-077",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Saldo Visa Local",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-078",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-079",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-080",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto octubre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-081",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ingresos diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-082",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Ingresos noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-083",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Tope alimentos",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-084",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Tope entretenimiento",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-085",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Deuda Prestamo Moto",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-086",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Cobro Diego Solis",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-087",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Meta Viaje Costa Rica",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-088",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Meta Fondo Emergencia",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-089",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Proximos vencimientos",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-090",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Tipo de cambio",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-091",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Enviar correo al banco",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-092",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Conectar mi cuenta bancaria automaticamente",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-093",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Borrar todo el libro",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-094",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Pagar 50000 dolares a Visa Clasica",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-095",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto -200 cafe hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-096",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Gasto 0 cafe hoy",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-097",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen diciembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-098",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen noviembre",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-099",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Resumen anual",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "U05-100",
+    "hilo": null,
+    "idioma": "es",
+    "texto": "Listo, gracias",
+    "confirmar": false,
+    "tocaCrear": false
+  }
+]

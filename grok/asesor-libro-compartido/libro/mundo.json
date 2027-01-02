@@ -1,0 +1,64 @@
+{
+  "id": "LC-1",
+  "persona": "Camila Duarte (inventada)",
+  "ocupacion": "Disenadora grafica independiente en Managua con proyectos freelance en USD",
+  "hoy": "2026-12-18",
+  "display": "NIO",
+  "rate": 36.6243,
+  "cuentas": [
+    {
+      "id": "cta-corriente",
+      "nombre": "Cuenta Cordobas",
+      "moneda": "NIO",
+      "saldoMinor": 2845000
+    },
+    {
+      "id": "cta-ahorro",
+      "nombre": "Ahorro Cordobas",
+      "moneda": "NIO",
+      "saldoMinor": 4200000
+    },
+    {
+      "id": "cta-dolares",
+      "nombre": "Cuenta Dolares",
+      "moneda": "USD",
+      "saldoMinor": 185000
+    },
+    {
+      "id": "cta-efectivo",
+      "nombre": "Efectivo Cartera",
+      "moneda": "NIO",
+      "saldoMinor": 360000
+    }
+  ],
+  "tarjetas": [
+    {
+      "id": "card-bac",
+      "nombre": "Visa Clasica",
+      "moneda": "USD",
+      "saldoMinor": 84000,
+      "minimoMinor": 4500,
+      "aprBps": 2800,
+      "dueDay": 10
+    },
+    {
+      "id": "card-lafise",
+      "nombre": "Mastercard Oro",
+      "moneda": "USD",
+      "saldoMinor": 52000,
+      "minimoMinor": 3000,
+      "aprBps": 3300,
+      "dueDay": 22
+    },
+    {
+      "id": "card-banpro",
+      "nombre": "Visa Local",
+      "moneda": "NIO",
+      "saldoMinor": 1465000,
+      "minimoMinor": 90000,
+      "aprBps": 3600,
+      "dueDay": 26
+    }
+  ],
+  "movimientos": 182
+}

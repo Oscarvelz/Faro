@@ -1,0 +1,10 @@
+{
+  "id": "U02",
+  "nombre": "La senora detallada",
+  "descripcion": "Escribe largo, con contexto narrativo, cortesias, preguntas compuestas con signos ¿? y a veces un solo signo ?.",
+  "pronostico": {
+    "bien": 26,
+    "rango": "20-34",
+    "razon": "Frases largas con rodeos y exclusiones ('sin contar...') confunden a reglas de frase corta; suele caer en otra_pregunta o falso."
+  }
+}
