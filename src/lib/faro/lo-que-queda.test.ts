@@ -63,6 +63,15 @@ test("el mes cerrado lleva la misma cuenta, se pregunte como se pregunte", () =>
   const l = libro([SUELDO], [SUELDO, RENTA, APARTA].map((x) => ({ ...x, monthKey: "2026-11", bookedOn: "2026-11-05" })));
   for (const q of ["¿cuánto me quedó el mes pasado?", "¿cuánto me sobró en noviembre?", "cuánto me quedaba en noviembre"]) assert.match(di(l, q), /te sobraron \$600/, q);
 });
+test("«¿de dónde sale?» no cita a Central cuando Central marca otra cifra", () => {
+  const fuente = (ls: Line[]) => {
+    const l = libro(ls);
+    const r = answerBankQuestion(l, KEY, "es", makeNamer(l.structure, "es"), "¿cuánto me queda este mes?", { ledger: l, lang: "es", today: HOY, display: "USD", makeId: () => "q", now: `${HOY}T12:00:00.000Z` }, HOY);
+    return r.kind === "answer" ? r.source : [];
+  };
+  assert.deepEqual(fuente([SUELDO, RENTA, APARTA]), ["libros.lineas"]);
+  assert.deepEqual(fuente([SUELDO, RENTA]), ["central.queda", "libros.lineas"]);
+});
 test("en negativo dice lo que falta; el mes vacío no es un cero", () => {
   assert.match(di(libro([RENTA]), "¿cuánto me queda este mes?"), /te faltan \$400/);
   assert.match(di(libro([]), "¿cuánto me queda este mes?"), /no tiene nada anotado/);

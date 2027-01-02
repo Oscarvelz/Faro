@@ -37685,7 +37685,9 @@ function frasePropio(c: Ctx, q: LoQueQueda): string {
 }
 function respuestaLoQueQueda(c: Ctx): BankResult {
   const q = loQueQueda(c, c.key);
-  const source = ["central.queda", "libros.lineas"];
+  /* «¿De dónde sale?» afirma que la pantalla de su fuente reporta
+   * la misma cifra: Central solo se cita cuando marca la misma. */
+  const source = q.central === q.queda ? ["central.queda", "libros.lineas"] : ["libros.lineas"];
   const actions = reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central");
   if (!q.entran.length && !q.salen.length && !q.apartado && !q.sacado && !q.sumaFaltan && !q.presupuestos && !q.sumaCuotas) {
     return {
