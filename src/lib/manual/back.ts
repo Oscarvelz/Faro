@@ -81,6 +81,8 @@ function install() {
     (e) => {
       const left = cur;
       const now = (e.state as St) ?? null;
+      // Con el candado puesto, Atrás no mueve lo que hay debajo: la entrada vuelve a su sitio.
+      if (document.documentElement.dataset.locked) { e.stopImmediatePropagation(); push(left, ""); return; }
       cur = now;
       if ((w.__faroLayerSkip ?? 0) > 0) { w.__faroLayerSkip = (w.__faroLayerSkip ?? 1) - 1; e.stopImmediatePropagation(); return; }
       // Stepping off an entry whose layer already closed in the app: that press was meant for what is open now.
@@ -133,6 +135,9 @@ function install() {
 }
 
 if (typeof window !== "undefined") install();
+
+/** ¿Hay alguna capa abierta (hoja, ventana, lupa…)? */
+export const layersOpen = (): boolean => stack.length > 0;
 
 /** Register an open layer. `close` must close it (it is called at most once per open). */
 export function useLayer(open: boolean, close: () => void) {

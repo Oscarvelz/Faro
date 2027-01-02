@@ -1,5 +1,6 @@
 import { installSampleMode } from "@/lib/faro/samplemode";
-import { StrictMode, useCallback, useEffect, useRef, useState } from "react";
+import { StrictMode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "@/styles.css";
 import { FaroProvider } from "@/components/faro/provider";
@@ -14,6 +15,9 @@ import { Login } from "@/spa/login";
 import { lockCredential, unlock } from "@/spa/lock";
 import { w } from "@/spa/words";
 import { clearGlow } from "@/lib/manual/nav";
+import { layersOpen } from "@/lib/manual/back";
+import { hasEditorExit } from "@/lib/faro/editor-exit";
+import { hasPanelExit } from "@/lib/faro/panel-exit";
 import { startFit } from "@/spa/fit";
 import { startTypingCalm } from "@/spa/typing-calm";
 import { startStatusBar } from "@/spa/statusbar";
@@ -125,6 +129,31 @@ function Locked({ uid, onOpen }: { uid: string; onOpen: () => void }) {
   );
 }
 
+/** El candado al VOLVER (Oscar, 2027-01-02): antes reemplazaba a Faro entero, y al poner la huella la app se armaba de
+ *  cero — la hoja abierta, lo escrito y la página se perdían. Ahora se pone encima: lo de abajo sigue montado, pero no
+ *  se ve, no se toca y no recibe teclas hasta que la huella abre. */
+function Veil({ uid, onOpen }: { uid: string; onOpen: () => void }) {
+  const [host] = useState(() => { const d = document.createElement("div"); d.id = "faro-lock"; return d; });
+  useLayoutEffect(() => {
+    const field = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+    const quiet = ([...document.body.children] as HTMLElement[]).filter((el) => !el.inert);
+    document.documentElement.dataset.locked = "1";
+    document.body.appendChild(host);
+    for (const el of quiet) el.inert = true;
+    const keys = (e: KeyboardEvent) => { if (!host.contains(e.target as Node)) e.preventDefault(); if (e.key !== "Tab" && e.key !== "Enter" && e.key !== " ") e.stopImmediatePropagation(); };
+    window.addEventListener("keydown", keys, true);
+    return () => {
+      window.removeEventListener("keydown", keys, true);
+      for (const el of quiet) el.inert = false;
+      host.remove();
+      delete document.documentElement.dataset.locked;
+      if (field?.isConnected) field.focus({ preventScroll: true });
+      window.dispatchEvent(new Event("faro-unlocked"));
+    };
+  }, [host]);
+  return createPortal(<Locked uid={uid} onOpen={onOpen} />, host);
+}
+
 // Fingerprint lock works like Journey (Oscar, Nov 1 2026: "ask for my fingerprint or password after I leave the app"):
 // leaving the app (home, another app, screen off) or opening it fresh asks again. A short grace absorbs flickers
 // (notification shade, system dialogs), and a photo/backup file picker opened from inside Faro never counts as leaving.
@@ -139,6 +168,7 @@ if (typeof document !== "undefined") {
   for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) document.addEventListener(ev, touch, { capture: true, passive: true });
 }
 const SEEN = (uid: string) => `faro.seen.${uid}`;
+const clearSeen = (uid: string) => { try { localStorage.removeItem(SEEN(uid)); } catch { /* ignore */ } };
 const markSeen = (uid: string) => { try { localStorage.setItem(SEEN(uid), String(Date.now())); } catch { /* ignore */ } };
 let pickerAt = 0;
 if (typeof document !== "undefined") {
@@ -200,6 +230,8 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
     return () => window.removeEventListener("faro-relogin", go);
   }, []);
   const [open, setOpen] = useState(false);
+  const [entered, setEntered] = useState<string | null>(null); // la cuenta cuyo Faro ya está montado
+  useEffect(() => { if (open && user) setEntered(user.id); }, [open, user?.id]);
   const hiddenAt = useRef(0);
   const openRef = useRef(false);
   const graceRef = useRef(LEAVE_GRACE_MS);
@@ -215,6 +247,13 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
         emitUser(rememberUser(session));
       }
     });
+    // El libro del aparato abre sin preguntarle a la red: con la cuenta recordada y su libro aquí, la sesión se
+    // renueva por detrás (el oyente de arriba la recoge). Antes, una sesión de más de una hora sin internet hacía
+    // esperar los 6 s completos en cada apertura. Los enlaces del correo (clave nueva, confirmar) sí esperan.
+    const store0 = browserPackStorage();
+    const known = lastUser();
+    if (known && keepSignedIn() && !readExplicitOut(store0) && store0.keys().includes(`faro.pack.${known.id}`)
+      && !/[#?&](access_token|code|type|error)=/.test(location.href)) setBooted(true);
     void (async () => {
       let live = false;
       try {
@@ -283,7 +322,7 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
     hiddenAt.current = 0;
     const onVis = () => {
       if (document.visibilityState === "hidden") {
-        markSeen(uid);
+        if (openRef.current) markSeen(uid);
         // Only a hide while the app is open counts; the fingerprint prompt itself hides the page while locked.
         hiddenAt.current = openRef.current && Date.now() - pickerAt > 3_000 ? Date.now() : 0;
         graceRef.current = Date.now() - touchedAt < ACTIVE_WINDOW_MS ? WORK_GRACE_MS : LEAVE_GRACE_MS;
@@ -291,14 +330,14 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
       }
       const left = hiddenAt.current;
       hiddenAt.current = 0;
-      if (left && lockCredential(uid) && Date.now() - left > graceRef.current) { openRef.current = false; setOpen(false); }
-      else markSeen(uid);
+      if (left && lockCredential(uid) && Date.now() - left > graceRef.current) { openRef.current = false; clearSeen(uid); flushSync(() => setOpen(false)); }
+      else if (openRef.current) markSeen(uid);
     };
-    const onHide = () => markSeen(uid);
+    const onHide = () => { if (openRef.current) markSeen(uid); };
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", onHide);
     return () => { document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", onHide); };
-  }, [user]);
+  }, [user?.id]); // por cuenta, no por objeto: una sesión renovada (cada hora, o recién abierta) volvía a pedir la huella
 
   if (!CLOUD_READY && /[?&]gate=(in|up|reset)/.test(location.search)) {
     const m = location.search.match(/gate=(in|up|reset)/)?.[1];
@@ -316,14 +355,18 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
   if (recovery) return <Login recovery />;
   if (!user || expired) return <Login note={expired ? w("acct.relogin") : undefined} />;
   if (door && relogin) return <Login note={w("acct.relogin")} />;
-  if (!open) return <Locked uid={user.id} onOpen={() => { markSeen(user.id); hiddenAt.current = 0; openRef.current = true; setOpen(true); }} />;
+  const onOpen = () => { markSeen(user.id); hiddenAt.current = 0; openRef.current = true; setOpen(true); };
+  if (!open && entered !== user.id) return <Locked uid={user.id} onOpen={onOpen} />;
   return (
+    <>
     <FaroProvider key={epoch} userId={user.id}>
       <Shell />
       {/* Pieza 0 (1.3.363): la pregunta del nombre, una sola vez, tras la
           cuenta y antes del primer libro — se decide sola (NameAsk). */}
       <NameAsk />
     </FaroProvider>
+    {open ? null : <Veil uid={user.id} onOpen={onOpen} />}
+    </>
   );
 }
 
@@ -345,9 +388,22 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       // or form holds an editable field, the reload waits and keeps checking; it lands the
       // moment the sheet closes. (Before, the reload fired the instant the new worker
       // activated — mid-edit, mid-import-review, unsaved text and all.)
-      const workOpen = () => [...document.querySelectorAll('[role="dialog"]')].some((d) => d.querySelector("input, textarea, select"));
+      // 2027-01-02: tampoco sobre lo que esté haciendo. Con una hoja, un editor o un campo abierto, espera; y sin nada
+      // abierto entra solo al volver a Faro o tras dos minutos sin tocar la pantalla. Antes caía segundos después de
+      // volver de otra app, que es justo cuando se busca la versión nueva.
+      const editing = () => { const el = document.activeElement; return el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)); };
+      const workOpen = () => layersOpen() || hasEditorExit() || hasPanelExit() || editing()
+        || [...document.querySelectorAll('[role="dialog"]')].some((d) => d.querySelector("input, textarea, select") || (!d.matches(".pres-offer") && d.getClientRects().length > 0));
+      const bootedAt = Date.now();
+      let backAt = 0;
+      let waiting = 0;
+      const cameBack = () => { if (document.visibilityState !== "visible") return; backAt = Date.now(); if (waiting) { clearTimeout(waiting); waiting = window.setTimeout(reloadWhenClear, 250); } };
+      document.addEventListener("visibilitychange", cameBack);
+      window.addEventListener("faro-unlocked", cameBack);
+      const calm = () => document.visibilityState === "visible" && !document.documentElement.dataset.locked
+        && (Date.now() - backAt < 1_500 && touchedAt <= backAt || Date.now() - Math.max(touchedAt, backAt, bootedAt) > 120_000);
       const reloadWhenClear = () => {
-        if (workOpen()) { setTimeout(reloadWhenClear, 15_000); return; }
+        if (workOpen() || !calm()) { clearTimeout(waiting); waiting = window.setTimeout(reloadWhenClear, 15_000); return; }
         try { sessionStorage.setItem("faro-quiet-boot", "1"); } catch { /* ignore */ }
         location.reload();
       };

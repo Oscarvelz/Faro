@@ -272,6 +272,7 @@ export default function WidgetHost() {
     const n = native();
     if (!n?.takeOpen || !hasSession) return;
     const take = () => {
+      if (document.documentElement.dataset.locked) return; // detrás del candado: el toque espera a que se abra
       let go = "";
       try { go = n.takeOpen?.() ?? ""; } catch { go = ""; }
       // 1.3.410: el aviso de cierre trae su mes («close|<yyyy-MM>») — el toque
@@ -308,7 +309,8 @@ export default function WidgetHost() {
     };
     take();
     window.addEventListener("faronative-open", take);
-    return () => window.removeEventListener("faronative-open", take);
+    window.addEventListener("faro-unlocked", take);
+    return () => { window.removeEventListener("faronative-open", take); window.removeEventListener("faro-unlocked", take); };
   }, [hasSession, goTopic, has]);
 
   // Apuntes rápidos del widget (línea de ventanas, 2026-11-12): los + / − ya no abren la app —
