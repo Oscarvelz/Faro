@@ -14462,3 +14462,81 @@ byte a byte el publicado
 Con esta versión la espera
 declarada del apartado queda
 cerrada en las dos cuentas.
+
+## 1.3.1183 · 2027-01-01
+
+LA CURA DEL ESCUDO DEL
+APARTADO (publicada por la
+línea de Presentaciones/
+Estructura con el protocolo,
+sobre la 1.3.1182; la entrada
+la escribe Canon al integrar).
+
+La cura que Oscar encontró en
+su foto en vivo: el selector
+de la etiqueta del apartado en
+fund.css apuntaba a la
+estructura vieja
+(.save-from summary) desde
+que la puerta pasó a ser la
+cifra misma, y la regla estaba
+muerta; sin su inline-flex el
+escudo se sentaba en su propia
+línea, encima de la cifra, y
+la cifra heredaba el tamaño de
+la banda. El banco de la 1182
+no lo vio porque corría sobre
+el paquete parcheado, cuya
+regla sí apuntaba bien. La
+cura: el selector apunta a la
+estructura verdadera
+(.save-pledged .pledged-label),
+con su comentario fechado.
+Banco sobre el dist real:
+escudo y cifra con el mismo
+centro, renglón de una línea,
+en Claro y en Tron.
+
+## 1.3.1184 · 2027-01-01
+
+LA AYUDA DEL TOTAL DE AHORROS
+REESCRITA (publicada por la
+línea de Presentaciones/
+Estructura con el protocolo,
+sobre la 1.3.1183; la entrada
+la escribe Canon al integrar).
+
+Por orden de Oscar sobre su
+foto: fuera «El dinero que
+existe una sola vez» y «Lo que
+vive sobre tu saldo». El
+significado nuevo: «Todo tu
+dinero guardado, junto en una
+sola cifra: tus cuentas, tus
+fondos aparte y tu Retiro.» La
+fórmula del titular se lee
+como suma con su resultado, y
+la nota dice que el dinero
+apartado ya está dentro de las
+cuentas y por eso no se suma
+otra vez. Banco sobre el dist
+real: la tarjeta lee la suma
+entera. Integración de Canon
+de las dos versiones: los
+archivos de sus dos commits
+de source (d710f55 y ca7a99e)
+adoptados tal cual, y el dist
+reconstruido en esta caja es
+byte a byte el publicado
+(JS 19f99dff, CSS 1f7990ce).
+Declarado por su línea y en
+espera de los fallos de
+Oscar: la familia vieja de
+ayudas («vive sobre tu
+saldo», «nombre puesto», «una
+sola vez») sigue viva en
+siete tarjetas, con la lista y
+las reescrituras propuestas
+entregadas a Oscar; cuando él
+las falle, la ola sale como
+1.3.1185 por esa línea.
