@@ -1323,7 +1323,10 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
         applyRemote(pushed.row, local.ledger);
         return;
       }
-      setSession((s) => (s ? { ...s, dirty: false } : s));
+      // Solo queda «subido» el libro que de verdad subió: lo anotado mientras la subida viajaba tiene otra revisión
+      // y sigue pendiente. Marcarlo limpio dejaba que otro aparato lo pisara sin pasar por la puerta de conflicto.
+      const sent = local.ledger.revision;
+      setSession((s) => (s && s.ledger.revision === sent ? { ...s, dirty: false } : s));
       setSync("saved");
       return;
     } catch {
@@ -1358,7 +1361,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
           await writable.write((await backupBlob(led, snapshotDeviceLayer(browserPackStorage(), userId), snapshotDueFile(browserPackStorage()))) as BlobPart);
           await writable.close();
         })().catch(() => undefined);
-      }
+      } else void syncNow(); // al volver a Faro lo pendiente sube ya, sin esperar la vuelta de los 12 s
     };
     const onOff = () => setSync("offline");
     const onOn = () => void syncNow();

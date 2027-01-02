@@ -34,8 +34,27 @@ const authStorage = {
   removeItem: (k: string) => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch { /* ignore */ } },
 };
 
+/** Toda llamada a la nube tiene techo. Una red que conecta y no contesta dejaba la llamada abierta para siempre: la
+ *  subida en curso no soltaba su turno y ningún cambio volvía a subir aunque regresara la señal. Al vencer falla, el
+ *  libro queda marcado por subir y la siguiente vuelta (12 s, o el aviso de conexión) lo intenta otra vez. */
+const CLOUD_MS = 20_000;
+const CLOUD_READ_MS = 45_000; // bajar un libro entero por una red lenta
+const CLOUD_BOOK_MS = 90_000; // subirlo: viaja sin comprimir
+const cloudFetch: typeof fetch = async (input, init) => {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  const ctrl = new AbortController();
+  const from = init?.signal;
+  if (from?.aborted) ctrl.abort(from.reason);
+  else from?.addEventListener("abort", () => ctrl.abort(from.reason), { once: true });
+  const ms = /\/rpc\/faro_(push|backup|shared_push)/.test(url) ? CLOUD_BOOK_MS : /\/rpc\/faro_shared_book|\/faro_(backups|ledgers)/.test(url) ? CLOUD_READ_MS : CLOUD_MS;
+  // El reloj no se apaga al llegar las cabeceras: el cuerpo también puede quedarse a medias.
+  setTimeout(() => ctrl.abort(new DOMException("faro-cloud-timeout", "TimeoutError")), ms);
+  return fetch(input, { ...init, signal: ctrl.signal });
+};
+
 export const supabase = createClient(CLOUD_READY ? SUPABASE_URL : "https://placeholder.supabase.co", CLOUD_READY ? SUPABASE_KEY : "placeholder", {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "faro-auth", storage: authStorage },
+  global: { fetch: cloudFetch },
 });
 
 export type FaroUser = { id: string; email: string; name: string; given?: string | null; advisorName?: string | null };

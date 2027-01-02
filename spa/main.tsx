@@ -215,6 +215,13 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
         emitUser(rememberUser(session));
       }
     });
+    // El libro del aparato abre sin preguntarle a la red: con la cuenta recordada y su libro aquí, la sesión se
+    // renueva por detrás (el oyente de arriba la recoge). Antes, una sesión de más de una hora sin internet hacía
+    // esperar los 6 s completos en cada apertura. Los enlaces del correo (clave nueva, confirmar) sí esperan.
+    const store0 = browserPackStorage();
+    const known = lastUser();
+    if (known && keepSignedIn() && !readExplicitOut(store0) && store0.keys().includes(`faro.pack.${known.id}`)
+      && !/[#?&](access_token|code|type|error)=/.test(location.href)) setBooted(true);
     void (async () => {
       let live = false;
       try {
@@ -298,7 +305,7 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", onHide);
     return () => { document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", onHide); };
-  }, [user]);
+  }, [user?.id]); // por cuenta, no por objeto: una sesión renovada (cada hora, o recién abierta) volvía a pedir la huella
 
   if (!CLOUD_READY && /[?&]gate=(in|up|reset)/.test(location.search)) {
     const m = location.search.match(/gate=(in|up|reset)/)?.[1];
