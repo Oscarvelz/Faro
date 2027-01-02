@@ -79,6 +79,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1186",
+    date: "2027-01-02",
+    level: "menor",
+    clase: "trabajo",
+    topic: "ahorros-banda",
+    title: {
+      es: "La presentación de Ahorros, en llano",
+      en: "The Savings presentation, in plain words",
+    },
+    points: {
+      es: [
+        "La presentación guiada de Ahorros ya explica el apartado con la misma palabra en todas sus escenas: lo apartado, sin «ya tiene nombre».",
+      ],
+      en: [
+        "The guided Savings presentation now explains the set-aside with the same word in every scene: set aside, no “already has a name”.",
+      ],
+    },
+  },
+  {
     version: "1.3.1185",
     date: "2027-01-01",
     level: "menor",

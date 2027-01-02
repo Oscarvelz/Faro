@@ -1225,7 +1225,7 @@ const PREGUNTA: Module = {
       { kind: "show", anchor: "nature-pick", caption: ["Antes de guardar, la app pregunta: ¿dónde vive este dinero?", "Before saving, the app asks: where does this money live?"], contexto: ["Cada respuesta lleva su consecuencia escrita. Sin responder, Guardar no guarda.", "Each answer carries its consequence in writing. Unanswered, Save doesn't save."] },
     ] },
     { id: "m12-saldo", chapter: "nacer", anchors: ["nature-saldo", "nature-pick"], keys: [["del saldo", "from the balance"], ["anfitriona", "host"]], steps: [
-      { kind: "do", anchor: "nature-saldo", caption: ["«Del saldo»: el dinero no se mueve; solo recibe nombre.", "“From the balance”: the money doesn't move; it only gets a name."], contexto: ["Hay una sola cuenta: se amarra sola a Banco.", "There's only one account: it binds itself to Banco."] },
+      { kind: "do", anchor: "nature-saldo", caption: ["«Del saldo»: el dinero se queda; solo se aparta sobre la cuenta.", "“From the balance”: the money stays; it is only set aside on the account."], contexto: ["Hay una sola cuenta: se amarra sola a Banco.", "There's only one account: it binds itself to Banco."] },
     ] },
     { id: "m12-guardar", chapter: "nacer", anchors: ["pocket-save", "vault-ledger"], keys: [["guardar", "save"], ["nace declarado", "born declared"]], steps: [
       { kind: "do", anchor: "pocket-save", caption: ["Guarda: el fondo nace ya declarado, con su anillo.", "Save: the fund is born declared, wearing its ring."] },
@@ -1268,7 +1268,7 @@ const PREGUNTA: Module = {
     ] },
     { id: "m12-dentro", chapter: "encuentro", anchors: ["enc-inside", "desk-pledged"], keys: [["dentro de la cuenta", "inside the account"]], steps: [
       { kind: "do", anchor: "enc-inside", caption: ["«Está dentro de esta cuenta»: Terreno se amarra a la Cooperativa.", "“It's inside this account”: Terreno binds to the Cooperative."] },
-      { kind: "show", anchor: "desk-pledged", caption: ["La línea del nombre aparece: ese saldo ya tiene nombre.", "The named line appears: that balance now has a name."] },
+      { kind: "show", anchor: "desk-pledged", caption: ["La línea del apartado aparece: ese dinero ya está apartado.", "The set-aside line appears: that money is already set aside."] },
     ] },
     { id: "m12-modos", chapter: "postura", anchors: ["aj-rules", "aj-nature"], keys: [["modos", "modes"], ["preguntarme", "ask me"], ["postura", "posture"]], steps: [
       { kind: "go", screen: "settings" },
@@ -1296,10 +1296,10 @@ const TOTALES: Module = {
     { id: "m13-titular", chapter: "banda", anchors: ["desk-save"], keys: [["lo guardado", "kept"], ["titular", "headline"]], steps: [
       { kind: "seed", seed: "modelo-casa" },
       { kind: "go", screen: "desk" },
-      { kind: "show", anchor: "desk-save", caption: ["«Lo guardado» cuenta cada dinero una sola vez.", "“Kept” counts every sum of money exactly once."], contexto: ["Cuentas, fondos aparte y Retiro: el saldo nunca suma.", "Accounts, apart funds and Retirement: the balance never adds."] },
+      { kind: "show", anchor: "desk-save", caption: ["«Lo guardado» junta todo tu dinero en una sola cifra.", "“Kept” brings all your money together in a single figure."], contexto: ["Cuentas, fondos aparte y Retiro, sin contar dos veces lo apartado.", "Accounts, set-apart funds and Retirement, without counting the set-aside twice."] },
     ] },
-    { id: "m13-nombre", chapter: "banda", anchors: ["desk-pledged"], keys: [["ya tiene nombre", "already has a name"], ["segunda línea", "second line"]], steps: [
-      { kind: "do", anchor: "desk-pledged", caption: ["La segunda línea no suma: es el mismo saldo, con nombre.", "The second line doesn't add: it's the same balance, named."], contexto: ["Tócala y se explica: qué fondos montan y sobre qué cuenta.", "Tap it and it explains itself: which funds ride, and on which account."] },
+    { id: "m13-nombre", chapter: "banda", anchors: ["desk-pledged"], keys: [["ya está apartado", "already set aside"], ["segunda línea", "second line"]], steps: [
+      { kind: "do", anchor: "desk-pledged", caption: ["La segunda línea no suma: es el mismo dinero, ya apartado.", "The second line doesn't add: it's the same money, already set aside."], contexto: ["Tócala y se explica: qué fondos están apartados y en qué cuenta.", "Tap it and it explains itself: which funds are set aside, and in which account."] },
     ] },
     { id: "m13-luces", chapter: "banda", anchors: ["desk-pockets"], keys: [["luces", "lights"], ["disco", "disc"], ["anillo", "ring"]], steps: [
       { kind: "show", anchor: "desk-pockets", caption: ["Cada bolsa lleva su luz: disco, aparte; anillo, saldo; gris, esperando.", "Every pocket wears its light: disc, apart; ring, balance; gray, waiting."], contexto: ["El Retiro no lleva luz: su naturaleza es su nombre.", "Retirement wears no light: its nature is its name."] },
@@ -1313,10 +1313,10 @@ const TOTALES: Module = {
     ] },
     { id: "m13-cuentas", chapter: "cuentas", anchors: ["desk-accounts", "vault-accounts"], keys: [["todas las cuentas", "all the accounts"], ["libre", "free"]], steps: [
       { kind: "do", anchor: "desk-accounts", caption: ["El banco despliega el panel: todas las cuentas.", "The bank unfolds the panel: all the accounts."] },
-      { kind: "show", anchor: "vault-accounts", caption: ["Cada cuenta dice cuánto de su saldo ya tiene nombre.", "Each account says how much of its balance already has a name."], contexto: ["Y lo que queda libre: su saldo menos sus límites.", "And what stays free: its balance minus its limits."] },
+      { kind: "show", anchor: "vault-accounts", caption: ["Cada cuenta dice cuánto de su saldo está apartado.", "Each account says how much of its balance is set aside."], contexto: ["Y lo que queda libre: su saldo menos lo apartado.", "And what stays free: its balance minus the set-aside."] },
     ] },
     { id: "m13-suma", chapter: "cuentas", anchors: ["vault-accounts"], keys: [["la suma libre", "the free sum"]], steps: [
-      { kind: "show", anchor: "vault-accounts", caption: ["El panel suma los libres: lo que ningún fondo ha nombrado.", "The panel adds the free balances: what no fund has named."] },
+      { kind: "show", anchor: "vault-accounts", caption: ["El panel suma los libres: lo que ningún fondo ha apartado.", "The panel adds the free balances: what no fund has set aside."] },
     ] },
     { id: "m13-tope", chapter: "cuentas", anchors: ["vault-accounts"], keys: [["el tope", "the ceiling"], ["nunca pasa", "never passes"]], steps: [
       { kind: "show", anchor: "vault-accounts", caption: ["Un límite nunca puede pasar del libre de su cuenta.", "A limit can never pass its account's free balance."], contexto: ["Si lo intentas, la guardia se niega con las cifras en la mano.", "Try it, and the guard refuses with the figures in hand."] },
@@ -1368,7 +1368,7 @@ const COLCHON: Module = {
       { kind: "seed", seed: "modelo-colchon" },
       { kind: "go", screen: "stats" },
       { kind: "show", anchor: "cushion", caption: ["El Estudio lee Lo guardado de la misma fuente que la banda.", "Study reads Kept from the same source as the band."] },
-      { kind: "do", anchor: "study-committed", caption: ["«Lo comprometido» se despliega: no se cuenta dos veces.", "“Committed” unfolds: it is never counted twice."], contexto: ["Es el saldo ya nombrado: no alarga la pista ni llena el frasco.", "It's the already-named balance: no longer runway, no fuller jar."] },
+      { kind: "do", anchor: "study-committed", caption: ["«Lo comprometido» se despliega: no se cuenta dos veces.", "“Committed” unfolds: it is never counted twice."], contexto: ["Es el saldo ya apartado: no alarga la pista ni llena el frasco.", "It's the balance already set aside: no longer runway, no fuller jar."] },
     ] },
     { id: "m14-folios", chapter: "eco", anchors: ["hist-row"], keys: [["la nota", "the note"], ["folios cuenta", "folios tells"]], steps: [
       { kind: "seed", seed: "modelo-folios" },
