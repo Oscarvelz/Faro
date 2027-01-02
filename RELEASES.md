@@ -14600,3 +14600,44 @@ en tres escenas; no entraron
 en la orden y quedan
 nombrados para cuando Oscar
 lo pida.
+
+## 1.3.1186 · 2027-01-02
+
+LA PRESENTACIÓN DE AHORROS,
+EN LLANO (publicada por la
+línea de Presentaciones/
+Estructura con el protocolo,
+sobre la 1.3.1185; la entrada
+la escribe Canon al integrar).
+
+Cierra la espera declarada de
+los pies del guion, que Oscar
+ordenó como siguiente línea
+(«Sí. Esa es la siguiente
+línea para curar»): los pies
+del guion de la presentación
+curados de la familia retirada
+(«ya tiene nombre», «recibe
+nombre», «cada dinero una
+sola vez», «fondos montan»,
+«saldo ya nombrado»), 7
+sitios, 21 frases entre pies,
+contextos y llaves de escena,
+en los dos idiomas; los usos
+inocentes de «nombre»
+(líneas, personas, vistas,
+reglas) quedan y los ids de
+escena no se tocaron. Con
+esta ola la familia retirada
+ya no vive en ninguna
+superficie de ayuda de
+Ahorros: tarjetas, Manual,
+ayuditas, etiqueta de cuenta
+y presentación guiada dicen
+«apartado». Integración de
+Canon: los 3 archivos de su
+commit de source (76231ae)
+adoptados tal cual, y el dist
+reconstruido en esta caja es
+byte a byte el publicado
+(JS a5cbaecd, CSS 1f7990ce).
